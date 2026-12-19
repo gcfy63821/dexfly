@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="embedded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DexFly · How contact shapes a grasp</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="interaction.css?v=show">
+</head><body><main class="shell">
+<figure aria-label="DexFly combines an optional prompt with sensory feedback to set finger joint targets.">
+  <div class="input">
+    <h2>Grasp prompt</h2>
+    <p>Specify joint angles, fingertip positions or contacts.</p>
+    <div class="masks" aria-label="A prompt can specify none, some or all of the five fingers.">
+      <div><i></i>None</div>
+      <div><i></i>Partial</div>
+      <div><i></i>Full</div>
+    </div>
+  </div>
+  <span class="plus" aria-hidden="true">+</span>
+  <div class="input">
+    <h2>Interaction context</h2>
+    <ul>
+      <li>Joint motion</li>
+      <li>Fingertip forces</li>
+      <li>Point cloud <small>in simulation only</small></li>
+    </ul>
+  </div>
+  <span class="arrow" aria-hidden="true">→</span>
+  <div class="output">
+    <img src="assets/grasp-bowl.png" alt="Simulated hand grasping a small bowl">
+    <div><h2>DexFly</h2><p>Adaptive finger targets</p></div>
+  </div>
+</figure>
+</main></body></html>

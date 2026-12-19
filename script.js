@@ -71,7 +71,7 @@ document.querySelectorAll('main section video[controls]').forEach(video => {
   video.addEventListener('play', () => {
     document.querySelectorAll('main section video[controls]').forEach(other => {
       if (other === video) return;
-      const group = video.closest('#demos');
+      const group = video.closest('.cut-clips, #demos');
       if (group && group.contains(other)) return;
       other.pause();
     });
@@ -129,8 +129,7 @@ new IntersectionObserver(([entry]) => {
   function markSection() {
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const index = bottom ? links.length - 1 :
-      sections.findLastIndex(section =>
-        section.getBoundingClientRect().top <= innerHeight * .32);
+      sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .32);
     if (previous === index) return;
     links[previous]?.removeAttribute('aria-current');
     links[index]?.setAttribute('aria-current', 'location');

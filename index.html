@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Watch DexFly perform everyday tasks, from cutting tofu to writing on a whiteboard.">
-  <meta name="citation_title" content="DexFly · Dexterous manipulation">
-  <title>DexFly · Dexterous manipulation</title>
+  <meta name="description" content="DexFly turns wrist motion and optional grasp prompts into adaptive finger control for glove-free dexterous teleoperation, autonomous grasping and agent-guided writing.">
+  <meta name="citation_title" content="DexFly: A Learning-Based Control Interface for Dexterous Hands">
+  <title>DexFly: A Learning-Based Control Interface for Dexterous Hands</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=demos">
-  <link rel="stylesheet" href="stories.css?v=demos">
-  <link rel="stylesheet" href="showcase.css?v=replays">
+  <link rel="stylesheet" href="styles.css?v=show">
+  <link rel="stylesheet" href="stories.css?v=show">
+  <link rel="stylesheet" href="showcase.css?v=show">
+  <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
   <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
-  <meta property="og:description" content="Watch DexFly perform everyday tasks, from cutting tofu to writing on a whiteboard.">
+  <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,8 +29,10 @@
         <a href="#overview">Overview</a>
         <a href="#demos">Demos</a>
         <a href="#results">Results</a>
+        <a href="#system">Concept</a>
         <a href="#continuous">Endurance</a>
         <a href="#grasp-demos">Autonomy</a>
+        <a href="#interaction">Training</a>
         <a href="#lab">Lift Playground</a>
       </nav>
     </div>
@@ -43,7 +46,7 @@
           <p class="hero-description">A glove-free interface for dexterous teleoperation.</p>
           <div class="hero-actions">
             <button class="button button-primary" id="watch-film" type="button" aria-haspopup="dialog">
-              <span aria-hidden="true">▶</span> Watch film <span class="runtime">2:11</span>
+              <span aria-hidden="true">▶</span> Watch film <span class="runtime">1:20</span>
             </button>
             <a class="button" href="#demos">Explore demos <span aria-hidden="true">↓</span></a>
           </div>
@@ -64,34 +67,60 @@
     <dialog id="film-dialog" aria-label="DexFly short film">
       <div class="film-bar">
         <strong>DexFly</strong>
-        <a href="assets/highlights.mp4" download>Download film ↓</a>
+        <a href="assets/DexFly-film.mp4" download>Download film ↓</a>
         <button type="button" aria-label="Close film">×</button>
       </div>
-      <video controls playsinline preload="none" poster="assets/highlights.jpg" aria-label="DexFly dexterous teleoperation highlights">
-        <source src="assets/highlights.mp4" type="video/mp4">
+      <video controls playsinline preload="none" poster="assets/DexFly-film.jpg" aria-label="DexFly dexterous teleoperation highlights">
+        <source src="assets/DexFly-film.mp4" type="video/mp4">
       </video>
     </dialog>
 
     <section class="section overview" id="overview" aria-labelledby="overview-title">
       <div class="shell">
         <div class="deck use-cases">
-          <p class="eyebrow">Applications</p>
-          <h2 id="overview-title">DexFly <em>in action.</em></h2>
+          <p class="eyebrow">The DexFly interface</p>
+          <h2 id="overview-title">From high-level intent <em>to finger control.</em></h2>
+          <p class="io-lead">A person, planner or agent guides the wrist. DexFly connects that high-level controller to the hand, turning a grasp command and sensory feedback into finger motion.</p>
           <div class="deck-nav"><div class="deck-choices"><button type="button" data-slide="0" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/handover.jpg" src="assets/stories/handover-preview.mp4"></video><span>Dexterous teleoperation</span></button><button type="button" data-slide="1" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/egg.jpg" src="assets/stories/egg-preview.mp4"></video><span>Autonomous grasping</span></button><button type="button" data-slide="2" aria-pressed="true"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/agent.jpg" src="assets/stories/agent-preview.mp4"></video><span>Agent writing</span></button></div><div class="deck-arrows"><button type="button" class="cycle" aria-label="Pause automatic rotation">Ⅱ</button><button type="button" data-step="-1" aria-label="Previous slide">←</button><button type="button" data-step="1" aria-label="Next slide">→</button></div></div>
           <div class="rail" tabindex="0" aria-label="Ways to use DexFly">
             <article class="slide use-case">
               <div class="source-copy">
-                <h3>Hand to hand.</h3><p>Pass a rod between two hands without dropping it.</p><a class="story-link" href="#demos">Explore tasks ↓</a>
+                <small>High-level control</small>
+                <img src="assets/overview/operator.webp" loading="lazy" alt="">
+                <h3>Operator</h3>
+                <p>An exoskeleton guides both wrists. A button triggers a grasp for each hand.</p>
+                <a href="#system" class="story-link">See how contact shapes a grasp ↓</a>
+              </div>
+              <div class="policy-io">
+                <div class="io-in"><small>Command</small>Grasp trigger + optional pose</div>
+                <div class="io-policy">
+                  <h3><span class="brand-mark" aria-hidden="true"></span>DexFly</h3>
+                  <div class="io-stages"><img src="assets/overview/select.webp" loading="lazy" alt="Approach"><span>→</span><img src="assets/overview/adapt.webp" loading="lazy" alt="Adapt"><span>→</span><img src="assets/overview/hold.webp" loading="lazy" alt="Hold"></div>
+                </div>
+                <div class="io-feedback"><small>Feedback from the hand</small>Joint motion + fingertip forces</div>
               </div>
               <figure>
-                <video class="story-movie handover" muted playsinline controls preload="none" aria-label="Rod handover" poster="assets/stories/handover.jpg" src="assets/stories/handover.mp4"></video><figcaption>Rod handover</figcaption></figure>
+                <div class="io-output"><small>Output to the hand</small>22 finger joint targets</div>
+                <video class="story-movie handover-cues" muted playsinline controls preload="none" aria-label="Rod handover. Right hand uses Writing Tripod. Left hand uses Precision Sphere." poster="assets/stories/handover.jpg" src="assets/stories/handover-cues.mp4?v=metal"></video><figcaption>Rod handover</figcaption></figure>
             </article>
             <article class="slide use-case">
               <div class="source-copy">
-                <h3>Handle with care.</h3><p>Pick up a raw egg without cracking the shell.</p>
+                <small>High-level control</small>
+                <img src="assets/overview/planner.webp" loading="lazy" alt="">
+                <h3>Grasp planner</h3>
+                <p>AnyDexGrasp positions the wrist above the egg and triggers the grasp.</p>
                 <a href="#egg-demo" class="story-link">Watch the full grasp ↓</a>
               </div>
+              <div class="policy-io">
+                <div class="io-in"><small>Command</small>Grasp trigger + optional pose</div>
+                <div class="io-policy">
+                  <h3><span class="brand-mark" aria-hidden="true"></span>DexFly</h3>
+                  <div class="io-stages"><img src="assets/overview/select.webp" loading="lazy" alt="Approach"><span>→</span><img src="assets/overview/adapt.webp" loading="lazy" alt="Adapt"><span>→</span><img src="assets/overview/hold.webp" loading="lazy" alt="Hold"></div>
+                </div>
+                <div class="io-feedback"><small>Feedback from the hand</small>Joint motion + fingertip forces</div>
+              </div>
               <figure class="grasp-reel">
+                <div class="io-output"><small>Output to the hand</small>22 finger joint targets</div>
                 <video class="story-movie" muted playsinline controls preload="none" aria-label="Autonomous grasps of an egg, a carton and a tube" poster="assets/stories/egg.jpg" src="assets/stories/picks.mp4"></video>
                 <figcaption>
                   <button type="button" data-pick="0" aria-pressed="true">Egg</button>
@@ -102,10 +131,22 @@
             </article>
             <article class="slide use-case">
               <div class="source-copy">
-                <h3>Write on a whiteboard.</h3><p>Pick up a marker, write a message and return it to the stand.</p>
+                <small>High-level control</small>
+                <img src="assets/overview/agent.webp" loading="lazy" alt="">
+                <h3>Writing agent</h3>
+                <p>A Code as Policies agent triggers the grip, then guides the wrist through each stroke.</p>
                 <a href="#writing-demo" class="story-link">Watch at normal speed ↓</a>
               </div>
+              <div class="policy-io">
+                <div class="io-in"><small>Command</small>Grasp trigger + optional pose</div>
+                <div class="io-policy">
+                  <h3><span class="brand-mark" aria-hidden="true"></span>DexFly</h3>
+                  <div class="io-stages"><img src="assets/overview/select.webp" loading="lazy" alt="Approach"><span>→</span><img src="assets/overview/adapt.webp" loading="lazy" alt="Adapt"><span>→</span><img src="assets/overview/hold.webp" loading="lazy" alt="Hold"></div>
+                </div>
+                <div class="io-feedback"><small>Feedback from the hand</small>Joint motion + fingertip forces</div>
+              </div>
               <figure>
+                <div class="io-output"><small>Output to the hand</small>22 finger joint targets</div>
                 <video class="story-movie" muted playsinline loop controls preload="none" aria-label="Agent writing on a whiteboard at 4× speed" poster="assets/stories/agent.jpg" src="assets/stories/agent.mp4"></video><figcaption>Agent writing <span>4×</span></figcaption></figure>
             </article></div>
         </div>
@@ -117,8 +158,8 @@
         <div class="practice-lead">
           <div>
             <p class="eyebrow">Demonstrations</p>
-            <h2 id="task-demos-title">Dexterous teleoperation <em>in practice.</em></h2>
-            <p class="practice-note">Explore 20 demonstrations of tool use and everyday tasks.</p>
+            <h2 id="task-demos-title">Dexterous teleoperation <em>at the push of a button.</em></h2>
+            <p class="practice-note">Guide the wrist and press once to grasp. DexFly coordinates the fingers.</p>
             <a class="long-link" href="#continuous">Watch continuous sorting ↓</a>
           </div>
           <div class="practice-feature" role="group" aria-label="Task highlights">
@@ -272,34 +313,122 @@
       </div>
     </section>
 
-            <section class="section results-section" id="results" aria-labelledby="results-title"><div class="shell"><div class="tool-intro">
-              <div>
-                <p class="eyebrow">Dexterous tool use</p>
-                <h2 id="results-title">Keep tools steady<br><em>through contact.</em></h2>
-                <p class="section-intro">The knife slips in the glove-controlled trial. With DexFly, the hand adjusts its grip and keeps the blade steady through the cut.</p>
-              </div>
-              <div class="pickup-pair">
-                <figure>
-                  <video id="glove-pickup" muted playsinline loop preload="none" poster="assets/tofu/glove-pickup.jpg" src="assets/tofu/glove-pickup.mp4" aria-label="In this glove-controlled trial, the knife slips out of the hand."></video>
-                  <figcaption>Glove control</figcaption>
-                </figure>
-                <figure>
-                  <video id="robot-pickup" muted playsinline loop preload="none" poster="assets/tofu/robot-pickup.jpg" src="assets/tofu/robot-pickup.mp4" aria-label="DexFly holds the knife as the wrist turns toward the tofu."></video>
-                  <figcaption>DexFly</figcaption>
-                </figure>
-                <button type="button" aria-controls="glove-pickup robot-pickup" aria-label="Play comparison">▶</button>
-              </div>
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="tool-intro">
+          <div>
+            <p class="eyebrow">Dexterous tool use</p>
+            <h2 id="results-title">Keep tools steady<br><em>through contact.</em></h2>
+            <p class="section-intro">The knife slips in the glove-controlled trial. With DexFly, the hand adjusts its grip and keeps the blade steady through the cut.</p>
+          </div>
+          <div class="pickup-pair">
+            <figure>
+              <video id="glove-pickup" muted playsinline loop preload="none" poster="assets/tofu/glove-pickup.jpg" src="assets/tofu/glove-pickup.mp4" aria-label="In this glove-controlled trial, the knife slips out of the hand."></video>
+              <figcaption>Glove control</figcaption>
+            </figure>
+            <figure>
+              <video id="robot-pickup" muted playsinline loop preload="none" poster="assets/tofu/robot-pickup.jpg" src="assets/tofu/robot-pickup.mp4" aria-label="DexFly holds the knife as the wrist turns toward the tofu."></video>
+              <figcaption>DexFly</figcaption>
+            </figure>
+            <button type="button" aria-controls="glove-pickup robot-pickup" aria-label="Play comparison">▶</button>
+          </div>
+        </div>
+        <p class="trial-note">Hardware benchmark · 135 trials across tofu cutting, peg insertion and hammering</p>
+        <div class="results-layout">
+          <div class="metric-hero">
+            <h3>Overall task success</h3>
+            <div class="metric-main"><strong>93.3%</strong><span>DexFly · 42 of 45 trials</span></div>
+            <div class="comparison"><span>Desired <i>q</i></span><strong>53.3%</strong></div>
+            <div class="comparison"><span>Full closure</span><strong>66.7%</strong></div>
+          </div>
+          <div class="metric-hero">
+            <h3>Hammer slips in completed trials</h3>
+            <div class="metric-main"><strong>0/15</strong><span>DexFly</span></div>
+            <div class="comparison"><span>Desired <i>q</i></span><strong>4/15</strong></div>
+            <div class="comparison"><span>Full closure</span><strong>7/12</strong></div>
+          </div>
+        </div>
+        <details class="cut-study system-figure">
+          <summary>Compare three approaches to cutting tofu</summary>
+          <div class="cut-clips">
+            <figure>
+              <figcaption><span>DexFly</span><strong>15/15</strong><small>Learned policy</small></figcaption>
+              <video controls muted playsinline preload="none" width="720" height="720" poster="assets/tofu/dexfly.jpg" aria-label="Tofu cutting with learned policy">
+                <source src="assets/tofu/dexfly.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure>
+              <figcaption><span>Desired <i>q</i></span><strong>9/15</strong><small>Gesture playback</small></figcaption>
+              <video controls muted playsinline preload="none" width="720" height="720" poster="assets/tofu/desired-q.jpg" aria-label="Tofu cutting with gesture playback">
+                <source src="assets/tofu/desired-q.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure>
+              <figcaption><span>Full closure</span><strong>5/15</strong><small>Force threshold</small></figcaption>
+              <video controls muted playsinline preload="none" width="720" height="720" poster="assets/tofu/full-closure.jpg" aria-label="Tofu cutting with force threshold">
+                <source src="assets/tofu/full-closure.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section hardware" id="system" aria-labelledby="system-title">
+      <div class="shell">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">Interaction-centric dexterous teleoperation</p>
+            <h2 id="system-title">Same goal prompt.<br><em>Different grasps.</em></h2>
+          </div>
+          <p class="section-intro">The can, ball and sponge all share the same Precision Sphere goal prompt. Contact with each object shapes how the fingers close.</p>
+        </div>
+        <div class="contact-example">
+          <button type="button" class="reference-gesture" data-pose="13" aria-haspopup="dialog" title="Precision Sphere" aria-label="View the Precision Sphere goal prompt in 3D">
+            <img src="assets/prompts/metal/13.png" alt="">
+            <span>Goal prompt</span><small>View in 3D ↗</small>
+          </button>
+          <figure class="contact-triptych">
+            <video id="same-prompt" muted playsinline loop preload="none" poster="assets/system/same-prompt.jpg" aria-label="Three grasps with the same Precision Sphere goal prompt. The hand wraps around a can, closes around a small ball and grips a sponge.">
+              <source src="assets/system/same-prompt.mp4" type="video/mp4">
+            </video>
+            <button class="contact-toggle" type="button" aria-controls="same-prompt" aria-label="Play grasp examples">▶</button>
+          </figure>
+        </div>
+        <dl class="control-summary">
+          <div><dt>Goal prompt</dt><dd>The goal prompt describes the intended grasp. Its paired pregrasp pose is a suggested starting point. DexFly can also start from other hand poses.</dd></div>
+          <div><dt>Interaction context</dt><dd>DexFly uses recent joint motion and fingertip forces to sense which fingers are in contact and how hard they press.</dd></div>
+          <div><dt>Adaptive grasp</dt><dd>DexFly adjusts each finger’s target. One finger can rest against the object while the others keep closing.</dd></div>
+        </dl>
+        <div class="pose-library" role="group" aria-labelledby="prompt-heading">
+          <div>
+            <h3 id="prompt-heading">Grasp prompt library</h3>
+            <p>We trained DexFly on thousands of examples across <strong>31 gesture types</strong>. Our teleoperation system comes preloaded with <strong>three pairs</strong> of pregrasp poses and goal prompts. Agents can call the same pairs from the library.</p>
+          </div>
+          <div class="key-poses">
+            <button type="button" data-pose="13" title="Precision Sphere" aria-label="View Precision Sphere in 3D" aria-haspopup="dialog"><img loading="lazy" src="assets/prompts/metal/13.png" alt=""><span>Precision Sphere</span></button>
+            <button type="button" data-pose="20" title="Writing Tripod" aria-label="View Writing Tripod in 3D" aria-haspopup="dialog"><img loading="lazy" src="assets/prompts/metal/20.png" alt=""><span>Writing Tripod</span></button>
+            <button type="button" data-pose="15" title="Fixed Hook" aria-label="View Fixed Hook in 3D" aria-haspopup="dialog"><img loading="lazy" src="assets/prompts/metal/15.png" alt=""><span>Fixed Hook</span></button>
+          </div>
+        </div>
+        <details class="hardware-recordings system-figure">
+          <summary>Watch bimanual dexterous teleoperation</summary>
+          <p>Guide both wrists with an exoskeleton. Each hand uses its own goal prompt and local feedback.</p>
+          <figure class="io-player">
+            <div class="prompt-corners">
+              <button class="pose-chip" type="button" data-pose="13" aria-haspopup="dialog"><img src="assets/prompts/metal/13.png" alt=""><span><small>Right hand</small>Precision Sphere</span><b>3D ↗</b></button>
+              <button class="pose-chip" type="button" data-pose="13" data-side="left" aria-haspopup="dialog"><img src="assets/prompts/metal/13.png" alt=""><span><small>Left hand</small>Precision Sphere</span><b>3D ↗</b></button>
             </div>
-            <div class="results-layout">
-              <div class="metric-hero">
-                <h3>Task success across cutting tofu, peg insertion and hammering</h3>
-                <div class="metric-main"><strong>93.3%</strong><span>DexFly · 42 of 45 trials</span></div>
+            <video id="hardware-demo" controls muted playsinline preload="none" poster="assets/system/transfer.jpg" src="assets/system/transfer.mp4" aria-label="Object transfer and bimanual rod handover"></video>
+            <figcaption>
+              <div class="session-switch" role="group" aria-label="Full dexterous teleoperation recordings">
+                <button type="button" aria-controls="hardware-demo" aria-pressed="true" data-session="transfer">Object transfer <span>1:53</span></button>
+                <button type="button" aria-controls="hardware-demo" aria-pressed="false" data-session="pitcher">Pitcher lift <span>0:19</span></button>
               </div>
-              <div class="metric-hero">
-                <h3>Hammer slips in completed trials</h3>
-                <div class="metric-main"><strong>0/15</strong><span>DexFly</span></div>
-              </div>
-            </div>
+              <button class="session-jump" type="button" aria-controls="hardware-demo">0:31 · Rod handover ↗</button>
+            </figcaption>
+          </figure>
+        </details>
       </div>
     </section>
 
@@ -309,6 +438,8 @@
           <div class="run-copy">
             <p class="eyebrow">Continuous data collection</p>
             <h2 id="continuous-title">Robust dexterous teleoperation <em>in the real world.</em></h2>
+            <p class="section-intro">We recorded continuous sorting sessions using the same goal prompt across different objects. DexFly adjusts the fingers using joint motion and fingertip forces alone, without external sensing.</p>
+            <button class="pose-chip" type="button" data-pose="13" aria-haspopup="dialog"><img loading="lazy" src="assets/prompts/metal/13.png" alt=""><span><small>Goal prompt</small>Precision Sphere</span><b>3D ↗</b></button>
           </div>
           <div class="run-player">
             <figure id="run-reel">
@@ -368,10 +499,11 @@
       </div>
     </section>
 
-    <section class="section demos-section" id="grasp-demos" aria-labelledby="autonomy-title">
+    <section class="section demos-section" id="grasp-demos" aria-labelledby="pipeline-demos-title">
       <div class="shell">
         <p class="eyebrow">Autonomous grasping</p>
-        <h2 id="autonomy-title">Everyday objects. <em>Side by side.</em></h2>
+        <h2 id="pipeline-demos-title">The planner approaches. <em>DexFly grasps.</em></h2>
+        <p class="section-intro planner-intro">The planner proposes a grasp. With DexFly, the hand uses that pose as a prompt and adjusts its fingers as they touch the object.</p>
         <div class="planner-study">
           <div class="planner-controls">
             <div role="group" aria-label="Choose a grasp comparison">
@@ -385,7 +517,7 @@
             <figcaption><strong>With DexFly</strong><strong>Without DexFly</strong></figcaption>
             <video id="planner-comparison" controls muted playsinline loop preload="none" poster="assets/system/planner-pair.jpg" src="assets/system/planner-pair.mp4" aria-label="Separate grasp attempts on a bottle, carton and canister, with DexFly on the left and without DexFly on the right"></video>
           </figure>
-          <details class="system-figure" id="full-runs">
+          <details class="system-figure" id="policy-auto">
             <summary>Watch both full recordings</summary>
             <div class="ability-pair">
               <figure>
@@ -400,18 +532,92 @@
           </details>
         </div>
         <div class="agent-feature egg-feature" id="egg-demo">
-          <div><p class="eyebrow">Delicate objects</p>
+          <div><p class="eyebrow">AnyDexGrasp + DexFly</p>
             <h2>Grasping <em>an egg.</em></h2>
+            <p class="section-intro">AnyDexGrasp positions the wrist. DexFly closes the fingers around the shell and holds the egg for the lift.</p>
           </div>
           <figure><video controls playsinline preload="none" poster="assets/hero.png" src="assets/robot-demo.mp4" aria-label="Autonomous egg grasping"></video></figure>
         </div>
         <div class="agent-feature">
           <div><p class="eyebrow">Agent-guided writing</p>
-          <h2>Writing <em>on a whiteboard.</em></h2></div><figure id="writing-demo">
-            <video controls playsinline preload="none" poster="assets/teleoperation/agent-writing.jpg" aria-label="Whiteboard writing" width="1280" height="720">
+          <h2>Code guides the wrist.<br><em>DexFly holds the pen.</em></h2>
+          <p class="section-intro">A Code as Policies agent traces each stroke and returns the marker to its holder. DexFly handles the grip.</p></div>
+          <figure id="writing-demo">
+            <video controls playsinline preload="none" poster="assets/teleoperation/agent-writing.jpg" aria-label="Whiteboard writing with a Code as Policies agent" width="1280" height="720">
               <source src="assets/teleoperation/agent-writing.mp4" type="video/mp4">
             </video>
             </figure>
+        </div>
+        <details class="system-figure"><summary>Watch the grasping and agent pipelines</summary>
+          <div class="ability-pair"><figure>
+            <video controls playsinline preload="none" poster="assets/automatic-pipeline.jpg" aria-label="Automatic pipeline">
+              <source src="assets/automatic-pipeline.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Automatic pipeline</strong><p>Pauses between actions have been cut. Motion plays at its original speed.</p></figcaption>
+          </figure><figure>
+            <video controls playsinline preload="none" poster="assets/agentic-pipeline.jpg" aria-label="Agentic pipeline">
+              <source src="assets/agentic-pipeline.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Agentic pipeline</strong></figcaption>
+          </figure></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section interaction-section" id="interaction" aria-labelledby="interaction-title">
+      <div class="shell">
+        <div class="deck training">
+          <p class="eyebrow">Training pipeline</p>
+          <h2 id="interaction-title">How DexFly learns <em>to grasp.</em></h2>
+          <div class="deck-nav"><div class="deck-choices"><button type="button" data-slide="0" aria-pressed="true">Sim to real</button><button type="button" data-slide="1" aria-pressed="false">Both hands</button><button type="button" data-slide="2" aria-pressed="false">Contact</button></div><div class="deck-arrows"><button type="button" class="cycle" aria-label="Pause automatic rotation">Ⅱ</button><button type="button" data-step="-1" aria-label="Previous slide">←</button><button type="button" data-step="1" aria-label="Next slide">→</button></div></div>
+          <div class="rail" tabindex="0" aria-label="How DexFly learns">
+            <article class="slide transfer-stage">
+              <div class="transfer-copy">
+                <h3>Trained in simulation. <em>Deployed in the real world.</em></h3>
+                <p>We train a teacher on <strong>20K+ reference trajectories</strong> and distill its actions into the student policy that controls the robot.</p>
+              </div>
+              <div class="transfer-pair">
+                <figure><div class="hoi-grid">
+                  <img src="assets/stories/hoi-0.png" loading="lazy" alt="Hand grasping a can">
+                  <img src="assets/stories/hoi-1.png" loading="lazy" alt="Hand grasping a flashlight">
+                  <img src="assets/stories/hoi-2.png" loading="lazy" alt="Hand grasping a mug">
+                  <img src="assets/stories/hoi-3.png" loading="lazy" alt="Hand grasping a toy">
+                  <img src="assets/stories/hoi-4.png" loading="lazy" alt="Hand grasping a pencil">
+                  <img src="assets/stories/hoi-5.png" loading="lazy" alt="Hand grasping a bowl">
+                  <img src="assets/stories/hoi-6.png" loading="lazy" alt="Hand grasping a showerhead">
+                  <img src="assets/stories/hoi-7.png" loading="lazy" alt="Hand grasping a book">
+                  <img src="assets/stories/hoi-8.png" loading="lazy" alt="Hand grasping a light bulb">
+                  <img src="assets/stories/hoi-9.png" loading="lazy" alt="Hand grasping a cup">
+                  <img src="assets/stories/hoi-10.png" loading="lazy" alt="Hand grasping a cereal box">
+                  <img src="assets/stories/hoi-11.png" loading="lazy" alt="Hand grasping a clock">
+                </div></figure>
+                <figure><video class="story-movie" muted playsinline loop controls preload="none" aria-label="Eight consecutive robot grasp examples" poster="assets/highlights.jpg" src="assets/stories/real-grasps.mp4"></video></figure>
+              </div>
+            </article>
+            <article class="slide lesson">
+              <div>
+                <h3>Train on one hand.<br>Distill to both.</h3>
+                <p>Only the right hand interacts with objects in simulation. To train the left hand, we mirror the right hand’s prompts, sensor histories and teacher actions. No separate left-hand simulator is needed.</p>
+                <p>On the robot, each hand uses its own sensors.</p>
+              </div>
+              <div class="pair-visual mirrors">
+                <figure>
+                  <div class="render"><img src="assets/prompts/mirror-R.png" loading="lazy" alt="Simulated right hand grasping a pencil"></div>
+                  <figcaption>Right hand<small>Simulation</small></figcaption>
+                </figure>
+                <figure>
+                  <div class="render"><img src="assets/prompts/metal/20.png" loading="lazy" alt="Illustration of the mirrored Writing Tripod pose without an object"></div>
+                  <figcaption>Left hand<small>Mirrored data</small></figcaption>
+                </figure>
+              </div>
+            </article>
+            <article class="slide contact-lesson">
+              <div><h3>Let the hand shape the grasp.</h3>
+                <p>A grasp prompt is optional. Joint motion and fingertip forces guide each finger as the hand closes.</p>
+              </div>
+              <iframe src="interaction.html?v=show" title="How contact shapes a grasp" loading="lazy"></iframe>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -435,9 +641,16 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly · Dexterous manipulation</p><a href="#top">Back to top ↑</a></div></footer>
+
+  <dialog id="pose-viewer" aria-labelledby="pose-title">
+    <div class="pose-tools"><h2 id="pose-title">Grasp prompts</h2><form method="dialog"><button aria-label="Close prompt viewer">×</button></form></div>
+    <div class="pose-stage"><img alt="Preloaded target hand pose"><canvas hidden aria-label="Drag to rotate the target hand pose"></canvas></div>
+    <div class="pose-tools"><select aria-label="Choose a reference pose" hidden></select><button type="button" id="pose-reset" hidden>Reset view</button></div>
+    <p role="status"></p>
+  </dialog>
+  <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly: A Learning-Based Control Interface for Dexterous Hands</p><a href="#top">Back to top ↑</a></div></footer>
   <script src="assets/chapters.js" defer></script>
-  <script src="script.js?v=demos" defer></script>
-  <script src="stories.js?v=replays" defer></script>
+  <script src="script.js?v=show" defer></script>
+  <script src="stories.js?v=show" defer></script>
 </body>
 </html>

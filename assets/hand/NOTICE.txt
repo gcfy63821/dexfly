@@ -1,0 +1,1 @@
+Hand display surfaces derived from Sharpa visual meshes, transformed into static poses and normalized for display. See LICENSE-sharpa and NOTICE-sharpa. Apache License 2.0 text in LICENSE-mujoco.

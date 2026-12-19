@@ -14,8 +14,8 @@
       const egg = [copy.querySelector('h3').textContent, copy.querySelector('p').textContent];
       const examples = [
         egg,
-        ['Lift a carton.', 'Lift a carton by its flat sides.'],
-        ['Lift a tube.', 'Pick up a tube from the table.']
+        ['Lift a carton.', 'The planner guides the wrist toward the box. DexFly closes the fingers around its flat sides.'],
+        ['Lift a tube.', 'The fingers wrap around a curved surface as the wrist lifts the tube from the table.']
       ];
       let selected = 0;
       function updatePick(){
@@ -26,7 +26,7 @@
         reel.setAttribute('aria-label',examples[i][0]);
         copy.querySelector('p').textContent = examples[i][1];
         const link = copy.querySelector('a');
-        link.href = i ? '#full-runs' : '#egg-demo';
+        link.href = i ? '#policy-auto' : '#egg-demo';
         link.textContent = i ? 'Watch the full run · 2:49 ↓' : 'Watch the full grasp ↓';
       }
       picks.forEach(b=>b.onclick=()=>{
@@ -36,7 +36,7 @@
       });
       reel.addEventListener('timeupdate',updatePick);
     }
-    const sequences = [...deck.querySelectorAll('.handover, .grasp-reel video')];
+    const sequences = [...deck.querySelectorAll('.handover-cues, .grasp-reel video')];
     const sequenceAt = index => sequences.find(video=>pages[index].contains(video));
     for (const video of sequences) {
       video.addEventListener('timeupdate',()=>{
@@ -139,10 +139,51 @@
     document.addEventListener('visibilitychange',()=>show(current));
     document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('close',schedule));
     reduced.addEventListener('change',()=>{running=!reduced.matches;show(current)});
+    const lesson = new URLSearchParams(location.search).get('lesson');
+    const requested = deck.classList.contains('training') ? ['sim','hands','contact'].indexOf(lesson) : -1;
     const initial = tabs.findIndex(tab => tab.getAttribute('aria-pressed') === 'true');
-    show(Math.max(0, initial));
+    show(requested >= 0 ? requested : Math.max(0, initial), requested >= 0);
+  }
+  const modal = document.querySelector('#pose-viewer');
+  const status = modal.querySelector('p');
+  const poster = modal.querySelector('img');
+  const select = modal.querySelector('select');
+  const canvas = modal.querySelector('canvas');
+  const reset = modal.querySelector('#pose-reset');
+  let viewer, loading, previous;
+  modal.addEventListener('close', () => {
+    if (previous && (visible.has(previous) || (previous.closest('#system, .run-player') && previous.getBoundingClientRect().bottom>0 && previous.getBoundingClientRect().top<innerHeight))) previous.play().catch(()=>{});
+  });
+  for (const button of document.querySelectorAll('[data-pose]')) {
+    button.addEventListener('click', async () => {
+      previous = [button.closest('.reference-gesture') ? document.querySelector('#same-prompt') : document.querySelector('#hardware-demo'), ...visible, ...document.querySelectorAll('#system video, .run-player video')].find(v=>v && !v.paused);
+      modal.classList.toggle('mirror-pose',button.dataset.side==='left');
+      previous?.pause();
+      const id = button.dataset.pose;
+      poster.src = button.querySelector('img').src;
+      status.textContent = 'Loading 3D hand…';
+      modal.showModal();
+      try {
+        loading ??= import('./poses.js?v=show').then(m => m.createViewer(canvas,select));
+        viewer = await loading;
+        if (!modal.open) return;
+        select.value = id;
+        select.onchange = reset.onclick = () => viewer(select.value);
+        poster.hidden = true;
+        select.hidden = canvas.hidden = reset.hidden = false;
+        viewer(id);
+        status.textContent = 'Drag to rotate. Each pose is a reference for the fingers. Contact shapes the final grasp.';
+      } catch (error) {
+        loading = null;
+        poster.hidden = false;
+        canvas.hidden = reset.hidden = select.hidden = true;
+        status.textContent = button.title || button.querySelector('span').lastChild.textContent;
+        console.warn('Using the supplied static prompt image', error);
+      }
+    });
   }
 })();
+
 const picker = document.querySelector('.run-picker');
 if (picker) {
   const choices = [...picker.querySelectorAll('button')];
@@ -187,6 +228,68 @@ if (picker) {
   selectRun(0,false);
   picker.hidden=false;
 }
+const hardware = document.querySelector('#hardware-demo');
+const sessions = [...document.querySelectorAll('[data-session]')];
+const jump = document.querySelector('.session-jump');
+const rightPrompt = document.querySelector('.prompt-corners button');
+const poseNames = {13:'Precision Sphere',15:'Fixed Hook',20:'Writing Tripod'};
+const featuredPoses = [...document.querySelectorAll('.key-poses button')];
+let session = 0;
+let displayedPose;
+
+function syncPose(){
+  const t = hardware.currentTime;
+  const pose = session===1 ? 15 : (t>=29 && t<43.5 ? 20 : 13);
+  if (displayedPose===pose) return;
+  displayedPose=pose;
+  for (const button of featuredPoses) {
+    const key=Number(button.dataset.pose);
+    const inUse=hardware.closest('details').open && (key===pose || key===13);
+    button.classList.toggle('in-use',inUse);
+    button.setAttribute('aria-label','View '+button.title+' in 3D'+(inUse?', in use':''));
+  }
+  rightPrompt.dataset.pose=pose;
+  rightPrompt.querySelector('img').src='assets/prompts/metal/'+pose+'.png';
+  rightPrompt.querySelector('span').lastChild.textContent=poseNames[pose];
+  rightPrompt.classList.toggle('active-cue',pose!==13);
+}
+function playSession(index){
+  if (session!==index) {
+    session=index;
+    const path='assets/system/'+sessions[index].dataset.session;
+    hardware.poster=path+'.jpg';
+    hardware.src=path+'.mp4';
+    hardware.setAttribute('aria-label',index?'Pitcher lift by the handle':'Object transfer and bimanual rod handover');
+    sessions.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+    jump.textContent=index?'0:08 · Grasp handle ↗':'0:31 · Rod handover ↗';
+  }
+  hardware.currentTime=0;
+  syncPose();
+  hardware.play().catch(()=>hardware.focus());
+}
+hardware.closest('details').addEventListener('toggle',()=>{
+  displayedPose=null;
+  syncPose();
+});
+syncPose();
+sessions.forEach((button,i)=>button.onclick=()=>playSession(i));
+jump.onclick=()=>{
+  hardware.currentTime=session ? 8 : 31;
+  syncPose();
+  hardware.play().catch(()=>hardware.focus());
+};
+hardware.addEventListener('timeupdate',syncPose);
+hardware.addEventListener('seeked',syncPose);
+const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
+hardware.addEventListener('ended',()=>{
+  if(!lowMotion.matches) playSession(1-session);
+});
+new IntersectionObserver(([entry])=>{
+  if (!entry.isIntersecting) hardware.pause();
+  else if (entry.intersectionRatio>=.65 && !document.querySelector('dialog[open]') && !lowMotion.matches)
+    hardware.play().catch(()=>{});
+},{threshold:[0,.65]}).observe(hardware);
+
 const highlights = document.querySelector('.practice-feature');
 const featureVideos = [...highlights.querySelectorAll('video')];
 const library = document.querySelector('#demo-library');
@@ -306,7 +409,7 @@ highlights.querySelectorAll('.open-task').forEach(button=>button.onclick=()=>{
 
 const comparison = document.querySelector('#planner-comparison');
 const trials = [...document.querySelectorAll('[data-comparison]')];
-const recordings = document.querySelector('#full-runs');
+const recordings = document.querySelector('#policy-auto');
 function currentTrial(){
   const current = trials.findLastIndex(b=>comparison.currentTime >= Number(b.dataset.comparison));
   trials.forEach((button,i)=>button.setAttribute('aria-pressed',i===current));
@@ -325,11 +428,11 @@ recordings.addEventListener('toggle',()=>{
   else recordings.querySelectorAll('video').forEach(v=>v.pause());
 });
 function revealRecordings(){
-  if(location.hash==='#full-runs') recordings.open=true;
+  if(location.hash==='#policy-auto') recordings.open=true;
 }
 window.addEventListener('hashchange',revealRecordings);
 document.querySelector('.grasp-reel').closest('article').querySelector('a').addEventListener('click',event=>{
-  if(event.currentTarget.hash==='#full-runs') recordings.open=true;
+  if(event.currentTarget.hash==='#policy-auto') recordings.open=true;
 });
 revealRecordings();
 new IntersectionObserver(([entry])=>{
@@ -337,6 +440,26 @@ new IntersectionObserver(([entry])=>{
   else if(entry.intersectionRatio>=.6 && !motion.matches && !recordings.open &&
           !document.querySelector('dialog[open]')) comparison.play().catch(()=>{});
 },{threshold:[0,.6]}).observe(comparison);
+
+const contactFilm = document.querySelector('#same-prompt');
+const contactToggle = document.querySelector('.contact-toggle');
+let contactStopped = false;
+function syncContactControl(){
+  contactToggle.textContent=contactFilm.paused?'▶':'Ⅱ';
+  contactToggle.setAttribute('aria-label',(contactFilm.paused?'Play':'Pause')+' grasp examples');
+}
+contactFilm.addEventListener('play',syncContactControl);
+contactFilm.addEventListener('pause',syncContactControl);
+contactToggle.onclick=()=>{
+  contactStopped=!contactFilm.paused;
+  if(contactStopped) contactFilm.pause();
+  else contactFilm.play().catch(syncContactControl);
+};
+new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting) contactFilm.pause();
+  else if(!contactStopped && !motion.matches && !document.querySelector('dialog[open]'))
+    contactFilm.play().catch(syncContactControl);
+}).observe(contactFilm);
 
 {
   const replay = document.getElementById('lift-video');

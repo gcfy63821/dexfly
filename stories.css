@@ -1,16 +1,16 @@
 .deck { --tint: #e3f2ff; }
 .deck .eyebrow { margin-bottom: 18px; letter-spacing: normal; }
 #overview-title { font-size: clamp(34px,4.35vw,66px); }
-.deck-nav, .deck-choices, .deck-arrows, .source-line, .handover-note{ display:flex; align-items:center; }
-.deck-nav,.handover-note{ justify-content:space-between; gap:12px; }
+.deck-nav, .deck-choices, .deck-arrows, .source-line, .handover-note, .pose-tools { display:flex; align-items:center; }
+.deck-nav,.handover-note,.pose-tools { justify-content:space-between; gap:12px; }
 .deck-nav { margin: 22px 0; }
 .deck-choices { background: #f1f3f5; padding:4px; border-radius:30px; }
-.deck-nav button,.jump-rod { background:none; border:0; color:inherit; font-size:15px; }
+.deck-nav button,.pose-tools button,.jump-rod { background:none; border:0; color:inherit; font-size:15px; }
 .deck-choices button { padding:11px 20px; border-radius:26px; transition: background .2s; }
 .deck-choices button[aria-pressed=true] { background: var(--ink); color:white; }
 .deck-arrows { gap:8px; }
-.deck-arrows button{ width:44px; height:44px; border:1px solid var(--line); border-radius:50%; font-size:22px; }
-.deck-arrows button:hover{ background:var(--tint,var(--blue)); }
+.deck-arrows button,.pose-tools form button { width:44px; height:44px; border:1px solid var(--line); border-radius:50%; font-size:22px; }
+.deck-arrows button:hover,.pose-tools form button:hover { background:var(--tint,var(--blue)); }
 .rail { display:flex; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; gap:6%; }
 .rail::-webkit-scrollbar { display:none; }
 .slide { flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; display:grid; align-items:center; padding-block:10px 28px; }
@@ -24,17 +24,53 @@
 .source-line { font-size:16px; gap:10px; justify-content:center; }
 .source-line img { width:64px; height:54px; object-fit:contain; }
 .source-line span:last-child { transform:rotate(90deg); font-size:21px; }
+.mechanism { text-align:center; padding:18px 5%; border-inline:1px solid var(--line); }
+.mechanism .finger-policy { border:0; padding:0; margin:18px 0 0; }
+.mechanism .finger-policy h3 { font-size:clamp(30px,3vw,44px); }
+.mechanism ol { list-style:none; padding:0; font-size:clamp(12px,1.03vw,15px); }
+.mechanism li + li::before { top:36%; right:117%; }
+.mechanism li img { height:auto; aspect-ratio:1.1; }
+.mechanism p { font-size:14px; color:var(--ink); border-radius:8px; background:var(--tint); padding:9px 5px; }
+.pose-chip { display:inline-flex; align-items:center; text-align:left; gap:12px; padding:6px 14px 6px 6px; background:#f2f6fa; border:1px solid #dbe4ee; color:var(--ink); border-radius:16px; font-size:16px; margin-top:20px; transition:background .25s; }
+.pose-chip small { display:block; color:#47576a; font-size:12px; margin-bottom:4px; }
+.pose-chip b { font-weight:500; font-size:13px; }
+.pose-chip img { width:64px; height:64px; object-fit:contain; transition:transform .3s; }
+.pose-chip:hover { background:var(--blue); }
+.pose-chip:hover img { transform:translateY(-4px) rotate(-7deg); }
 .handover-note { justify-content:flex-start; gap:18px; flex-wrap:wrap; margin-top:16px; }
 .handover-note > * { margin:0; }
+.hardware .pose-chip { background:white; }
 .trial-note { margin:28px 0 14px; font-size:15px; padding-top:20px; }
+.training .deck-nav { margin-bottom:16px; }
+.training h3 { font-size:clamp(34px,3.8vw,60px); }
+.lesson { grid-template-columns: 1fr 1.45fr; gap:5%; }
 .pair-visual {display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .render { background:radial-gradient(ellipse at 50% 87%,#b9d2e5 0,transparent 22%),linear-gradient(140deg,#f5faff,#d6eafb); display:grid; place-items:center; overflow:hidden; }
 .render img { width:94%; filter:drop-shadow(0 10px 12px #10172216); }
+.mirrors .render { background:linear-gradient(130deg,#e8f4ff,#eaeefa); }
+.mirrors figure+figure .render { background:linear-gradient(230deg,#f9eafa,#eaeefa); }
+.contact-lesson { align-content:center; text-align:center; }
+.contact-lesson p { margin:12px auto; max-width:68ch; }
+.contact-lesson iframe { width:min(100%,1150px); }
+.contact-lesson .story-link { margin:4px auto; }
+#pose-viewer { padding:24px; border:0; border-radius:22px; color:var(--ink); width:min(94vw,560px); }
+#pose-viewer::backdrop { background:#111924aa; backdrop-filter:blur(5px); }
+.pose-tools h2 { font-size:30px; }
+.pose-tools select { min-width:0; max-width:75%; font:inherit; padding:10px; border-radius:8px; color:inherit; background:white; border:1px solid var(--line); }
+.pose-stage { margin:16px 0; height:min(54svh,460px); border-radius:14px; background:radial-gradient(ellipse at bottom,#cfe6ff,#f3f7fa); }
+.pose-stage img,.pose-stage canvas { height:100%; width:100%; object-fit:contain; }
+.pose-stage canvas { cursor:grab; }
+.pose-stage canvas:active { cursor:grabbing; }
+#pose-viewer p { font-size:14px; line-height:1.5; color:var(--muted); margin-top:12px; }
 @media(max-width:950px){
  .use-case { grid-template-columns:1fr 1fr; gap:20px; }
  .source-copy { grid-column:1/-1; }
+ .mechanism { border:0; }
+ .lesson { grid-template-columns:1fr; gap:18px; }
  .slide p { max-width:64ch; }
  .pair-visual { width:min(100%,660px); margin:auto; }
+ .training .rail { align-items:flex-start; }
+ .contact-lesson iframe { width:min(100%,680px); aspect-ratio:720/748; }
 }
 @media(max-width:680px){
  .deck-nav { flex-wrap:wrap; margin-block:16px; gap:8px; }
@@ -46,24 +82,44 @@
  .slide p { margin-top:8px; font-size:15px; }
  .use-case figure { grid-row:2; width:min(100%,390px); margin:auto; }
  .use-case video { aspect-ratio:1.35; object-fit:contain; }
+ .mechanism { padding:0; display:grid; grid-template-columns:1fr 2fr; align-items:center; }
+ .mechanism .finger-policy { margin:0; }
  .source-line { flex-direction:column; gap:3px; font-size:13px; }
  .source-line span:last-child { transform:none; }
+ .mechanism .finger-policy h3 { font-size:24px; }
+ .mechanism ol { font-size:11px; margin-top:8px; }
+ .mechanism p { grid-column:1/-1; font-size:12px; padding-block:6px; }
+ .pose-chip { margin-top:10px; font-size:14px; }
+ .pose-chip img { width:48px; height:48px; }
  .story-link { margin-top:12px; }
  .pair-visual { gap:8px; }
  .slide figcaption { font-size:12px; }
+ .hardware .handover-note { margin:0 0 8px; gap:10px; }
+ #pose-viewer { padding:16px; }
+ .pose-tools select { font-size:14px; }
 }
 @media(prefers-reduced-motion:no-preference){
 
  .slide > * { transform:perspective(1400px) rotateY(var(--turn,0deg)); }
+ .mirrors .render img { transition:transform .55s; }
+ .mirrors .render:hover img { transform: translateY(-6px) scale(1.05); }
 }
+
+.pose-stage [hidden] { display:none; }
+.endurance .pose-chip { width:fit-content; }
+.training .lesson { padding-bottom: 30px; }
+.slide:not(.contact-lesson) { align-self:center; }
 @media(max-width:950px){
+  .slide:not(.contact-lesson) { align-self:start; }
   .deck .rail { align-items:start; }
 }
 @media(max-width:680px) {
+  .training .lesson { align-self:center; }
   .deck-choices button { min-height:44px; }
   .use-case video { aspect-ratio:1; }
   .use-case figure { width:min(100%,310px); }
   .slide .source-copy p { line-height:1.4; }
 }
 @media(min-width:951px) {
+  .lesson h3 { font-size:clamp(34px,3.35vw,51px); }
 }
