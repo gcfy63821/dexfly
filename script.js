@@ -1,0 +1,143 @@
+const preview = document.querySelector('#hero-video');
+const toggle = document.querySelector('#hero-video-toggle');
+const dialog = document.querySelector('#film-dialog');
+const film = dialog.querySelector('video');
+const taskLabel = document.querySelector('#preview-task');
+const track = document.querySelector('.chapters');
+const counter = document.querySelector('#preview-number');
+const chapters = previewChapters.map(([start, title]) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.title = title;
+  button.setAttribute('aria-label', title);
+  button.addEventListener('click', () => {
+    preview.currentTime = start;
+    syncChapter();
+    preview.play().catch(updatePreviewButton);
+  });
+  track.append(button);
+  return button;
+});
+let currentChapter = -1;
+function syncChapter() {
+  const time = preview.currentTime;
+  const index = previewChapters.findLastIndex(([start]) => start <= time);
+  if (index === currentChapter) return;
+  chapters[currentChapter]?.removeAttribute('aria-current');
+  chapters[index].setAttribute('aria-current', 'true');
+  counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + chapters.length;
+  taskLabel.textContent = chapters[index].title;
+  taskLabel.classList.toggle('formation', chapters[index].title === 'Grasp formation');
+  currentChapter = index;
+}
+preview.addEventListener('timeupdate', syncChapter);
+preview.addEventListener('seeked', syncChapter);
+syncChapter();
+let resumePreview = false;
+
+function updatePreviewButton() {
+  toggle.textContent = preview.paused ? '▶' : 'Ⅱ';
+  toggle.setAttribute('aria-label', preview.paused ? 'Play preview' : 'Pause preview');
+}
+
+preview.addEventListener('play', updatePreviewButton);
+preview.addEventListener('pause', updatePreviewButton);
+toggle.addEventListener('click', () => {
+  if (preview.paused) preview.play().catch(updatePreviewButton);
+  else preview.pause();
+});
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  preview.autoplay = false;
+  preview.pause();
+}
+updatePreviewButton();
+
+document.querySelector('#watch-film').addEventListener('click', () => {
+  resumePreview = !preview.paused;
+  preview.pause();
+  dialog.showModal();
+  film.currentTime = 0;
+  film.play().catch(() => film.focus());
+});
+
+dialog.querySelector('button').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => {
+  film.pause();
+  if (resumePreview) preview.play().catch(updatePreviewButton);
+});
+
+document.querySelectorAll('main section video[controls]').forEach(video => {
+  video.addEventListener('play', () => {
+    document.querySelectorAll('main section video[controls]').forEach(other => {
+      if (other === video) return;
+      const group = video.closest('#demos');
+      if (group && group.contains(other)) return;
+      other.pause();
+    });
+  });
+});
+
+document.querySelectorAll('[data-second]').forEach(button => {
+  button.addEventListener('click', () => {
+    const continuous = button.closest('figure').querySelector('video');
+    continuous.currentTime = Number(button.dataset.second);
+    continuous.play().catch(() => continuous.focus());
+    continuous.scrollIntoView({ block: 'nearest' });
+  });
+});
+const pickups = document.querySelector('.pickup-pair');
+const clips = [...pickups.querySelectorAll('video')];
+const pickupToggle = pickups.querySelector('button');
+let autoPickup = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function playPickups(play) {
+  pickupToggle.textContent = play ? 'Ⅱ' : '▶';
+  pickupToggle.setAttribute('aria-label', play ? 'Pause comparison' : 'Play comparison');
+  if (!play) {
+    clips.forEach(clip => clip.pause());
+    return;
+  }
+  Promise.all(clips.map(clip => clip.play())).catch(() => playPickups(false));
+}
+pickupToggle.addEventListener('click', () => {
+  autoPickup = clips[0].paused;
+  playPickups(autoPickup);
+});
+new IntersectionObserver(([entry]) => {
+  playPickups(entry.intersectionRatio >= 0.35 && autoPickup);
+}, { threshold: 0.35 }).observe(pickups);
+{
+  const header = document.querySelector('.site-header');
+  const menu = header.querySelector('[aria-controls="section-links"]');
+  const links = [...header.querySelectorAll('.nav-links a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+  menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) closeMenu();
+  });
+  header.addEventListener('focusout', event => {
+    if (!header.contains(event.relatedTarget)) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menu.focus();
+    }
+  });
+  let previous = -1;
+  function markSection() {
+    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const index = bottom ? links.length - 1 :
+      sections.findLastIndex(section =>
+        section.getBoundingClientRect().top <= innerHeight * .32);
+    if (previous === index) return;
+    links[previous]?.removeAttribute('aria-current');
+    links[index]?.setAttribute('aria-current', 'location');
+    previous = index;
+  }
+
+  addEventListener('scroll', markSection, {passive:true});
+  addEventListener('resize', markSection);
+  markSection();
+}

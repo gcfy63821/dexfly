@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Watch DexFly perform everyday tasks, from cutting tofu to writing on a whiteboard.">
+  <meta name="citation_title" content="DexFly · Dexterous manipulation">
+  <title>DexFly · Dexterous manipulation</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=demos">
+  <link rel="stylesheet" href="stories.css?v=demos">
+  <link rel="stylesheet" href="showcase.css?v=demos">
+  <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
+  <meta property="og:description" content="Watch DexFly perform everyday tasks, from cutting tofu to writing on a whiteboard.">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="shell nav-row">
+      <a class="brand" href="#top" aria-label="DexFly, back to top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a>
+      <div class="compact-links">
+        <a href="#demos">Demos</a>
+        <button type="button" aria-controls="section-links" aria-expanded="false">Sections</button>
+      </div>
+      <nav class="nav-links" id="section-links" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#demos">Demos</a>
+        <a href="#results">Results</a>
+        <a href="#continuous">Endurance</a>
+        <a href="#grasp-demos">Autonomy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-content">
+          <h1 id="hero-title">Leave the <span class="hero-fingers">fingers</span> to<br><em><span class="brand-mark" aria-hidden="true"></span>DexFly.</em></h1>
+          <p class="hero-description">A glove-free interface for dexterous teleoperation.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="watch-film" type="button" aria-haspopup="dialog">
+              <span aria-hidden="true">▶</span> Watch film <span class="runtime">2:11</span>
+            </button>
+            <a class="button" href="#demos">Explore demos <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="cover-film">
+          <video id="hero-video" autoplay muted loop playsinline poster="assets/highlights.jpg" width="720" height="720" aria-label="DexFly task highlights">
+            <source src="assets/highlights.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <span id="preview-number" aria-hidden="true">01 / 16</span>
+            <span id="preview-task" class="formation">Grasp formation</span>
+            <button id="hero-video-toggle" type="button" aria-label="Pause preview">Ⅱ</button>
+            <div class="chapters" role="group" aria-label="Preview chapters"></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <dialog id="film-dialog" aria-label="DexFly short film">
+      <div class="film-bar">
+        <strong>DexFly</strong>
+        <a href="assets/highlights.mp4" download>Download film ↓</a>
+        <button type="button" aria-label="Close film">×</button>
+      </div>
+      <video controls playsinline preload="none" poster="assets/highlights.jpg" aria-label="DexFly dexterous teleoperation highlights">
+        <source src="assets/highlights.mp4" type="video/mp4">
+      </video>
+    </dialog>
+
+    <section class="section overview" id="overview" aria-labelledby="overview-title">
+      <div class="shell">
+        <div class="deck use-cases">
+          <p class="eyebrow">Applications</p>
+          <h2 id="overview-title">DexFly <em>in action.</em></h2>
+          <div class="deck-nav"><div class="deck-choices"><button type="button" data-slide="0" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/handover.jpg" src="assets/stories/handover-preview.mp4"></video><span>Dexterous teleoperation</span></button><button type="button" data-slide="1" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/egg.jpg" src="assets/stories/egg-preview.mp4"></video><span>Autonomous grasping</span></button><button type="button" data-slide="2" aria-pressed="true"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/agent.jpg" src="assets/stories/agent-preview.mp4"></video><span>Agent writing</span></button></div><div class="deck-arrows"><button type="button" class="cycle" aria-label="Pause automatic rotation">Ⅱ</button><button type="button" data-step="-1" aria-label="Previous slide">←</button><button type="button" data-step="1" aria-label="Next slide">→</button></div></div>
+          <div class="rail" tabindex="0" aria-label="Ways to use DexFly">
+            <article class="slide use-case">
+              <div class="source-copy">
+                <h3>Hand to hand.</h3><p>Pass a rod between two hands without dropping it.</p><a class="story-link" href="#demos">Explore tasks ↓</a>
+              </div>
+              <figure>
+                <video class="story-movie handover" muted playsinline controls preload="none" aria-label="Rod handover" poster="assets/stories/handover.jpg" src="assets/stories/handover.mp4"></video><figcaption>Rod handover</figcaption></figure>
+            </article>
+            <article class="slide use-case">
+              <div class="source-copy">
+                <h3>Handle with care.</h3><p>Pick up a raw egg without cracking the shell.</p>
+                <a href="#egg-demo" class="story-link">Watch the full grasp ↓</a>
+              </div>
+              <figure class="grasp-reel">
+                <video class="story-movie" muted playsinline controls preload="none" aria-label="Autonomous grasps of an egg, a carton and a tube" poster="assets/stories/egg.jpg" src="assets/stories/picks.mp4"></video>
+                <figcaption>
+                  <button type="button" data-pick="0" aria-pressed="true">Egg</button>
+                  <button type="button" data-pick="11" aria-pressed="false">Carton</button>
+                  <button type="button" data-pick="16.5" aria-pressed="false">Tube</button>
+                </figcaption>
+              </figure>
+            </article>
+            <article class="slide use-case">
+              <div class="source-copy">
+                <h3>Write on a whiteboard.</h3><p>Pick up a marker, write a message and return it to the stand.</p>
+                <a href="#writing-demo" class="story-link">Watch at normal speed ↓</a>
+              </div>
+              <figure>
+                <video class="story-movie" muted playsinline loop controls preload="none" aria-label="Agent writing on a whiteboard at 4× speed" poster="assets/stories/agent.jpg" src="assets/stories/agent.mp4"></video><figcaption>Agent writing <span>4×</span></figcaption></figure>
+            </article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section task-demos" id="demos" aria-labelledby="task-demos-title">
+      <div class="shell">
+        <div class="practice-lead">
+          <div>
+            <p class="eyebrow">Demonstrations</p>
+            <h2 id="task-demos-title">Dexterous teleoperation <em>in practice.</em></h2>
+            <p class="practice-note">Explore 20 demonstrations of tool use and everyday tasks.</p>
+            <a class="long-link" href="#continuous">Watch continuous sorting ↓</a>
+          </div>
+          <div class="practice-feature" role="group" aria-label="Task highlights">
+            <figure>
+              <video controls muted playsinline loop preload="none" poster="assets/task-edits/feature-tofu.jpg" src="assets/task-edits/feature-tofu.mp4" aria-label="Cutting tofu highlight"></video>
+              <figcaption><button class="open-task" type="button" aria-controls="demo-tofu" title="Watch the full demonstration">Cutting tofu <span aria-hidden="true">↓</span></button></figcaption>
+            </figure>
+            <figure>
+              <video controls muted playsinline loop preload="none" poster="assets/task-edits/feature-bag.jpg" src="assets/task-edits/feature-bag.mp4" aria-label="Closing a bag highlight"></video>
+              <figcaption><button class="open-task" type="button" aria-controls="demo-bag" title="Watch the full demonstration">Closing a bag <span aria-hidden="true">↓</span></button></figcaption>
+            </figure>
+            <figure>
+              <video controls muted playsinline loop preload="none" poster="assets/task-edits/feature-banana.jpg" src="assets/task-edits/feature-banana.mp4" aria-label="Peeling a banana highlight"></video>
+              <figcaption><button class="open-task" type="button" aria-controls="demo-banana" title="Watch the full demonstration">Peeling a banana <span aria-hidden="true">↓</span></button></figcaption>
+            </figure>
+            <figure>
+              <video controls muted playsinline loop preload="none" poster="assets/task-edits/feature-peg.jpg" src="assets/task-edits/feature-peg.mp4" aria-label="Peg insertion highlight"></video>
+              <figcaption><button class="open-task" type="button" aria-controls="demo-peg" title="Watch the full demonstration">Peg insertion <span aria-hidden="true">↓</span></button></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="practice-nav">
+          <h3 id="library-title">All demonstrations</h3>
+          <span>01–02 / 20</span>
+          <button type="button" id="library-cycle" aria-controls="demo-library" aria-label="Pause automatic scrolling">Ⅱ</button>
+          <button type="button" aria-controls="demo-library" aria-label="Previous demonstrations">←</button>
+          <button type="button" aria-controls="demo-library" aria-label="Next demonstrations">→</button>
+        </div>
+        <div class="task-films" id="demo-library" role="region" aria-labelledby="library-title" tabindex="0">
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/hammering.jpg?v=lift" aria-label="Lifting a nail">
+              <source src="assets/task-edits/hammering.mp4?v=lift" type="video/mp4">
+            </video>
+            <figcaption><h3>Lifting a nail</h3><p>Pick up the claw hammer, slide the claw under the nail head and lift.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/gears.jpg" aria-label="Gear assembly">
+              <source src="assets/task-edits/gears.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Gear assembly</h3><p>Fit the two gears onto their posts so the teeth mesh.</p></figcaption>
+          </figure>
+          <figure class="task-card" id="demo-tofu">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/tofu.jpg" aria-label="Tofu cutting">
+              <source src="assets/task-edits/tofu.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Tofu cutting</h3><p>Guide the knife through the tofu.</p></figcaption>
+          </figure>
+          <figure class="task-card" id="demo-bag">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/bag.jpg" aria-label="Closing a bag">
+              <source src="assets/task-edits/bag.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Closing a bag</h3><p>The hands pull the drawstrings apart to cinch the bag.</p></figcaption>
+          </figure>
+          <figure class="task-card" id="demo-banana">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/peeling.jpg" aria-label="Peeling a banana">
+              <source src="assets/task-edits/peeling.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Peeling a banana</h3><p>One hand steadies the fruit while the other pulls the peel.</p></figcaption>
+          </figure>
+          <figure class="task-card" id="demo-peg">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/insertion.jpg" aria-label="Peg insertion">
+              <source src="assets/task-edits/insertion.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Peg insertion</h3><p>Align the peg with the opening and lower it into place.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/teleoperation/writing.jpg" aria-label="Whiteboard writing and erasing, trial 1">
+              <source src="assets/teleoperation/writing.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Writing · Trial 1</h3><p>One hand writes with the marker, then the other clears the board.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/teleoperation/erasing.jpg" aria-label="Whiteboard writing and erasing, trial 2">
+              <source src="assets/teleoperation/erasing.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Writing · Trial 2</h3><p>The operator returns the marker to its stand before erasing the strokes.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/brushing.jpg" aria-label="Brushing a plush toy">
+              <source src="assets/task-edits/brushing.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Brushing a plush toy</h3><p>One hand steadies the toy while the other guides the brush.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/cap.jpg" aria-label="Fitting a cap">
+              <source src="assets/task-edits/cap.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Fitting a cap</h3><p>Align the cap with the toothbrush case and press it into place.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/sorting.jpg" aria-label="Object sorting">
+              <source src="assets/task-edits/sorting.mp4?v=compact" type="video/mp4">
+            </video>
+            <figcaption><h3>Object sorting</h3><p>Grasps, retries and placements play at normal speed. Pauses and return motions are sped up.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/tissue.jpg" aria-label="Pulling tissue">
+              <source src="assets/task-edits/tissue.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Pulling tissue</h3><p>Pinch a tissue and lift it from the box.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/teleoperation/sawing.jpg" aria-label="Sawing cardboard">
+              <source src="assets/teleoperation/sawing.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Sawing cardboard</h3><p>Guide the saw across the cardboard.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/unzip.jpg" aria-label="Unzipping a backpack">
+              <source src="assets/task-edits/unzip.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Unzipping a backpack</h3><p>Hold the fabric steady while the other hand pulls the zipper.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/hang.jpg" aria-label="Hanging a cable">
+              <source src="assets/task-edits/hang.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Hanging a cable</h3><p>Guide a coiled cable over the hook and release it.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-stir.jpg" aria-label="Stirring · Ego view">
+              <source src="assets/task-edits/ego-stir.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Stirring · Ego view</h3><p>Lift the utensil from the cup, stir the liquid and return the utensil.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-mallet.jpg?v=2" aria-label="Hammering · Ego view">
+              <source src="assets/task-edits/ego-mallet.mp4?v=2" type="video/mp4">
+            </video>
+            <figcaption><h3>Hammering · Ego view</h3><p>Pick up the mallet, tap the pegs and return it to the tray.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-peg.jpg" aria-label="Peg insertion · Ego view">
+              <source src="assets/task-edits/ego-peg.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Peg insertion · Ego view</h3><p>Lift the blue peg, align it with the square opening and release it.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-coco.jpg" aria-label="Writing “COCO” · Ego view">
+              <source src="assets/task-edits/ego-coco.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Writing “COCO” · Ego view</h3><p>Pick up the marker, write four letters and return it to the stand.</p></figcaption>
+          </figure>
+          <figure class="task-card">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-hello.jpg" aria-label="Writing “HELLO” · Ego view">
+              <source src="assets/task-edits/ego-hello.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>Writing “HELLO” · Ego view</h3><p>Keep the same grip while writing across two lines.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+            <section class="section results-section" id="results" aria-labelledby="results-title"><div class="shell"><div class="tool-intro">
+              <div>
+                <p class="eyebrow">Dexterous tool use</p>
+                <h2 id="results-title">Keep tools steady<br><em>through contact.</em></h2>
+                <p class="section-intro">The knife slips in the glove-controlled trial. With DexFly, the hand adjusts its grip and keeps the blade steady through the cut.</p>
+              </div>
+              <div class="pickup-pair">
+                <figure>
+                  <video id="glove-pickup" muted playsinline loop preload="none" poster="assets/tofu/glove-pickup.jpg" src="assets/tofu/glove-pickup.mp4" aria-label="In this glove-controlled trial, the knife slips out of the hand."></video>
+                  <figcaption>Glove control</figcaption>
+                </figure>
+                <figure>
+                  <video id="robot-pickup" muted playsinline loop preload="none" poster="assets/tofu/robot-pickup.jpg" src="assets/tofu/robot-pickup.mp4" aria-label="DexFly holds the knife as the wrist turns toward the tofu."></video>
+                  <figcaption>DexFly</figcaption>
+                </figure>
+                <button type="button" aria-controls="glove-pickup robot-pickup" aria-label="Play comparison">▶</button>
+              </div>
+            </div>
+            <div class="results-layout">
+              <div class="metric-hero">
+                <h3>Task success across cutting tofu, peg insertion and hammering</h3>
+                <div class="metric-main"><strong>93.3%</strong><span>DexFly · 42 of 45 trials</span></div>
+              </div>
+              <div class="metric-hero">
+                <h3>Hammer slips in completed trials</h3>
+                <div class="metric-main"><strong>0/15</strong><span>DexFly</span></div>
+              </div>
+            </div>
+      </div>
+    </section>
+
+    <section class="section endurance" id="continuous" aria-labelledby="continuous-title">
+      <div class="shell">
+        <div class="run-layout">
+          <div class="run-copy">
+            <p class="eyebrow">Continuous data collection</p>
+            <h2 id="continuous-title">Robust dexterous teleoperation <em>in the real world.</em></h2>
+          </div>
+          <div class="run-player">
+            <figure id="run-reel">
+              <div class="run-screen">
+                <video id="endurance-reel" muted playsinline controls loop preload="none" poster="assets/system/endurance.jpg" src="assets/system/endurance.mp4?v=compact" aria-label="Six sorting demonstrations at 1× to 24× speed"></video>
+                <span class="run-speed">1×</span>
+              </div>
+              <figcaption><h3>Mixed objects</h3><span class="run-source">1× → 4× → 8×</span></figcaption>
+              <div class="time-links reel-links" role="group" aria-label="Jump to a recording in the highlights">
+                <button data-second="0" aria-pressed="true" data-name="Mixed objects" data-note="1× → 4× → 8×" data-rate="1"><span>01</span>Objects</button>
+                <button data-second="43.5" aria-pressed="false" data-name="Bottle and banana" data-note="6× speed" data-rate="6"><span>02</span>Bottle</button>
+                <button data-second="55.5" aria-pressed="false" data-name="Soft packets" data-note="4× speed" data-rate="4"><span>03</span>Packets</button>
+                <button data-second="73.5" aria-pressed="false" data-name="Sponge, bowl and blocks" data-note="4× speed" data-rate="4"><span>04</span>Bowl</button>
+                <button data-second="88.5" aria-pressed="false" data-name="Continuous sorting" data-note="6:04 recording" data-rate="12"><span>05</span>6:04</button>
+                <button data-second="118.834" aria-pressed="false" data-name="Continuous sorting" data-note="12:56 recording" data-rate="24"><span>06</span>12:56</button>
+              </div>
+            </figure>
+            <figure id="run-extended">
+              <div class="run-screen">
+                <video id="extended-video" muted controls playsinline preload="none" poster="assets/system/extended.jpg" src="assets/system/extended-8x.mp4?v=compact" aria-label="Full 12:56 sorting session at 8× speed"></video>
+                <span class="run-speed">8×</span>
+              </div>
+              <figcaption><h3>Continuous sorting</h3><span>12:56 recording · 1:37 playback</span></figcaption>
+              <div class="time-links" role="group" aria-label="Jump within the accelerated 12:56 recording">
+                <button data-second="0" title="Original time 0:00"><span>0:00</span> Start</button>
+                <button data-second="15.75" title="Original time 2:06"><span>0:16</span> Flower</button>
+                <button data-second="41.25" title="Original time 5:30"><span>0:41</span> Roller</button>
+                <button data-second="83.75" title="Original time 11:10"><span>1:24</span> Can</button>
+              </div>
+            </figure>
+            <figure id="run-continuous">
+              <div class="run-screen">
+                <video id="continuous-video" muted controls playsinline preload="none" poster="assets/system/continuous.jpg" src="assets/system/continuous-8x.mp4?v=compact" aria-label="Full 6:04 sorting session at 8× speed"></video>
+                <span class="run-speed">8×</span>
+              </div>
+              <figcaption><h3>Continuous sorting</h3><span>6:04 recording · 0:46 playback</span></figcaption>
+              <div class="time-links" role="group" aria-label="Jump within the accelerated 6:04 recording">
+                <button data-second="0" title="Original time 0:00"><span>0:00</span> Start</button>
+                <button data-second="5.625" title="Original time 0:45"><span>0:06</span> Sponge</button>
+                <button data-second="23.75" title="Original time 3:10"><span>0:24</span> Can</button>
+                <button data-second="39.5" title="Original time 5:16"><span>0:40</span> Flower</button>
+              </div>
+            </figure>
+<figure id="run-mixed"><video controls playsinline preload="none" poster="assets/system/mixed.jpg" src="assets/system/mixed.mp4" aria-label="Sorting mixed objects"></video>
+            <figcaption><h3>Sorting mixed objects</h3><span>0:49 · 1× speed</span></figcaption></figure>
+<figure id="run-packets"><video controls playsinline preload="none" poster="assets/system/packets.jpg" src="assets/system/packets.mp4" aria-label="Packing flexible bags"></video>
+            <figcaption><h3>Packing flexible bags</h3><span>0:56 · 1× speed</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="run-picker" role="group" aria-label="Choose a recording" hidden>
+          <button type="button" aria-pressed="true" aria-controls="run-reel"><img loading="lazy" alt="" src="assets/system/endurance.jpg"><span>Highlights<small>2:31</small></span></button>
+          <button type="button" aria-pressed="false" aria-controls="run-extended"><img loading="lazy" alt="" src="assets/system/extended.jpg"><span>Full run<small>12:56 · 8×</small></span></button>
+<button type="button" aria-pressed="false" aria-controls="run-continuous"><img loading="lazy" alt="" src="assets/system/continuous.jpg"><span>Full run<small>6:04 · 8×</small></span></button>
+<button type="button" aria-pressed="false" aria-controls="run-mixed"><img loading="lazy" alt="" src="assets/system/mixed.jpg"><span>Mixed objects<small>0:49</small></span></button>
+<button type="button" aria-pressed="false" aria-controls="run-packets"><img loading="lazy" alt="" src="assets/system/packets.jpg"><span>Soft packets<small>0:56</small></span></button>
+</div>
+      </div>
+    </section>
+
+    <section class="section demos-section" id="grasp-demos" aria-labelledby="autonomy-title">
+      <div class="shell">
+        <p class="eyebrow">Autonomous grasping</p>
+        <h2 id="autonomy-title">Everyday objects. <em>Side by side.</em></h2>
+        <div class="planner-study">
+          <div class="planner-controls">
+            <div role="group" aria-label="Choose a grasp comparison">
+              <button type="button" data-comparison="0" aria-pressed="true">Bottle</button>
+              <button type="button" data-comparison="8" aria-pressed="false">Carton</button>
+              <button type="button" data-comparison="16" aria-pressed="false">Canister</button>
+            </div>
+            <span>Separate trials · 1×</span>
+          </div>
+          <figure class="planner-film">
+            <figcaption><strong>With DexFly</strong><strong>Without DexFly</strong></figcaption>
+            <video id="planner-comparison" controls muted playsinline loop preload="none" poster="assets/system/planner-pair.jpg" src="assets/system/planner-pair.mp4" aria-label="Separate grasp attempts on a bottle, carton and canister, with DexFly on the left and without DexFly on the right"></video>
+          </figure>
+          <details class="system-figure" id="full-runs">
+            <summary>Watch both full recordings</summary>
+            <div class="ability-pair">
+              <figure>
+                <video controls playsinline preload="none" poster="assets/system/with-dexfly.jpg" src="assets/system/with-dexfly.mp4?v=compact" aria-label="Full autonomous run with DexFly"></video>
+                <figcaption><strong>With DexFly</strong><span>2:49</span></figcaption>
+              </figure>
+              <figure>
+                <video controls playsinline preload="none" poster="assets/system/without-dexfly.jpg" src="assets/system/without-dexfly.mp4?v=compact" aria-label="Full autonomous run without DexFly"></video>
+                <figcaption><strong>Without DexFly</strong><span>2:01</span></figcaption>
+              </figure>
+            </div>
+          </details>
+        </div>
+        <div class="agent-feature egg-feature" id="egg-demo">
+          <div><p class="eyebrow">Delicate objects</p>
+            <h2>Grasping <em>an egg.</em></h2>
+          </div>
+          <figure><video controls playsinline preload="none" poster="assets/hero.png" src="assets/robot-demo.mp4" aria-label="Autonomous egg grasping"></video></figure>
+        </div>
+        <div class="agent-feature">
+          <div><p class="eyebrow">Agent-guided writing</p>
+          <h2>Writing <em>on a whiteboard.</em></h2></div><figure id="writing-demo">
+            <video controls playsinline preload="none" poster="assets/teleoperation/agent-writing.jpg" aria-label="Whiteboard writing" width="1280" height="720">
+              <source src="assets/teleoperation/agent-writing.mp4" type="video/mp4">
+            </video>
+            </figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly · Dexterous manipulation</p><a href="#top">Back to top ↑</a></div></footer>
+  <script src="assets/chapters.js" defer></script>
+  <script src="script.js?v=demos" defer></script>
+  <script src="stories.js?v=demos" defer></script>
+</body>
+</html>

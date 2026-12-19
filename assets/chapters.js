@@ -1,0 +1,18 @@
+const previewChapters = [
+  [0 / 25, "Grasp formation"],
+  [200 / 25, "Peeling a banana"],
+  [350 / 25, "Cutting tofu"],
+  [610 / 25, "Lifting a nail"],
+  [680 / 25, "Sweeping"],
+  [755 / 25, "Writing"],
+  [1181 / 25, "Erasing"],
+  [1351 / 25, "Peg insertion"],
+  [1616 / 25, "Fitting gears"],
+  [2138 / 25, "Object sorting"],
+  [2598 / 25, "Hanging a cup"],
+  [2673 / 25, "Lighting a bulb"],
+  [2775 / 25, "Fitting a cap"],
+  [2850 / 25, "Pulling the drawstrings"],
+  [3005 / 25, "Brushing a plush toy"],
+  [3205 / 25, "Pulling a tissue"],
+];
