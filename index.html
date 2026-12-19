@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=demos">
   <link rel="stylesheet" href="stories.css?v=demos">
-  <link rel="stylesheet" href="showcase.css?v=demos">
+  <link rel="stylesheet" href="showcase.css?v=replays">
   <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
   <meta property="og:description" content="Watch DexFly perform everyday tasks, from cutting tofu to writing on a whiteboard.">
 </head>
@@ -30,6 +30,7 @@
         <a href="#results">Results</a>
         <a href="#continuous">Endurance</a>
         <a href="#grasp-demos">Autonomy</a>
+        <a href="#lab">Lift Playground</a>
       </nav>
     </div>
   </header>
@@ -415,10 +416,28 @@
       </div>
     </section>
 
+    <section class="section" id="lab" aria-labelledby="lift-heading">
+      <div class="shell lift-layout">
+        <div>
+          <p class="eyebrow">Simulation replays</p>
+          <h2 id="lift-heading">Lift <em>Playground</em></h2>
+          <p class="section-intro">Watch five successful lifts from the original game. Choose an object to jump to its replay.</p>
+          <div class="lift-choices" role="group" aria-label="Replay a lift">
+            <button type="button" aria-controls="lift-video" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#54678d" d="M4 9 16 3 28 9V23L16 29 4 23Z"/><path fill="#90a4c6" d="M4 9 16 3 28 9 16 15Z"/><path fill="#748db6" d="M4 9 16 15V29L4 23Z"/></svg>Cube</button>
+            <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#efaf2e" d="M10 15a6 6 0 1 1 7-2c6 1 8 4 12 1 1 9-5 13-13 13S1 21 10 15"/><path fill="#e47521" d="M7 9 1 11 7 14Z"/><circle cx="10" cy="9" r="1.3"/></svg>Duck</button>
+            <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="24" rx="4" fill="#e96a28"/><ellipse cx="16" cy="5" rx="8" ry="2.5" fill="#aab4bf"/><path stroke="#ffb978" stroke-width="2" d="M12 10V24"/></svg>Can</button>
+            <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#689483" cx="16" cy="16" r="12"/><circle cx="12" cy="12" r="4" fill="#a2c5b5"/></svg>Ball</button>
+            <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10.5" ry="7.5" transform="rotate(-22 16 16)" stroke="#d88493" stroke-width="7" fill="none"/></svg>Ring</button>
+          </div>
+          <span class="lift-soon">Interactive mode coming soon</span>
+        </div>
+        <video id="lift-video" controls muted playsinline loop preload="none" width="960" height="640" src="assets/lift/replay.mp4" poster="assets/lift/replay.jpg" aria-label="Recorded lifts of a cube, duck, can, ball and ring"></video>
+      </div>
+    </section>
   </main>
   <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly · Dexterous manipulation</p><a href="#top">Back to top ↑</a></div></footer>
   <script src="assets/chapters.js" defer></script>
   <script src="script.js?v=demos" defer></script>
-  <script src="stories.js?v=demos" defer></script>
+  <script src="stories.js?v=replays" defer></script>
 </body>
 </html>

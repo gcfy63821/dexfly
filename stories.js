@@ -337,3 +337,34 @@ new IntersectionObserver(([entry])=>{
   else if(entry.intersectionRatio>=.6 && !motion.matches && !recordings.open &&
           !document.querySelector('dialog[open]')) comparison.play().catch(()=>{});
 },{threshold:[0,.6]}).observe(comparison);
+
+{
+  const replay = document.getElementById('lift-video');
+  const choices = [...document.querySelectorAll('.lift-choices button')];
+  const secondsPerLift = 100 / 15;
+  let activeLift = 0;
+  function highlightLift(index) {
+    if (index === activeLift) return;
+    choices[activeLift].setAttribute('aria-pressed', 'false');
+    choices[index].setAttribute('aria-pressed', 'true');
+    activeLift = index;
+  }
+  function syncLift() {
+    const index = Math.floor((replay.currentTime + .001) / secondsPerLift);
+    highlightLift(Math.min(choices.length - 1, index));
+  }
+  replay.addEventListener('timeupdate', syncLift);
+  replay.addEventListener('seeked', syncLift);
+  choices.forEach((choice, index) => choice.addEventListener('click', () => {
+    replay.currentTime = index * secondsPerLift;
+    highlightLift(index);
+    replay.play().catch(() => replay.focus());
+  }));
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) replay.pause();
+    else if (entry.intersectionRatio >= .45 && !motion.matches && !document.querySelector('dialog[open]')) {
+      replay.play().catch(() => {});
+    }
+  }, {threshold:[0,.45]});
+  observer.observe(replay);
+}
