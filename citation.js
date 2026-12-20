@@ -2,6 +2,15 @@
   const code = document.querySelector('#bibtex');
   const button = document.querySelector('#copy-bibtex');
   const download = document.querySelector('#download-bibtex');
+  const toggle = document.querySelector('#show-bibtex');
+  const source = document.querySelector('#bib-source');
+  function showSource(show) {
+    source.hidden = !show;
+    toggle.setAttribute('aria-expanded', String(show));
+    toggle.textContent = show ? 'Hide BibTeX' : 'View BibTeX';
+    if (show) source.scrollIntoView({block: 'nearest'});
+  }
+  toggle.addEventListener('click', () => showSource(source.hidden));
   let bib;
   try {
     const response = await fetch(download.href);
@@ -28,6 +37,7 @@
       await navigator.clipboard.writeText(bib);
       button.textContent = 'Copied';
     } catch {
+      showSource(true);
       const range = document.createRange();
       range.selectNodeContents(code);
       window.getSelection().removeAllRanges();

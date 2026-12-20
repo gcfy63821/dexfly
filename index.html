@@ -32,8 +32,8 @@
   <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
   <meta property="og:title" content="DexFly: Learning Interaction-Centric Dexterous Control with Sparse Prompts">
   <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
-  <link rel="stylesheet" href="publication.css?v=heroPaper2">
-  <script src="citation.js" defer></script>
+  <link rel="stylesheet" href="publication.css?v=cite3">
+  <script src="citation.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,6 +45,7 @@
         <a class="nav-playground" href="#lab">Playground</a>
         <a href="#demos">Demos</a>
         <button type="button" aria-controls="section-links" aria-expanded="false">Sections</button>
+        <a class="nav-cite" href="#citation" aria-label="Cite DexFly" title="Cite DexFly"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h8v8c0 4-3 6-7 7v-3c2-.6 3.5-1.8 3.5-4H3zm11 0h8v8c0 4-3 6-7 7v-3c2-.6 3.5-1.8 3.5-4H14z"/></svg><span>Cite</span></a>
       </div>
       <nav class="nav-links" id="section-links" aria-label="Main navigation">
         <a href="#overview">Interface</a>
@@ -55,6 +56,7 @@
         <a href="#autonomy">Autonomy</a>
         <a href="#interaction">Training</a>
         <a class="nav-playground" href="#lab">Playground</a>
+        <a class="nav-cite" href="#citation" aria-label="Cite DexFly" title="Cite DexFly"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h8v8c0 4-3 6-7 7v-3c2-.6 3.5-1.8 3.5-4H3zm11 0h8v8c0 4-3 6-7 7v-3c2-.6 3.5-1.8 3.5-4H14z"/></svg><span>Cite</span></a>
       </nav>
     </div>
   </header>
@@ -798,15 +800,21 @@ targets = hand.tick(local_frame)</code></pre>
         <video id="lift-video" controls muted playsinline loop preload="none" width="960" height="640" src="assets/lift/replay.mp4?v=seven" poster="assets/lift/replay.jpg" aria-label="Recorded lifts of a cube, duck, can, ball, ring, battery and marker"></video>
       </div>
     </section>
-    <section id="citation" aria-labelledby="citation-title">
+    <section class="section" id="citation" aria-labelledby="citation-title">
       <div class="shell">
-        <h2 id="citation-title">Citation</h2>
-        <p>If you find DexFly useful in your research, please consider citing our work.</p>
-        <div class="bib-box">
-          <div class="bib-actions">
-            <button type="button" id="copy-bibtex" aria-live="polite" disabled>Copy BibTeX</button>
-            <a href="dexfly.bib" id="download-bibtex" download="dexfly.bib">Download .bib</a>
+        <div class="citation-row">
+          <div>
+            <p class="eyebrow">Citation</p>
+            <h2 id="citation-title">Cite <em>DexFly.</em></h2>
+            <p class="section-intro">If you find DexFly useful in your research, please consider citing our work.</p>
           </div>
+          <div class="bib-actions">
+            <button class="button button-primary" type="button" id="copy-bibtex" aria-live="polite" disabled>Copy BibTeX</button>
+            <a class="button" href="dexfly.bib" id="download-bibtex" download="dexfly.bib">Download .bib ↓</a>
+            <button class="button" type="button" id="show-bibtex" aria-expanded="false" aria-controls="bib-source">View BibTeX</button>
+          </div>
+        </div>
+        <div class="bib-box" id="bib-source" hidden>
           <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">Loading BibTeX…</code></pre>
         </div>
       </div>
