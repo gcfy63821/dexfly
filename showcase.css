@@ -739,3 +739,7 @@
  .hardware-recordings .pose-chip{flex:1;padding:2px;justify-content:center;font-size:10px}
  .hardware-recordings .pose-chip img{width:28px}
 }
+
+#writing-demo,#pouring-demo{scroll-margin-top:28px}
+#pouring-demo summary{padding-block:16px}
+#writing-demo video{height:auto}

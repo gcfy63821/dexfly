@@ -6,7 +6,7 @@ header,.brand,.toolbar,.playback,#views,.lift-choices button{display:flex;align-
 header{height:70px;justify-content:space-between;background:white;padding:0 5%;border-bottom:1px solid #dce1e4}
 a{text-decoration:none;color:inherit}
 .brand{font-size:25px;font-weight:600;letter-spacing:-.045em;gap:9px}
-.back{font-size:14px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:9px;background:#d2ecff;font-size:14px}
 .back:hover{text-decoration:underline}
 main{width:min(91%,1230px);margin:auto;display:grid;grid-template-columns: minmax(235px, .42fr) 1fr;gap:6%;align-items:center;min-height:calc(100svh - 70px);padding:28px 0}
 .tag,.soon,output{font:12px Plex,monospace}

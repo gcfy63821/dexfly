@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=show">
   <link rel="stylesheet" href="stories.css?v=show">
-  <link rel="stylesheet" href="showcase.css?v=sessions1">
+  <link rel="stylesheet" href="showcase.css?v=links2">
   <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
   <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
   <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
@@ -135,7 +135,7 @@
                 <img src="assets/overview/agent.webp" loading="lazy" alt="">
                 <h3>Writing agent</h3>
                 <p>A Code as Policies agent triggers the grip, then guides the wrist through each stroke.</p>
-                <a href="#writing-demo" class="story-link">Watch at normal speed ↓</a>
+                <a href="#writing-demo" class="story-link">Watch whiteboard writing at 1× ↓</a>
               </div>
               <div class="policy-io">
                 <div class="io-in"><small>Command</small>Grasp trigger + optional pose</div>
@@ -554,19 +554,19 @@
             </figure>
           </div>
         </div>
-        <div class="agent-feature">
+        <div class="agent-feature" id="writing-demo">
           <div><p class="eyebrow">Agent-guided writing</p>
           <h2>Code guides the wrist.<br><em>DexFly holds the pen.</em></h2>
           <p class="section-intro">A Code as Policies agent traces each stroke and returns the marker to its holder. DexFly handles the grip.</p></div>
-          <figure id="writing-demo">
-            <video controls playsinline preload="none" poster="assets/teleoperation/agent-writing.jpg" aria-label="Whiteboard writing with a Code as Policies agent" width="1280" height="720">
+          <figure>
+            <video controls muted playsinline preload="none" poster="assets/teleoperation/agent-writing.jpg" aria-label="Whiteboard writing with a Code as Policies agent" width="1280" height="720">
               <source src="assets/teleoperation/agent-writing.mp4" type="video/mp4">
             </video>
             </figure>
         </div>
-        <details class="system-figure agent-pipeline">
-          <summary>Watch the agent writing pipeline</summary>
-          <video controls playsinline preload="none" poster="assets/agentic-pipeline.jpg" aria-label="Agentic pipeline" src="assets/agentic-pipeline.mp4"></video>
+        <details id="pouring-demo" class="system-figure agent-pipeline">
+          <summary>Watch agent-guided pouring · 1:08</summary>
+          <video controls playsinline preload="none" poster="assets/agentic-pipeline.jpg" aria-label="Agent pouring water into a glass" src="assets/agentic-pipeline.mp4"></video>
         </details>
       </div>
     </section>
@@ -658,6 +658,6 @@
   <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly: A Learning-Based Control Interface for Dexterous Hands</p><a href="#top">Back to top ↑</a></div></footer>
   <script src="assets/chapters.js" defer></script>
   <script src="script.js?v=eggpair1" defer></script>
-  <script src="stories.js?v=sessions1" defer></script>
+  <script src="stories.js?v=links2" defer></script>
 </body>
 </html>
