@@ -471,6 +471,7 @@ new IntersectionObserver(([entry])=>{
     choices[activeLift].setAttribute('aria-pressed', 'false');
     choices[index].setAttribute('aria-pressed', 'true');
     activeLift = index;
+    document.querySelector("#open-replays").href = "playground.html?object=" + choices[index].textContent.trim().toLowerCase();
   }
   function syncLift() {
     const index = Math.floor((replay.currentTime + .001) / secondsPerLift);

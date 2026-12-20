@@ -1,0 +1,50 @@
+@font-face{font-family:Plex;src:url(assets/fonts/ibm-plex-mono-normal.woff2);font-display:swap}
+@font-face{font-family:Newsreader;src:url(assets/fonts/newsreader-normal.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#141a21;background:#f3f6f9;font:16px "OPPO Sans 4.0","Helvetica Neue",Arial,sans-serif}
+header,.brand,.toolbar,.playback,#views,.lift-choices button{display:flex;align-items:center}
+header{height:70px;justify-content:space-between;background:white;padding:0 5%;border-bottom:1px solid #dce1e4}
+a{text-decoration:none;color:inherit}
+.brand{font-size:25px;font-weight:600;letter-spacing:-.045em;gap:9px}
+.back{font-size:14px}
+.back:hover{text-decoration:underline}
+main{width:min(91%,1230px);margin:auto;display:grid;grid-template-columns: minmax(235px, .42fr) 1fr;gap:6%;align-items:center;min-height:calc(100svh - 70px);padding:28px 0}
+.tag,.soon,output{font:12px Plex,monospace}
+.tag{text-transform:uppercase;letter-spacing:.06em}
+.tag:before{content:'';display:inline-block;background:#92ceff;width:9px;height:9px;margin-right:9px}
+h1{font-size:clamp(38px,4.6vw,66px);line-height:1.03;letter-spacing:-.055em;font-weight:500;margin:14px 0}
+em{font-weight:400;color:#505f6c}
+p{margin:0;color:#465461;font:19px/1.32 Newsreader,Georgia,serif}
+.lift-choices{display:grid;gap:7px;margin:22px 0}
+button,select{font:inherit;border:1px solid transparent;color:inherit;cursor:pointer;border-radius:9px;background:transparent;padding:8px 12px}
+button:hover,select:hover{background:#eef3f7}
+:focus-visible{outline:3px solid #367bb5;outline-offset:2px}
+.lift-choices button{gap:14px;background:white;border-color:#dce1e4;padding:8px 18px}
+.lift-choices svg{width:30px;height:30px}
+.lift-choices button:hover{border-color:#92ceff}
+button[aria-pressed=true]{background:#d2ecff;border-color:#98c8e9}
+.soon{display:inline-block;background:#edf2c2;border-radius:6px;padding:7px 10px}
+section{background:white;overflow:hidden;border:1px solid #dce1e4;border-radius:20px}
+.toolbar{padding:14px 20px;justify-content:space-between}
+strong{font-size:21px;letter-spacing:-.03em;font-weight:500}
+#views,.playback{gap:4px;font-size:14px}
+video{display:block;background:#efefeb;width:100%;height:auto;max-height:max(340px,calc(100svh - 302px));object-fit:contain;cursor:pointer}
+.controls{padding:10px 20px 16px}
+input{width:100%;margin:0 0 7px;cursor:pointer;accent-color:#397ba9}
+.playback button{min-height:36px}
+#play{background:#141a21;color:white;width:40px}
+#rate{margin-left:auto}
+output{color:#465461;margin-left:5px}
+@media(max-width:760px){
+ header{height:56px}.brand{font-size:21px}
+ main{display:flex;flex-direction:column;min-height:0;gap:18px;padding:24px 0}
+ aside,section{width:100%}h1{font-size:clamp(31px,8vw,42px);margin:10px 0}p{font-size:17px}
+ .lift-choices{grid-template-columns:repeat(5,1fr);margin:16px 0 12px;gap:5px}
+ .lift-choices button{flex-direction:column;gap:4px;padding:7px 0;font-size:12px}
+ .soon{font-size:10px;padding:4px 7px}
+ .controls,.toolbar{padding:10px}strong{font-size:17px}
+ button,select{padding:7px}#views,.playback{font-size:12px;gap:1px}
+ output{font-size:10px;margin:0}#play{width:32px}#rate{padding-inline:2px}
+ #prev,#next{width:29px}
+}
+@media(max-width:360px){output{display:none}}

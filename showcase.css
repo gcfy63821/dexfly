@@ -669,3 +669,6 @@
  .lift-choices button{font-size:12px}
  #lift-heading{margin:10px 0}
 }
+
+.lift-open{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lift-open .lift-soon{font-size:11px}

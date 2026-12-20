@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lift Playground · DexFly</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="playground.css">
+  <script defer src="playground.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="30" height="30">DexFly</a>
+    <a class="back" href="./#lab">← Back to project</a>
+  </header>
+  <main>
+    <aside>
+      <div class="tag">Simulation replays</div>
+      <h1>Lift <em>Playground</em></h1>
+      <p>Choose an object and explore the lift from three angles.</p>
+      <div class="lift-choices" role="group" aria-label="Replay a lift">
+            <button type="button" aria-controls="lift-video" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#54678d" d="M4 9 16 3 28 9V23L16 29 4 23Z"/><path fill="#90a4c6" d="M4 9 16 3 28 9 16 15Z"/><path fill="#748db6" d="M4 9 16 15V29L4 23Z"/></svg>Cube</button>
+            <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#efaf2e" d="M10 15a6 6 0 1 1 7-2c6 1 8 4 12 1 1 9-5 13-13 13S1 21 10 15"/><path fill="#e47521" d="M7 9 1 11 7 14Z"/><circle cx="10" cy="9" r="1.3"/></svg>Duck</button>
+            <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="24" rx="4" fill="#e96a28"/><ellipse cx="16" cy="5" rx="8" ry="2.5" fill="#aab4bf"/><path stroke="#ffb978" stroke-width="2" d="M12 10V24"/></svg>Can</button>
+            <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#689483" cx="16" cy="16" r="12"/><circle cx="12" cy="12" r="4" fill="#a2c5b5"/></svg>Ball</button>
+            <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10.5" ry="7.5" transform="rotate(-22 16 16)" stroke="#d88493" stroke-width="7" fill="none"/></svg>Ring</button>
+          </div>
+
+      <span class="soon">Live control coming soon</span>
+    </aside>
+    <section aria-label="Trajectory replay">
+      <div class="toolbar">
+        <strong id="object-name">Cube</strong>
+        <div id="views" role="group" aria-label="Camera angle">
+          <button data-view="close" aria-pressed="true">Close-up</button>
+          <button data-view="side" aria-pressed="false">Side</button>
+          <button data-view="wide" aria-pressed="false">Wide</button>
+        </div>
+      </div>
+      <video id="lift-video" width="960" height="640" preload="auto" muted playsinline aria-label="Recorded robot lift"></video>
+      <div class="controls">
+        <input id="timeline" aria-label="Replay frame" type="range" min="0" max="99" value="0">
+        <div class="playback">
+          <button id="play" aria-label="Play" title="Play or pause (Space)">▶</button>
+          <button id="prev" aria-label="Previous frame" title="Previous frame (←)">❮</button>
+          <button id="next" aria-label="Next frame" title="Next frame (→)">❯</button>
+          <output id="counter" aria-live="off">001 / 100</output>
+          <select id="rate" aria-label="Playback speed">
+            <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+          <button id="loop" aria-pressed="true" title="Repeat the selected lift">↻ Loop</button>
+        </div>
+        <p id="error" hidden role="alert">Unable to load this view. Try a different angle or reload the page.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
