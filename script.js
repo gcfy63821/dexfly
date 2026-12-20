@@ -71,7 +71,7 @@ document.querySelectorAll('main section video[controls]').forEach(video => {
   video.addEventListener('play', () => {
     document.querySelectorAll('main section video[controls]').forEach(other => {
       if (other === video) return;
-      const group = video.closest('.cut-clips, #demos');
+      const group = video.closest('.cut-clips, #demos, #egg-demo');
       if (group && group.contains(other)) return;
       other.pause();
     });

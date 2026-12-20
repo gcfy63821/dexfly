@@ -705,3 +705,19 @@
 @media(max-width:370px){
  #results .metric-main span{line-height:1.2;min-height:2.4em}
 }
+
+#egg-demo{
+ grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(22px,3vw,46px);
+ align-items:end;scroll-margin-top:90px;border-top:1px solid var(--rule);padding-top:clamp(24px,4vw,60px)
+}
+#egg-demo h2{margin-bottom:clamp(18px,2vw,30px)}
+#egg-demo .section-intro{margin:0;text-wrap:pretty}
+#egg-demo figure{margin-top:clamp(24px,3vw,48px)}
+#egg-demo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:10px}
+#egg-demo figcaption strong{font:500 clamp(18px,1.65vw,24px)/1.15 var(--font);letter-spacing:-.03em}
+#egg-demo figcaption span{font:12px var(--code);color:var(--muted)}
+.agent-pipeline video{width:min(100%,900px);margin:16px auto;border-radius:8px}
+@media(max-width:760px){
+ #egg-demo{grid-template-columns:1fr;gap:16px}
+ #egg-demo figure{width:92%;margin-inline:auto}
+}

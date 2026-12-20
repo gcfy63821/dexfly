@@ -441,6 +441,17 @@ new IntersectionObserver(([entry])=>{
           !document.querySelector('dialog[open]')) comparison.play().catch(()=>{});
 },{threshold:[0,.6]}).observe(comparison);
 
+const graspFilms = document.querySelectorAll('#egg-demo video');
+const graspObserver = new IntersectionObserver(entries => {
+  for (const {target, intersectionRatio} of entries) {
+    if (!intersectionRatio) target.pause();
+    else if (intersectionRatio >= .65 && !motion.matches && !document.querySelector('dialog[open]')) {
+      target.play().catch(() => {});
+    }
+  }
+}, {threshold:[0,.65]});
+graspFilms.forEach(video => graspObserver.observe(video));
+
 const contactFilm = document.querySelector('#same-prompt');
 const contactToggle = document.querySelector('.contact-toggle');
 let contactStopped = false;
