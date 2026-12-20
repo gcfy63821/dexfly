@@ -157,7 +157,7 @@
   const reset = modal.querySelector('#pose-reset');
   let viewer, loading, previous;
   modal.addEventListener('close', () => {
-    if (previous && (visible.has(previous) || (previous.closest('#system, .run-player') && previous.getBoundingClientRect().bottom>0 && previous.getBoundingClientRect().top<innerHeight))) previous.play().catch(()=>{});
+    if (previous && (visible.has(previous) || (previous.closest('#system, #teleop-details, .run-player') && previous.getBoundingClientRect().bottom>0 && previous.getBoundingClientRect().top<innerHeight))) previous.play().catch(()=>{});
   });
   for (const button of document.querySelectorAll('[data-pose]')) {
     button.addEventListener('click', async () => {
@@ -457,13 +457,13 @@ const graspObserver = new IntersectionObserver(entries => {
 graspFilms.forEach(video => graspObserver.observe(video));
 
 const writingDemo = document.querySelector('#writing-demo video');
-const pouringDemo = document.querySelector('#pouring-demo');
-pouringDemo.addEventListener('toggle', () => {
-  if (!pouringDemo.open) pouringDemo.querySelector('video').pause();
-});
-for (const link of document.querySelectorAll('a[href="#writing-demo"]')) {
-  link.addEventListener('click', () => { pouringDemo.open = false; });
-}
+const pouringDemo = document.querySelector('#pouring-demo video');
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) pouringDemo.pause();
+  else if (entry.intersectionRatio >= .6 && !motion.matches && !document.querySelector('dialog[open]')) {
+    pouringDemo.play().catch(() => {});
+  }
+}, {threshold:[0,.6]}).observe(pouringDemo);
 new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) writingDemo.pause();
   else if (entry.intersectionRatio >= .6 && location.hash === '#writing-demo' &&
