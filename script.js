@@ -5,36 +5,62 @@ const film = dialog.querySelector('video');
 const taskLabel = document.querySelector('#preview-task');
 const track = document.querySelector('.chapters');
 const counter = document.querySelector('#preview-number');
-const mixedBackground = document.querySelector('#mixed-background');
-const mixedToggle = document.querySelector('#mixed-toggle');
-const mixedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let mixedEnabled = !mixedMotion.matches;
-let mixedVisible = false;
-function updateMixedPlayback() {
-  if (mixedVisible && mixedEnabled && !document.hidden && !dialog.open) {
-    mixedBackground.play().catch(() => {});
-  } else mixedBackground.pause();
+const backgroundButtons = [...document.querySelectorAll('.background-picker [aria-pressed]')];
+const backgrounds = backgroundButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+const backgroundToggle = document.querySelector('#background-toggle');
+const backgroundMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let backgroundEnabled = !backgroundMotion.matches;
+let backgroundVisible = false;
+let backgroundIndex = 0;
+
+function updateBackgroundPlayback() {
+  const current = backgrounds[backgroundIndex];
+  if (backgroundVisible && backgroundEnabled && !document.hidden && !dialog.open) {
+    current.play().catch(updateBackgroundLabel);
+  } else current.pause();
 }
-function updateMixedLabel() {
-  mixedToggle.textContent = mixedBackground.paused ? '▶' : 'Ⅱ';
-  mixedToggle.setAttribute('aria-label', mixedBackground.paused ? 'Play mixed object sorting' : 'Pause mixed object sorting');
+function updateBackgroundLabel() {
+  const paused = backgrounds[backgroundIndex].paused;
+  backgroundToggle.textContent = paused ? '▶' : 'Ⅱ';
+  backgroundToggle.setAttribute('aria-label', paused ? 'Play background' : 'Pause background');
 }
-mixedToggle.addEventListener('click', () => {
-  mixedEnabled = mixedBackground.paused;
-  updateMixedPlayback();
+function selectBackground(index) {
+  backgrounds[backgroundIndex].pause();
+  backgroundIndex = index;
+  backgrounds.forEach((video,i) => {
+    video.classList.toggle('is-current', i === index);
+    video.setAttribute('aria-hidden', i !== index);
+    backgroundButtons[i].setAttribute('aria-pressed', i === index);
+  });
+  backgrounds[index].currentTime = 0;
+  updateBackgroundPlayback();
+  updateBackgroundLabel();
+}
+backgrounds.forEach((video, i) => {
+  video.addEventListener('play', updateBackgroundLabel);
+  video.addEventListener('pause', updateBackgroundLabel);
+  video.addEventListener('ended', () => {
+    if (backgroundIndex === i) selectBackground((i + 1) % backgrounds.length);
+  });
+  backgroundButtons[i].addEventListener('click', () => {
+    backgroundEnabled = true;
+    selectBackground(i);
+  });
 });
-mixedBackground.addEventListener('play', updateMixedLabel);
-mixedBackground.addEventListener('pause', updateMixedLabel);
-mixedMotion.addEventListener('change', () => {
-  mixedEnabled = !mixedMotion.matches;
-  updateMixedPlayback();
+backgroundToggle.addEventListener('click', () => {
+  backgroundEnabled = backgrounds[backgroundIndex].paused;
+  updateBackgroundPlayback();
+});
+backgroundMotion.addEventListener('change', () => {
+  backgroundEnabled = !backgroundMotion.matches;
+  updateBackgroundPlayback();
 });
 new IntersectionObserver(([entry]) => {
-  mixedVisible = entry.isIntersecting;
-  updateMixedPlayback();
-}).observe(mixedBackground);
-document.addEventListener('visibilitychange', updateMixedPlayback);
-dialog.addEventListener('close', updateMixedPlayback);
+  backgroundVisible = entry.isIntersecting;
+  updateBackgroundPlayback();
+}).observe(document.querySelector('.hero-content'));
+document.addEventListener('visibilitychange', updateBackgroundPlayback);
+dialog.addEventListener('close', updateBackgroundPlayback);
 
 const chapters = previewChapters.map(([start, title]) => {
   const button = document.createElement('button');
@@ -88,7 +114,7 @@ document.querySelector('#watch-film').addEventListener('click', () => {
   resumePreview = !preview.paused;
   preview.pause();
   dialog.showModal();
-  updateMixedPlayback();
+  updateBackgroundPlayback();
   film.currentTime = 0;
   film.play().catch(() => film.focus());
 });
@@ -103,6 +129,10 @@ document.querySelectorAll('main section video[controls]').forEach(video => {
   video.addEventListener('play', () => {
     document.querySelectorAll('main section video[controls]').forEach(other => {
       if (other === video) return;
+      // The bottom of the interface and the demo grid can share the viewport.
+      if (video.muted && other.muted &&
+          ((video.closest('#demos') && other.closest('#overview')) ||
+           (video.closest('#overview') && other.closest('#demos')))) return;
       const group = video.closest('.cut-clips, #demos, #egg-demo');
       if (group && group.contains(other)) return;
       other.pause();

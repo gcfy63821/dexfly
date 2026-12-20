@@ -3,31 +3,20 @@
   const visible = new Set();
   for (const deck of document.querySelectorAll('.deck')) {
     const rail = deck.querySelector('.rail');
-    const pages = [...rail.children];
+    const pages = [...rail.querySelectorAll(':scope > .slide')];
     const tabs = [...deck.querySelectorAll('[data-slide]')];
     const cycle = deck.querySelector('.cycle');
     let current = 0, active = false, running = !reduced.matches, timer, start;
     const reel = deck.querySelector('.grasp-reel video');
     if (reel) {
       const picks = [...deck.querySelectorAll('[data-pick]')];
-      const copy = reel.closest('.slide').querySelector('.source-copy');
-      const egg = [copy.querySelector('h3').textContent, copy.querySelector('p').textContent];
-      const examples = [
-        egg,
-        ['Lift a carton.', 'The planner guides the wrist toward the box. DexFly closes the fingers around its flat sides.'],
-        ['Lift a tube.', 'The fingers wrap around a curved surface as the wrist lifts the tube from the table.']
-      ];
       let selected = 0;
       function updatePick(){
         const i = picks.findLastIndex(b => reel.currentTime >= Number(b.dataset.pick));
         if (i < 0 || i === selected) return;
         selected = i;
         picks.forEach((b,j)=>b.setAttribute('aria-pressed', i===j));
-        reel.setAttribute('aria-label',examples[i][0]);
-        copy.querySelector('p').textContent = examples[i][1];
-        const link = copy.querySelector('a');
-        link.href = i ? '#policy-auto' : '#egg-demo';
-        link.textContent = i ? 'Watch the full run · 2:49 ↓' : 'Watch the full grasp ↓';
+        reel.setAttribute('aria-label','Autonomous grasp: '+picks[i].textContent);
       }
       picks.forEach(b=>b.onclick=()=>{
         reel.currentTime = Number(b.dataset.pick);
@@ -36,6 +25,15 @@
       });
       reel.addEventListener('timeupdate',updatePick);
     }
+    let exploring = false, deadline = 0, remaining = 10000;
+    const explorer = reel && interfaceExplorer(rail, reduced, (value, reset) => {
+      if (reset) { exploring = false; return; }
+      if (value && !exploring && deadline) remaining = Math.max(0, deadline - performance.now());
+      exploring = value;
+      if (exploring) clearTimeout(timer);
+      else if (active && running && sequenceAt(current)?.ended) show(current+1);
+      else schedule(true);
+    });
     const sequences = [...deck.querySelectorAll('.handover-cues, .grasp-reel video')];
     const sequenceAt = index => sequences.find(video=>pages[index].contains(video));
     for (const video of sequences) {
@@ -46,7 +44,7 @@
       });
       video.addEventListener('error',()=>{if(pages[current].contains(video)) schedule()});
       video.addEventListener('ended',()=>{
-        if(!active || document.hidden || !pages[current].contains(video)) return;
+        if(exploring || !active || document.hidden || !pages[current].contains(video)) return;
         if(running) show(current+1);
         else if(!reduced.matches) video.play().catch(()=>{});
       });
@@ -64,22 +62,28 @@
       document.querySelectorAll('dialog').forEach(dialog=>
         observer.observe(dialog, {attributes:true,attributeFilter:['open']}));
     }
-    function schedule() {
+    function schedule(resume = false) {
       syncWindows();
       clearTimeout(timer);
       cycle.textContent = running ? 'Ⅱ' : '▶';
       cycle.setAttribute('aria-label', (running ? 'Pause' : 'Start')+' automatic rotation');
-      deck.classList.remove('counting');
-      if (!active || !running || document.hidden || document.querySelector('dialog[open]')) return;
+      if (resume !== true) {
+        remaining = 10000;
+        deadline = 0;
+        deck.classList.remove('counting');
+      }
+      if (exploring || !active || !running || document.hidden || document.querySelector('dialog[open]')) return;
       void deck.offsetWidth;
       deck.classList.add('counting');
       const sequence = sequenceAt(current);
       if (sequence && !sequence.error && !reduced.matches) return;
-      timer = setTimeout(()=>show(current+1),10000);
+      deadline = performance.now()+remaining;
+      timer = setTimeout(()=>show(current+1),remaining);
     }
     function show(index,manual=false) {
       const next = (index+pages.length)%pages.length;
       if (manual) running=false;
+      if (next !== current) explorer?.reset();
       if (next!==current && pages[current].contains(document.activeElement)) rail.focus({preventScroll:true});
       if (next !== current && sequenceAt(next)) {
         sequenceAt(next).currentTime=0;
@@ -114,8 +118,8 @@
         show(current+(e.key==='ArrowRight'?1:-1),true);
       }
     });
-    rail.addEventListener('click',e=>{if(e.target.closest('video,button,a')){running=false;schedule()}});
-    rail.addEventListener('focusin',e=>{if(e.target!==rail){running=false;schedule()}});
+    rail.addEventListener('click',e=>{if(!e.target.closest('.io-info') && e.target.closest('video,button,a')){running=false;schedule()}});
+    rail.addEventListener('focusin',e=>{if(e.target!==rail && !e.target.closest('.io-info')){running=false;schedule()}});
     rail.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true});
     rail.addEventListener('touchend',e=>{
       if(!start) return;
@@ -134,8 +138,9 @@
     },{passive:false});
     new IntersectionObserver(([entry])=>{
       active=entry.intersectionRatio>=.38;
+      if (!entry.isIntersecting) explorer?.close();
       show(current);
-    },{threshold:.38}).observe(rail);
+    },{threshold:[0,.38]}).observe(rail);
     document.addEventListener('visibilitychange',()=>show(current));
     document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('close',schedule));
     reduced.addEventListener('change',()=>{running=!reduced.matches;show(current)});
@@ -433,9 +438,6 @@ function revealRecordings(){
   if(location.hash==='#policy-auto') recordings.open=true;
 }
 window.addEventListener('hashchange',revealRecordings);
-document.querySelector('.grasp-reel').closest('article').querySelector('a').addEventListener('click',event=>{
-  if(event.currentTarget.hash==='#policy-auto') recordings.open=true;
-});
 revealRecordings();
 new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting) comparison.pause();
@@ -520,4 +522,135 @@ new IntersectionObserver(([entry])=>{
     }
   }, {threshold:[0,.45]});
   observer.observe(replay);
+}
+
+function interfaceExplorer(rail, reduced, onExplore) {
+  const help = rail.querySelector('.explore-hint');
+  const touch = matchMedia('(hover: none)');
+  const setHint = () => {
+    help.textContent = (touch.matches ? 'Tap' : 'Hover') + ' to explore the interface.';
+  };
+  setHint();
+  touch.addEventListener('change', setHint);
+  const controllers = [
+    'The operator guides the wrists through an exoskeleton and selects a grasp with a button press.',
+    'A grasp planner determines the wrist pose and provides a grasp prompt for DexFly to execute.',
+    'An agent selects a grasp from the prompt library and generates wrist motions to perform the task.'
+  ];
+  let node, tip, leaveTimer, pinned;
+  function position() {
+    if (!tip) return;
+    const box = node.getBoundingClientRect();
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    const pad = 12, top = document.querySelector('.site-header').getBoundingClientRect().bottom + 6;
+    const center = rail.querySelector('.policy-io').getBoundingClientRect();
+    let x = Math.max(pad, Math.min(box.left+(box.width-w)/2, innerWidth-w-pad));
+    let y = box.top-h-8;
+    if (pinned && node.dataset.module === 'wrist' && innerWidth <= 950 && box.bottom+h+pad+8 < innerHeight) {
+      y = box.bottom+8;
+    } else if (pinned && node.dataset.module === 'wrist' && box.right+w+pad+16 < innerWidth) {
+      x = box.right+16;
+      y = box.top+(box.height-h)/2;
+    } else if (center.left > w+pad && node.closest('.policy-io')) {
+      x = Math.max(pad, center.left-w-65);
+      y = box.top+(box.height-h)/2;
+    } else if (y < top) {
+      if (innerHeight-box.bottom >= h+pad) y = box.bottom+8;
+      else if (box.right+w+pad+60 < innerWidth || box.left > w+pad+60) {
+        x = box.right+w+pad+60 < innerWidth ? box.right+60 : box.left-w-60;
+        y = box.top+(box.height-h)/2;
+      } else if (innerHeight-box.bottom > box.top-top) y = box.bottom+8;
+    }
+    tip.style.left = Math.round(x)+'px';
+    tip.style.top = Math.round(Math.max(top,Math.min(y,innerHeight-h-pad)))+'px';
+  }
+  function dismiss() {
+    clearTimeout(leaveTimer);
+    if (!tip) return;
+    tip.hidden = true;
+    tip.classList.remove('pinned');
+    tip.querySelector('video')?.pause();
+    node.querySelector('.io-info').setAttribute('aria-expanded','false');
+    node.classList.remove('info-pinned');
+    delete rail.dataset.explore;
+    node = tip = null;
+    pinned = false;
+  }
+  function close() {
+    if (!tip) return;
+    dismiss();
+    onExplore(false);
+  }
+  function leave() {
+    clearTimeout(leaveTimer);
+    if (!pinned) leaveTimer = setTimeout(close, 150);
+  }
+  function open(target) {
+    clearTimeout(leaveTimer);
+    if (node === target) return;
+    dismiss();
+    node = target;
+    const kind = node.dataset.module;
+    rail.dataset.explore = kind;
+    tip = document.getElementById('info-'+kind);
+    if (kind === 'wrist') {
+      tip.querySelector('strong').textContent = node.querySelector('h3').textContent;
+      tip.querySelector('p').textContent = controllers[rail.parentElement.dataset.current];
+    }
+    node.querySelector('.io-info').setAttribute('aria-expanded','true');
+    tip.hidden = false;
+    tip.scrollTop = 0;
+    position();
+    if (!reduced.matches) tip.querySelector('video')?.play().catch(()=>{});
+    onExplore(true);
+  }
+  for (const panel of rail.parentElement.querySelectorAll('.io-tip')) {
+    panel.addEventListener('pointerenter',()=>clearTimeout(leaveTimer));
+    panel.addEventListener('pointerleave',leave);
+  }
+  for (const target of rail.querySelectorAll('[data-module]')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'io-info';
+    button.textContent = 'i';
+    button.setAttribute('aria-label','About '+target.querySelector('small,h3').textContent.trim());
+    button.setAttribute('aria-controls','info-'+target.dataset.module);
+    button.setAttribute('aria-describedby','info-'+target.dataset.module);
+    button.setAttribute('aria-expanded','false');
+    (target.querySelector('.io-output') || target).append(button);
+    target.addEventListener('pointerenter',e=>{
+      if (!pinned && e.pointerType === 'mouse' && !touch.matches) open(target);
+    });
+    target.addEventListener('pointerleave',e=>{
+      if (e.pointerType==='mouse' && node===target && !button.matches(':focus-visible')) {
+        leave();
+      }
+    });
+    button.addEventListener('focus',()=>{if (button.matches(':focus-visible')) open(target)});
+    button.addEventListener('blur',()=>{if (node === target && !pinned) close()});
+    target.addEventListener('click',e=>{
+      if (e.target.closest('video,a,button:not(.io-info)')) { close(); return; }
+      if (node === target && pinned) return close();
+      open(target);
+      pinned = true;
+      tip.classList.add('pinned');
+      target.classList.add('info-pinned');
+      position();
+    });
+  }
+  document.addEventListener('pointerdown',e=>{
+    if (tip && !node.contains(e.target) && !tip.contains(e.target)) close();
+  });
+  document.addEventListener('focusin',e=>{
+    if (tip && !node.contains(e.target) && !tip.contains(e.target)) close();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') close()});
+  window.addEventListener('resize',position);
+  window.addEventListener('scroll',()=>{
+    if (!tip) return;
+    const r = node.getBoundingClientRect();
+    if (r.bottom < 60 || r.top > innerHeight) close();
+    else position();
+  },{passive:true});
+  return {close, reset(){dismiss(); onExplore(false, true)}};
 }

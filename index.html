@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=show">
   <link rel="stylesheet" href="stories.css?v=show">
-  <link rel="stylesheet" href="showcase.css?v=mixedLocal1">
+  <link rel="stylesheet" href="showcase.css?v=writingFirst1">
   <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
   <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
   <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
@@ -42,8 +42,13 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="shell hero-layout">
         <div class="hero-content">
-          <video id="mixed-background" muted loop playsinline preload="none" poster="assets/system/mixed.jpg?v=bottle1" src="assets/system/mixed.mp4?v=bottle1" aria-label="Mixed objects sorting"></video>
-          <button type="button" id="mixed-toggle" aria-controls="mixed-background" aria-label="Play mixed object sorting">▶</button>
+          <video class="hero-background is-current" id="writing-background" muted playsinline preload="none" poster="assets/stories/agent.jpg" src="assets/stories/agent.mp4" aria-label="Agent writing at 4× speed"></video>
+          <video class="hero-background" id="mixed-background" muted playsinline preload="none" poster="assets/system/mixed.jpg?v=bottle1" src="assets/system/mixed.mp4?v=bottle1" aria-label="Mixed objects sorting" aria-hidden="true"></video>
+          <div class="background-picker" role="group" aria-label="Background demonstrations">
+            <button type="button" aria-controls="writing-background" aria-pressed="true">Agent writing</button>
+            <button type="button" aria-controls="mixed-background" aria-pressed="false">Sorting</button>
+            <button type="button" id="background-toggle" aria-controls="writing-background mixed-background" aria-label="Play background">▶</button>
+          </div>
           <h1 id="hero-title">Leave the <span class="hero-fingers">fingers</span> to<br><em><span class="brand-mark" aria-hidden="true"></span>DexFly.</em></h1>
           <p class="hero-description">A glove-free interface for dexterous teleoperation.</p>
           <p class="hero-explainer">Guide the wrist and specify the intended grasp. <span>DexFly coordinates the fingers through physical interaction.</span></p>
@@ -89,76 +94,117 @@
       <div class="shell">
         <div class="deck use-cases">
           <p class="eyebrow">The DexFly interface</p>
-          <h2 id="overview-title">From high-level intent <em>to finger control.</em></h2>
-          <p class="io-lead">A person, planner or agent guides the wrist. DexFly connects that high-level controller to the hand, turning a grasp command and sensory feedback into finger motion.</p>
-          <div class="deck-nav"><div class="deck-choices"><button type="button" data-slide="0" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/handover.jpg" src="assets/stories/handover-preview.mp4"></video><span>Dexterous teleoperation</span></button><button type="button" data-slide="1" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/egg.jpg" src="assets/stories/egg-preview.mp4"></video><span>Autonomous grasping</span></button><button type="button" data-slide="2" aria-pressed="true"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/agent.jpg" src="assets/stories/agent-preview.mp4"></video><span>Agent writing</span></button></div><div class="deck-arrows"><button type="button" class="cycle" aria-label="Pause automatic rotation">Ⅱ</button><button type="button" data-step="-1" aria-label="Previous slide">←</button><button type="button" data-step="1" aria-label="Next slide">→</button></div></div>
+          <div class="interface-head">
+            <h2 id="overview-title">You specify the intent.<br><em>DexFly handles the interaction.</em></h2>
+            <p class="io-lead">DexFly provides a shared control interface for human operators, grasp planners, and AI agents. Given an interaction prompt and sensory feedback, it coordinates the fingers while the high-level controller guides the wrist.</p>
+          </div>
+          <div class="deck-nav"><div class="deck-choices"><button type="button" data-slide="0" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/handover.jpg" src="assets/stories/handover-preview.mp4"></video><span>Teleoperation</span></button><button type="button" data-slide="1" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/picks.jpg" src="assets/stories/picks-preview.mp4"></video><span>Autonomous grasping</span></button><button type="button" data-slide="2" aria-pressed="true"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/agent.jpg" src="assets/stories/agent-preview.mp4"></video><span>Agent-guided manipulation</span></button></div><div class="deck-arrows"><button type="button" class="cycle" aria-label="Pause automatic rotation">Ⅱ</button><button type="button" data-step="-1" aria-label="Previous slide">←</button><button type="button" data-step="1" aria-label="Next slide">→</button></div></div>
           <div class="rail" tabindex="0" aria-label="Ways to use DexFly">
-            <article class="slide use-case">
-              <div class="source-copy">
-                <small>High-level control</small>
-                <img src="assets/overview/operator.webp" loading="lazy" alt="">
-                <h3>Operator</h3>
-                <p>An exoskeleton guides both wrists. A button triggers a grasp for each hand.</p>
-                <a href="#system" class="story-link">See how contact shapes a grasp ↓</a>
+            <span class="explore-hint">Hover to explore the interface.</span>
+            <div class="policy-io">
+              <div class="io-in" data-module="prompt">
+                <small>Interaction prompt</small>Intended grasp
               </div>
-              <div class="policy-io">
-                <div class="io-in"><small>Command</small>Grasp trigger + optional pose</div>
-                <div class="io-policy">
-                  <h3><span class="brand-mark" aria-hidden="true"></span>DexFly</h3>
-                  <div class="io-stages"><img src="assets/overview/select.webp" loading="lazy" alt="Approach"><span>→</span><img src="assets/overview/adapt.webp" loading="lazy" alt="Adapt"><span>→</span><img src="assets/overview/hold.webp" loading="lazy" alt="Hold"></div>
+              <span class="flow-in" aria-hidden="true">↓</span>
+              <div class="io-policy" data-module="policy">
+                <h3><span class="brand-mark" aria-hidden="true"></span>DexFly</h3>
+                <span class="policy-label">Adaptive finger policy</span>
+                <div class="io-stages">
+                  <img src="assets/overview/select.webp" alt="Approach"><span>→</span>
+                  <img src="assets/overview/adapt.webp" alt="Adapt"><span>→</span>
+                  <img src="assets/overview/hold.webp" alt="Hold">
                 </div>
-                <div class="io-feedback"><small>Feedback from the hand</small>Joint motion + fingertip forces</div>
               </div>
-              <figure>
-                <div class="io-output"><small>Output to the hand</small>22 finger joint targets</div>
+              <span class="flow-back" aria-hidden="true">↑</span>
+              <div class="io-feedback" data-module="context">
+                <small>Interaction context</small>Proprioception + Touch
+              </div>
+            </div>
+            <article class="slide use-case">
+              <div class="source-copy" data-module="wrist">
+                <small>Wrist controller</small>
+                <img src="assets/overview/operator.webp" loading="lazy" alt="">
+                <h3>Human operator</h3>
+                <p>Guide the wrist and press a button to grasp.</p>
+                <a href="#teleop-system" class="story-link">Watch bimanual handover ↓</a>
+              </div>
+              <figure data-module="output">
+                <div class="io-output"><small>Finger action</small>22 joint targets at 30 Hz</div>
                 <video class="story-movie handover-cues" muted playsinline controls preload="none" aria-label="Rod handover. Right hand uses Writing Tripod. Left hand uses Precision Sphere." poster="assets/stories/handover.jpg" src="assets/stories/handover-cues.mp4?v=metal"></video><figcaption>Rod handover</figcaption></figure>
             </article>
             <article class="slide use-case">
-              <div class="source-copy">
-                <small>High-level control</small>
+              <div class="source-copy" data-module="wrist">
+                <small>Wrist controller</small>
                 <img src="assets/overview/planner.webp" loading="lazy" alt="">
                 <h3>Grasp planner</h3>
-                <p>AnyDexGrasp positions the wrist above the egg and triggers the grasp.</p>
-                <a href="#egg-demo" class="story-link">Watch the full grasp ↓</a>
+                <p>Plan the wrist pose and delegate finger control to DexFly.</p>
+                <a href="#automatic-pipeline" class="story-link">Watch the full pipeline ↓</a>
               </div>
-              <div class="policy-io">
-                <div class="io-in"><small>Command</small>Grasp trigger + optional pose</div>
-                <div class="io-policy">
-                  <h3><span class="brand-mark" aria-hidden="true"></span>DexFly</h3>
-                  <div class="io-stages"><img src="assets/overview/select.webp" loading="lazy" alt="Approach"><span>→</span><img src="assets/overview/adapt.webp" loading="lazy" alt="Adapt"><span>→</span><img src="assets/overview/hold.webp" loading="lazy" alt="Hold"></div>
-                </div>
-                <div class="io-feedback"><small>Feedback from the hand</small>Joint motion + fingertip forces</div>
-              </div>
-              <figure class="grasp-reel">
-                <div class="io-output"><small>Output to the hand</small>22 finger joint targets</div>
-                <video class="story-movie" muted playsinline controls preload="none" aria-label="Autonomous grasps of an egg, a carton and a tube" poster="assets/stories/egg.jpg" src="assets/stories/picks.mp4"></video>
+              <figure data-module="output" class="grasp-reel">
+                <div class="io-output"><small>Finger action</small>22 joint targets at 30 Hz</div>
+                <video class="story-movie" muted playsinline controls preload="none" aria-label="Autonomous grasps of a potato chip can and a puzzle cube" poster="assets/stories/picks.jpg" src="assets/stories/picks.mp4?v=chipsCube1"></video>
                 <figcaption>
-                  <button type="button" data-pick="0" aria-pressed="true">Egg</button>
-                  <button type="button" data-pick="11" aria-pressed="false">Carton</button>
-                  <button type="button" data-pick="16.5" aria-pressed="false">Tube</button>
+                  <button type="button" data-pick="0" aria-pressed="true">Chip can</button>
+                  <button type="button" data-pick="14.4" aria-pressed="false">Puzzle cube</button>
                 </figcaption>
               </figure>
             </article>
             <article class="slide use-case">
-              <div class="source-copy">
-                <small>High-level control</small>
+              <div class="source-copy" data-module="wrist">
+                <small>Wrist controller</small>
                 <img src="assets/overview/agent.webp" loading="lazy" alt="">
-                <h3>Writing agent</h3>
-                <p>A Code as Policies agent triggers the grip, then guides the wrist through each stroke.</p>
+                <h3>AI agent</h3>
+                <p>Select a grasp and guide the wrist through the task.</p>
                 <a href="#writing-demo" class="story-link">Watch whiteboard writing at 1× ↓</a>
               </div>
-              <div class="policy-io">
-                <div class="io-in"><small>Command</small>Grasp trigger + optional pose</div>
-                <div class="io-policy">
-                  <h3><span class="brand-mark" aria-hidden="true"></span>DexFly</h3>
-                  <div class="io-stages"><img src="assets/overview/select.webp" loading="lazy" alt="Approach"><span>→</span><img src="assets/overview/adapt.webp" loading="lazy" alt="Adapt"><span>→</span><img src="assets/overview/hold.webp" loading="lazy" alt="Hold"></div>
-                </div>
-                <div class="io-feedback"><small>Feedback from the hand</small>Joint motion + fingertip forces</div>
-              </div>
-              <figure>
-                <div class="io-output"><small>Output to the hand</small>22 finger joint targets</div>
+              <figure data-module="output">
+                <div class="io-output"><small>Finger action</small>22 joint targets at 30 Hz</div>
                 <video class="story-movie" muted playsinline loop controls preload="none" aria-label="Agent writing on a whiteboard at 4× speed" poster="assets/stories/agent.jpg" src="assets/stories/agent.mp4"></video><figcaption>Agent writing <span>4×</span></figcaption></figure>
-            </article></div>
+            </article>
+          </div>
+          <p class="interface-takeaway">Different controllers. The same finger policy.</p>
+          <div class="io-tip" role="tooltip" id="info-wrist" hidden>
+            <strong></strong>
+            <p></p>
+            <p class="trigger-note">The controller triggers the policy when it’s time to grasp.</p>
+          </div>
+          <div class="io-tip" role="tooltip" id="info-prompt" hidden>
+            <strong>What should the hand do?</strong>
+            <p>An interaction prompt specifies the intended grasp. DexFly uses it as guidance while adapting finger motion to physical contact.</p>
+            <b>Supported representations</b>
+            <div class="io-examples">
+              <span><span class="pose-sample" aria-hidden="true"><img src="assets/prompts/metal/13.png" alt=""><svg viewBox="0 0 140 140"><path d="M24 87 32 54 53 33 68 25 M61 86 84 78 108 71"/><circle cx="24" cy="87" r="5"/><circle cx="32" cy="54" r="5"/><circle cx="53" cy="33" r="5"/><circle cx="68" cy="25" r="5"/><circle cx="61" cy="86" r="5"/><circle cx="84" cy="78" r="5"/><circle cx="108" cy="71" r="5"/></svg></span><b>J</b>Joint angles</span>
+              <span><span class="pose-sample" aria-hidden="true"><img src="assets/prompts/metal/20.png" alt=""><svg viewBox="0 0 140 140"><circle cx="105" cy="16" r="6"/><circle cx="86" cy="18" r="6"/><circle cx="67" cy="24" r="6"/><circle cx="52" cy="35" r="6"/><circle cx="112" cy="43" r="6"/></svg></span><b>F</b>Fingertip positions</span>
+              <span><span class="pose-sample" aria-hidden="true"><img src="assets/prompts/metal/15.png" alt=""><svg viewBox="0 0 140 140"><circle cx="89" cy="47" r="6"/><circle cx="75" cy="57" r="6"/><circle cx="58" cy="61" r="6"/><circle cx="44" cy="67" r="6"/></svg></span><b>C</b>Contact targets</span>
+            </div>
+            <p>Prompts can specify individual fingers or combine multiple representations in simulation.</p>
+          </div>
+          <div class="io-tip" role="tooltip" id="info-context" hidden>
+            <strong>What does the hand sense?</strong>
+            <p>DexFly uses recent joint motion and fingertip forces to infer how the hand interacts with the object.</p>
+            <div class="touch-diagram" aria-hidden="true">
+              <img src="assets/prompts/metal/13.png" alt="">
+              <svg viewBox="0 0 140 140">
+                <circle cx="108" cy="15" r="6"/><circle cx="87" cy="17" r="5"/><circle cx="68" cy="23" r="5"/>
+                <circle cx="54" cy="33" r="4"/><circle cx="124" cy="59" r="7"/>
+              </svg>
+            </div>
+            <ul>
+              <li><b>Proprioception</b> — Joint positions and velocities</li>
+              <li><b>Touch</b> — Per-finger contact forces</li>
+            </ul>
+          </div>
+          <div class="io-tip" role="tooltip" id="info-policy" hidden>
+            <strong>How does DexFly adapt?</strong>
+            <p>A learned finger policy combines the interaction prompt with sensory feedback to determine how each finger should move.</p>
+            <p>As one finger makes contact, others can continue closing to establish a stable grasp.</p>
+          </div>
+          <div class="io-tip" role="tooltip" id="info-output" hidden>
+            <strong>What does DexFly output?</strong>
+            <p>DexFly predicts target angles for all 22 finger joints at 30 Hz during grasp formation. The resulting targets are held until release.</p>
+            <video muted playsinline loop preload="none" poster="assets/system/same-prompt.jpg" src="assets/system/same-prompt.mp4" aria-label="Finger closure on three objects"></video>
+            <p>Wrist motion remains under the high-level controller.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -558,7 +604,7 @@
           </div>
           <div class="grasp-context">
             <p class="section-intro">AnyDexGrasp positions the wrist. DexFly adjusts the fingers as they touch the shell and holds the egg through the lift.</p>
-            <figure>
+            <figure id="automatic-pipeline">
               <figcaption><strong>Automatic pipeline</strong><span>3:24 · 1×</span></figcaption>
               <video controls muted playsinline preload="none" poster="assets/automatic-pipeline.jpg" src="assets/automatic-pipeline.mp4" aria-label="Autonomous grasping of multiple objects at original speed, with pauses removed"></video>
             </figure>
@@ -632,7 +678,7 @@
               <div><h3>Let the hand shape the grasp.</h3>
                 <p>A grasp prompt is optional. Joint motion and fingertip forces guide each finger as the hand closes.</p>
               </div>
-              <iframe src="interaction.html?v=show" title="How contact shapes a grasp" loading="lazy"></iframe>
+              <iframe src="interaction.html?v=jointTouch" title="How contact shapes a grasp" loading="lazy"></iframe>
             </article>
           </div>
         </div>
@@ -667,7 +713,7 @@
   </dialog>
   <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly: A Learning-Based Control Interface for Dexterous Hands</p><a href="#top">Back to top ↑</a></div></footer>
   <script src="assets/chapters.js" defer></script>
-  <script src="script.js?v=mixedLocal1" defer></script>
-  <script src="stories.js?v=routes1" defer></script>
+  <script src="script.js?v=writingFirst1" defer></script>
+  <script src="stories.js?v=skyPicks1" defer></script>
 </body>
 </html>
