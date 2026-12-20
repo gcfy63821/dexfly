@@ -58,7 +58,7 @@ backgroundMotion.addEventListener('change', () => {
 new IntersectionObserver(([entry]) => {
   backgroundVisible = entry.isIntersecting;
   updateBackgroundPlayback();
-}).observe(document.querySelector('.hero-content'));
+}).observe(document.querySelector('#writing-background'));
 document.addEventListener('visibilitychange', updateBackgroundPlayback);
 dialog.addEventListener('close', updateBackgroundPlayback);
 
@@ -129,12 +129,8 @@ document.querySelectorAll('main section video[controls]').forEach(video => {
   video.addEventListener('play', () => {
     document.querySelectorAll('main section video[controls]').forEach(other => {
       if (other === video) return;
-      // The bottom of the interface and the demo grid can share the viewport.
-      if (video.muted && other.muted &&
-          ((video.closest('#demos') && other.closest('#overview')) ||
-           (video.closest('#overview') && other.closest('#demos')))) return;
-      const group = video.closest('.cut-clips, #demos, #egg-demo');
-      if (group && group.contains(other)) return;
+      const group = video.closest('.cut-clips, #demos, #egg-demo, .agent-films');
+      if (group && group.contains(other) && video.muted && other.muted) return;
       other.pause();
     });
   });
@@ -181,8 +177,11 @@ new IntersectionObserver(([entry]) => {
 {
   const header = document.querySelector('.site-header');
   const menu = header.querySelector('[aria-controls="section-links"]');
-  const links = [...header.querySelectorAll('.nav-links a')];
-  const sections = links.map(link => document.querySelector(link.hash));
+  const links = [...header.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const sectionLinks = new Map(links.map(link => [link.hash.slice(1),link]));
+  sectionLinks.set('continuous', sectionLinks.get('demos'));
+  sectionLinks.set('teleop-details', sectionLinks.get('demos'));
   const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
   menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
   document.addEventListener('click', event => {
@@ -197,17 +196,17 @@ new IntersectionObserver(([entry]) => {
       menu.focus();
     }
   });
-  let previous = -1;
+  let previous;
   function markSection() {
-    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const index = bottom ? links.length - 1 :
-      sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .32);
-    if (previous === index) return;
-    links[previous]?.removeAttribute('aria-current');
-    links[index]?.setAttribute('aria-current', 'location');
-    previous = index;
+    const section = sections.findLast(el => el.getBoundingClientRect().top <= innerHeight * .32);
+    const active = sectionLinks.get(section?.id);
+    if (previous === active) return;
+    previous?.removeAttribute('aria-current');
+    active?.setAttribute('aria-current', 'location');
+    previous = active;
   }
-
+  new ResizeObserver(markSection).observe(document.querySelector('main'));
+  addEventListener('pageshow',markSection);
   addEventListener('scroll', markSection, {passive:true});
   addEventListener('resize', markSection);
   markSection();

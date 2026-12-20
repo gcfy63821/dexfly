@@ -1,7 +1,8 @@
-.hero .hero-content h1{text-shadow:0 2px 12px #10283e70}
+.hero .hero-content h1{text-shadow:0 2px 14px #10283ea8,0 1px 4px #10283e66}
 @media(min-width:701px){
  .hero .hero-content{min-height:clamp(490px,100svh - 164px,860px);padding:clamp(100px,16svh,210px) 0 20px}
- .hero .hero-content::before{background:linear-gradient(transparent 21%,#183c5933 32%,#254966ad 53%,#365f80e8 74%,#365f80)}
+ .hero .hero-content::before{background:linear-gradient(transparent 30%,#25496633 42%,#365f80ad 58%,#365f80e8 74%,#365f80)}
+ .hero .hero-content:has(#mixed-background.is-current)::before{background:linear-gradient(transparent 26%,#16355055 39%,#365f80cc 56%,#365f80 78%)}
  .hero .cover-film{width:min(100%,max(390px,100svh - 204px));justify-self:center;margin-block:16px}
  .hero .hero-actions{margin-top:18px}
  .hero h1{margin-bottom:12px}
@@ -16,12 +17,12 @@
  .hero .hero-routes{margin:0}
 }
 @media(max-width:700px){
- .hero{background:linear-gradient(#365f80 66%,#7faed2)}
+ .hero{background:linear-gradient(#365f80 64%,#a4ceeb)}
  .hero .hero-layout{position:relative;isolation:isolate;text-align:center;row-gap:0;padding-top:clamp(162px,25svh,280px)}
  .hero .hero-content{display:contents}
  .hero .hero-content::before,.hero .hero-background{height:clamp(360px,53svh,620px)}
- .hero #writing-background{top:-5svh;object-position:31% 70%}
- .hero .hero-content::before{background:linear-gradient(transparent 28%,#3055769a 47%,#365f80 91%)}
+ .hero #writing-background{height:min(90vw,46svh);top:0;object-position:50% 48%}
+ .hero .hero-content::before{background:linear-gradient(transparent 40%,#365f8066 56%,#365f80 91%)}
  .hero .hero-content h1{margin:0 0 9px}
  .hero .hero-content h1 em,.hero .hero-actions,.hero .hero-routes,.hero-how{justify-content:center}
  .hero .hero-description{text-wrap:balance}
@@ -92,4 +93,9 @@
 #bibtex span:first-child,#bibtex span:nth-child(2){color:#725493}
 @media(max-width:700px){
  .bib-box pre{font-size:12px;padding:12px}
+}
+@media(min-width:1000px){
+ .hero .publication{container-type:inline-size;width:100%}
+ #paper-title{font-size:min(3.48cqw,22px);line-height:1.24}
+ #paper-title strong{font-size:1.18em}
 }

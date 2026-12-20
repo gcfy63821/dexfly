@@ -445,7 +445,7 @@ new IntersectionObserver(([entry])=>{
           !document.querySelector('dialog[open]')) comparison.play().catch(()=>{});
 },{threshold:[0,.6]}).observe(comparison);
 
-const graspFilms = document.querySelectorAll('#egg-demo video');
+const graspFilms = document.querySelectorAll('#egg-demo video, .agent-films video');
 const graspObserver = new IntersectionObserver(entries => {
   for (const {target, intersectionRatio} of entries) {
     if (!intersectionRatio) target.pause();
@@ -455,22 +455,6 @@ const graspObserver = new IntersectionObserver(entries => {
   }
 }, {threshold:[0,.65]});
 graspFilms.forEach(video => graspObserver.observe(video));
-
-const writingDemo = document.querySelector('#writing-demo video');
-const pouringDemo = document.querySelector('#pouring-demo video');
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) pouringDemo.pause();
-  else if (entry.intersectionRatio >= .6 && !motion.matches && !document.querySelector('dialog[open]')) {
-    pouringDemo.play().catch(() => {});
-  }
-}, {threshold:[0,.6]}).observe(pouringDemo);
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) writingDemo.pause();
-  else if (entry.intersectionRatio >= .6 && location.hash === '#writing-demo' &&
-           !motion.matches && !document.querySelector('dialog[open]')) {
-    writingDemo.play().catch(() => {});
-  }
-}, {threshold:[0,.6]}).observe(writingDemo);
 
 const contactFilm = document.querySelector('#same-prompt');
 const contactToggle = document.querySelector('.contact-toggle');
@@ -491,41 +475,6 @@ new IntersectionObserver(([entry])=>{
   else if(!contactStopped && !motion.matches && !document.querySelector('dialog[open]'))
     contactFilm.play().catch(syncContactControl);
 }).observe(contactFilm);
-
-{
-  const replay = document.getElementById('lift-video');
-  const choices = [...document.querySelectorAll('.lift-choices button')];
-  const secondsPerLift = 100 / 15;
-  let activeLift = 0;
-  function highlightLift(index) {
-    if (index === activeLift) return;
-    choices[activeLift].setAttribute('aria-pressed', 'false');
-    choices[index].setAttribute('aria-pressed', 'true');
-    activeLift = index;
-    const label = choices[index].textContent.trim();
-    const example = { Cube: 'Block', Ring: 'Donut' }[label] || label;
-    document.querySelector('#launch-game').href = 'grasp-lab/index.html?example=' + example;
-    document.querySelector('#open-replays').href = 'playground.html?object=' + label.toLowerCase();
-  }
-  function syncLift() {
-    const index = Math.floor((replay.currentTime + .001) / secondsPerLift);
-    highlightLift(Math.min(choices.length - 1, index));
-  }
-  replay.addEventListener('timeupdate', syncLift);
-  replay.addEventListener('seeked', syncLift);
-  choices.forEach((choice, index) => choice.addEventListener('click', () => {
-    replay.currentTime = index * secondsPerLift;
-    highlightLift(index);
-    replay.play().catch(() => replay.focus());
-  }));
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) replay.pause();
-    else if (entry.intersectionRatio >= .45 && !motion.matches && !document.querySelector('dialog[open]')) {
-      replay.play().catch(() => {});
-    }
-  }, {threshold:[0,.45]});
-  observer.observe(replay);
-}
 
 function interfaceExplorer(rail, reduced, onExplore) {
   const help = rail.parentElement.querySelector('.explore-hint');
