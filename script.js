@@ -5,6 +5,37 @@ const film = dialog.querySelector('video');
 const taskLabel = document.querySelector('#preview-task');
 const track = document.querySelector('.chapters');
 const counter = document.querySelector('#preview-number');
+const mixedBackground = document.querySelector('#mixed-background');
+const mixedToggle = document.querySelector('#mixed-toggle');
+const mixedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let mixedEnabled = !mixedMotion.matches;
+let mixedVisible = false;
+function updateMixedPlayback() {
+  if (mixedVisible && mixedEnabled && !document.hidden && !dialog.open) {
+    mixedBackground.play().catch(() => {});
+  } else mixedBackground.pause();
+}
+function updateMixedLabel() {
+  mixedToggle.textContent = mixedBackground.paused ? '▶' : 'Ⅱ';
+  mixedToggle.setAttribute('aria-label', mixedBackground.paused ? 'Play mixed object sorting' : 'Pause mixed object sorting');
+}
+mixedToggle.addEventListener('click', () => {
+  mixedEnabled = mixedBackground.paused;
+  updateMixedPlayback();
+});
+mixedBackground.addEventListener('play', updateMixedLabel);
+mixedBackground.addEventListener('pause', updateMixedLabel);
+mixedMotion.addEventListener('change', () => {
+  mixedEnabled = !mixedMotion.matches;
+  updateMixedPlayback();
+});
+new IntersectionObserver(([entry]) => {
+  mixedVisible = entry.isIntersecting;
+  updateMixedPlayback();
+}).observe(mixedBackground);
+document.addEventListener('visibilitychange', updateMixedPlayback);
+dialog.addEventListener('close', updateMixedPlayback);
+
 const chapters = previewChapters.map(([start, title]) => {
   const button = document.createElement('button');
   button.type = 'button';
@@ -57,6 +88,7 @@ document.querySelector('#watch-film').addEventListener('click', () => {
   resumePreview = !preview.paused;
   preview.pause();
   dialog.showModal();
+  updateMixedPlayback();
   film.currentTime = 0;
   film.play().catch(() => film.focus());
 });
