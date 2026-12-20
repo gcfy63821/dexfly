@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=show">
   <link rel="stylesheet" href="stories.css?v=show">
-  <link rel="stylesheet" href="showcase.css?v=autonomy2">
+  <link rel="stylesheet" href="showcase.css?v=controllerLinks1">
   <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
   <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
   <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
@@ -63,7 +63,7 @@
           <nav class="hero-routes" aria-label="Demos by controller">
             <a href="#teleop-system">Human operators</a>
             <span aria-hidden="true">/</span>
-            <a href="#grasp-demos">Grasp planners</a>
+            <a href="#egg-demo">Grasp planners</a>
             <span aria-hidden="true">/</span>
             <a href="#writing-demo">AI agents</a>
           </nav>
@@ -137,7 +137,9 @@
                 <img src="assets/overview/operator.webp" loading="lazy" alt="">
                 <h3>Human operator</h3>
                 <p>Guide the wrist and press a button to grasp.</p>
-                <a href="#teleop-system" class="story-link">Watch bimanual handover ↓</a>
+                <div class="controller-links">
+                  <a href="#teleop-system">Teleoperation <span aria-hidden="true">↓</span></a>
+                </div>
               </div>
               <figure data-module="output">
                 <div class="io-output"><small>Finger action</small>22 joint targets at 30 Hz</div>
@@ -149,7 +151,9 @@
                 <img src="assets/overview/planner.webp" loading="lazy" alt="">
                 <h3>Grasp planner</h3>
                 <p>Plan the wrist pose and delegate finger control to DexFly.</p>
-                <a href="#automatic-pipeline" class="story-link">Watch the full pipeline ↓</a>
+                <div class="controller-links">
+                  <a href="#egg-demo">Autonomous grasping <span aria-hidden="true">↓</span></a>
+                </div>
               </div>
               <figure data-module="output" class="grasp-reel">
                 <div class="io-output"><small>Finger action</small>22 joint targets at 30 Hz</div>
@@ -166,7 +170,10 @@
                 <img src="assets/overview/agent.webp" loading="lazy" alt="">
                 <h3>AI agent</h3>
                 <p>Select a grasp and guide the wrist through the task.</p>
-                <a href="#writing-demo" class="story-link">Watch whiteboard writing at 1× ↓</a>
+                <div class="controller-links">
+                  <a href="#writing-demo">Agent writing <span aria-hidden="true">↓</span></a>
+                  <a href="#lab">Playground <span aria-hidden="true">↓</span></a>
+                </div>
               </div>
               <figure data-module="output">
                 <div class="io-output"><small>Finger action</small>22 joint targets at 30 Hz</div>
