@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=show">
   <link rel="stylesheet" href="stories.css?v=show">
-  <link rel="stylesheet" href="showcase.css?v=eggpair1">
+  <link rel="stylesheet" href="showcase.css?v=sessions1">
   <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
   <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
   <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
@@ -415,24 +415,29 @@
             <button type="button" data-pose="15" title="Fixed Hook" aria-label="View Fixed Hook in 3D" aria-haspopup="dialog"><img loading="lazy" src="assets/prompts/metal/15.png" alt=""><span>Fixed Hook</span></button>
           </div>
         </div>
-        <details class="hardware-recordings system-figure">
-          <summary>Watch bimanual dexterous teleoperation</summary>
-          <p>Guide both wrists with an exoskeleton. Each hand uses its own goal prompt and local feedback.</p>
+        <div class="hardware-recordings" id="teleop-system" role="region" aria-labelledby="teleop-title">
+          <div class="session-copy">
+            <p class="eyebrow">Glove-free dexterous teleoperation</p>
+            <h2 id="teleop-title">Guide the wrists.<br><em>Press to grasp.</em></h2>
+            <p class="section-intro">The operator guides both wrists with an exoskeleton and presses a button to activate DexFly. Each hand adjusts its grip using its own joint motion and fingertip forces.</p>
+            <div class="session-switch" role="group" aria-label="Choose a dexterous teleoperation demo">
+              <button type="button" aria-controls="hardware-demo session-description" aria-pressed="true" data-session="transfer">Bimanual handover <span>1:53</span></button>
+              <button type="button" aria-controls="hardware-demo session-description" aria-pressed="false" data-session="pitcher">Pitcher lift <span>0:19</span></button>
+            </div>
+            <div id="session-description" aria-live="polite">
+              <p>The right hand switches to Writing Tripod to pick up the rod. The left receives it with Precision Sphere.</p>
+              <p hidden>The right hand uses Fixed Hook to curl its fingers around the handle as the operator lifts the pitcher.</p>
+            </div>
+            <button class="session-jump" type="button" aria-controls="hardware-demo">0:31 · Rod handover ↗</button>
+          </div>
           <figure class="io-player">
             <div class="prompt-corners">
               <button class="pose-chip" type="button" data-pose="13" aria-haspopup="dialog"><img src="assets/prompts/metal/13.png" alt=""><span><small>Right hand</small>Precision Sphere</span><b>3D ↗</b></button>
               <button class="pose-chip" type="button" data-pose="13" data-side="left" aria-haspopup="dialog"><img src="assets/prompts/metal/13.png" alt=""><span><small>Left hand</small>Precision Sphere</span><b>3D ↗</b></button>
             </div>
             <video id="hardware-demo" controls muted playsinline preload="none" poster="assets/system/transfer.jpg" src="assets/system/transfer.mp4" aria-label="Object transfer and bimanual rod handover"></video>
-            <figcaption>
-              <div class="session-switch" role="group" aria-label="Full dexterous teleoperation recordings">
-                <button type="button" aria-controls="hardware-demo" aria-pressed="true" data-session="transfer">Object transfer <span>1:53</span></button>
-                <button type="button" aria-controls="hardware-demo" aria-pressed="false" data-session="pitcher">Pitcher lift <span>0:19</span></button>
-              </div>
-              <button class="session-jump" type="button" aria-controls="hardware-demo">0:31 · Rod handover ↗</button>
-            </figcaption>
           </figure>
-        </details>
+        </div>
       </div>
     </section>
 
@@ -653,6 +658,6 @@
   <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly: A Learning-Based Control Interface for Dexterous Hands</p><a href="#top">Back to top ↑</a></div></footer>
   <script src="assets/chapters.js" defer></script>
   <script src="script.js?v=eggpair1" defer></script>
-  <script src="stories.js?v=eggpair1" defer></script>
+  <script src="stories.js?v=sessions1" defer></script>
 </body>
 </html>

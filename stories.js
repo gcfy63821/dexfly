@@ -230,12 +230,14 @@ if (picker) {
 }
 const hardware = document.querySelector('#hardware-demo');
 const sessions = [...document.querySelectorAll('[data-session]')];
+const sessionNotes = document.querySelectorAll('#session-description p');
 const jump = document.querySelector('.session-jump');
 const rightPrompt = document.querySelector('.prompt-corners button');
 const poseNames = {13:'Precision Sphere',15:'Fixed Hook',20:'Writing Tripod'};
 const featuredPoses = [...document.querySelectorAll('.key-poses button')];
 let session = 0;
 let displayedPose;
+let hardwareVisible = false;
 
 function syncPose(){
   const t = hardware.currentTime;
@@ -244,7 +246,7 @@ function syncPose(){
   displayedPose=pose;
   for (const button of featuredPoses) {
     const key=Number(button.dataset.pose);
-    const inUse=hardware.closest('details').open && (key===pose || key===13);
+    const inUse=hardwareVisible && (key===pose || key===13);
     button.classList.toggle('in-use',inUse);
     button.setAttribute('aria-label','View '+button.title+' in 3D'+(inUse?', in use':''));
   }
@@ -261,16 +263,13 @@ function playSession(index){
     hardware.src=path+'.mp4';
     hardware.setAttribute('aria-label',index?'Pitcher lift by the handle':'Object transfer and bimanual rod handover');
     sessions.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+    sessionNotes.forEach((note,i)=>note.hidden=i!==index);
     jump.textContent=index?'0:08 · Grasp handle ↗':'0:31 · Rod handover ↗';
   }
   hardware.currentTime=0;
   syncPose();
   hardware.play().catch(()=>hardware.focus());
 }
-hardware.closest('details').addEventListener('toggle',()=>{
-  displayedPose=null;
-  syncPose();
-});
 syncPose();
 sessions.forEach((button,i)=>button.onclick=()=>playSession(i));
 jump.onclick=()=>{
@@ -282,10 +281,13 @@ hardware.addEventListener('timeupdate',syncPose);
 hardware.addEventListener('seeked',syncPose);
 const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
 hardware.addEventListener('ended',()=>{
-  if(!lowMotion.matches) playSession(1-session);
+  if(hardwareVisible && !lowMotion.matches) playSession(1-session);
 });
 new IntersectionObserver(([entry])=>{
-  if (!entry.isIntersecting) hardware.pause();
+  hardwareVisible = entry.isIntersecting;
+  displayedPose = null;
+  syncPose();
+  if (!hardwareVisible) hardware.pause();
   else if (entry.intersectionRatio>=.65 && !document.querySelector('dialog[open]') && !lowMotion.matches)
     hardware.play().catch(()=>{});
 },{threshold:[0,.65]}).observe(hardware);
