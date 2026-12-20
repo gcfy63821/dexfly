@@ -59,8 +59,6 @@
  #paper-title{font-size:20px}
 }
 
- .paper-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);font:500 14px var(--font);color:#245d88;padding:16px 0;border-bottom:1px solid var(--rule)}
-.paper-links a:hover{text-decoration:underline;text-underline-offset:4px}
 .nav-cite{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#245d88}
 .nav-cite:hover{color:#143e5d}
 .citation-row,.bib-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
@@ -93,6 +91,5 @@
 #bibtex span{color:#186fa2}
 #bibtex span:first-child,#bibtex span:nth-child(2){color:#725493}
 @media(max-width:700px){
- .paper-links{font-size:13px}
  .bib-box pre{font-size:12px;padding:12px}
 }
