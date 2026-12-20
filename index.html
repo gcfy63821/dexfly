@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=show">
   <link rel="stylesheet" href="stories.css?v=show">
-  <link rel="stylesheet" href="showcase.css?v=lift2">
+  <link rel="stylesheet" href="showcase.css?v=results3">
   <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
   <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
   <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
@@ -298,16 +298,16 @@
             <figcaption><h3>Peg insertion · Ego view</h3><p>Lift the blue peg, align it with the square opening and release it.</p></figcaption>
           </figure>
           <figure class="task-card">
-            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-coco.jpg" aria-label="Writing “COCO” · Ego view">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-coco.jpg" aria-label="Writing · Ego view">
               <source src="assets/task-edits/ego-coco.mp4" type="video/mp4">
             </video>
-            <figcaption><h3>Writing “COCO” · Ego view</h3><p>Pick up the marker, write four letters and return it to the stand.</p></figcaption>
+            <figcaption><h3>Writing · Ego view</h3><p>Pick up the marker, write on the board and return it to the stand.</p></figcaption>
           </figure>
           <figure class="task-card">
-            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-hello.jpg" aria-label="Writing “HELLO” · Ego view">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-hello.jpg" aria-label="Writing · Ego view">
               <source src="assets/task-edits/ego-hello.mp4" type="video/mp4">
             </video>
-            <figcaption><h3>Writing “HELLO” · Ego view</h3><p>Keep the same grip while writing across two lines.</p></figcaption>
+            <figcaption><h3>Writing · Ego view</h3><p>Keep the same grip while writing across two lines.</p></figcaption>
           </figure>
         </div>
       </div>
@@ -333,44 +333,48 @@
             <button type="button" aria-controls="glove-pickup robot-pickup" aria-label="Play comparison">▶</button>
           </div>
         </div>
-        <p class="trial-note">Hardware benchmark · 135 trials across tofu cutting, peg insertion and hammering</p>
-        <div class="results-layout">
-          <div class="metric-hero">
-            <h3>Overall task success</h3>
-            <div class="metric-main"><strong>93.3%</strong><span>DexFly · 42 of 45 trials</span></div>
-            <div class="comparison"><span>Desired <i>q</i></span><strong>53.3%</strong></div>
-            <div class="comparison"><span>Full closure</span><strong>66.7%</strong></div>
+        <div class="results-evidence">
+          <div class="benchmark">
+            <p class="trial-note">135 trials across tofu cutting, peg insertion and hammering</p>
+            <div class="results-layout">
+              <div class="metric-hero">
+                <h3>Overall task success</h3>
+                <div class="metric-main"><strong>93.3%</strong><span>DexFly · 42 of 45 trials</span></div>
+                <div class="comparison"><span>Desired <i>q</i></span><strong>53.3%</strong></div>
+                <div class="comparison"><span>Full closure</span><strong>66.7%</strong></div>
+              </div>
+              <div class="metric-hero">
+                <h3>Hammer slips in completed trials</h3>
+                <div class="metric-main"><strong>0/15</strong><span>DexFly</span></div>
+                <div class="comparison"><span>Desired <i>q</i></span><strong>4/15</strong></div>
+                <div class="comparison"><span>Full closure</span><strong>7/12</strong></div>
+              </div>
+            </div>
           </div>
-          <div class="metric-hero">
-            <h3>Hammer slips in completed trials</h3>
-            <div class="metric-main"><strong>0/15</strong><span>DexFly</span></div>
-            <div class="comparison"><span>Desired <i>q</i></span><strong>4/15</strong></div>
-            <div class="comparison"><span>Full closure</span><strong>7/12</strong></div>
+          <div class="cut-study">
+            <h3>Tofu cutting <small>Successful trials</small></h3>
+            <div class="cut-clips">
+              <figure>
+                <figcaption><span>DexFly</span><strong>15/15</strong><small>Learned policy</small></figcaption>
+                <video controls loop muted playsinline preload="none" width="720" height="720" poster="assets/tofu/dexfly.jpg" aria-label="Tofu cutting with learned policy">
+                  <source src="assets/tofu/dexfly.mp4" type="video/mp4">
+                </video>
+              </figure>
+              <figure>
+                <figcaption><span>Desired <i>q</i></span><strong>9/15</strong><small>Gesture playback</small></figcaption>
+                <video controls loop muted playsinline preload="none" width="720" height="720" poster="assets/tofu/desired-q.jpg" aria-label="Tofu cutting with gesture playback">
+                  <source src="assets/tofu/desired-q.mp4" type="video/mp4">
+                </video>
+              </figure>
+              <figure>
+                <figcaption><span>Full closure</span><strong>5/15</strong><small>Force threshold</small></figcaption>
+                <video controls loop muted playsinline preload="none" width="720" height="720" poster="assets/tofu/full-closure.jpg" aria-label="Tofu cutting with force threshold">
+                  <source src="assets/tofu/full-closure.mp4" type="video/mp4">
+                </video>
+              </figure>
+            </div>
           </div>
         </div>
-        <details class="cut-study system-figure">
-          <summary>Compare three approaches to cutting tofu</summary>
-          <div class="cut-clips">
-            <figure>
-              <figcaption><span>DexFly</span><strong>15/15</strong><small>Learned policy</small></figcaption>
-              <video controls muted playsinline preload="none" width="720" height="720" poster="assets/tofu/dexfly.jpg" aria-label="Tofu cutting with learned policy">
-                <source src="assets/tofu/dexfly.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure>
-              <figcaption><span>Desired <i>q</i></span><strong>9/15</strong><small>Gesture playback</small></figcaption>
-              <video controls muted playsinline preload="none" width="720" height="720" poster="assets/tofu/desired-q.jpg" aria-label="Tofu cutting with gesture playback">
-                <source src="assets/tofu/desired-q.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure>
-              <figcaption><span>Full closure</span><strong>5/15</strong><small>Force threshold</small></figcaption>
-              <video controls muted playsinline preload="none" width="720" height="720" poster="assets/tofu/full-closure.jpg" aria-label="Tofu cutting with force threshold">
-                <source src="assets/tofu/full-closure.mp4" type="video/mp4">
-              </video>
-            </figure>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -436,8 +440,8 @@
       <div class="shell">
         <div class="run-layout">
           <div class="run-copy">
-            <p class="eyebrow">Continuous data collection</p>
-            <h2 id="continuous-title">Robust dexterous teleoperation <em>in the real world.</em></h2>
+            <p class="eyebrow">Real-world data collection</p>
+            <h2 id="continuous-title">Robust dexterous teleoperation <em>for 10+&nbsp;min.</em></h2>
             <p class="section-intro">We recorded continuous sorting sessions using the same goal prompt across different objects. DexFly adjusts the fingers using joint motion and fingertip forces alone, without external sensing.</p>
             <button class="pose-chip" type="button" data-pose="13" aria-haspopup="dialog"><img loading="lazy" src="assets/prompts/metal/13.png" alt=""><span><small>Goal prompt</small>Precision Sphere</span><b>3D ↗</b></button>
           </div>
@@ -650,7 +654,7 @@
   </dialog>
   <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly: A Learning-Based Control Interface for Dexterous Hands</p><a href="#top">Back to top ↑</a></div></footer>
   <script src="assets/chapters.js" defer></script>
-  <script src="script.js?v=show" defer></script>
+  <script src="script.js?v=results3" defer></script>
   <script src="stories.js?v=lift2" defer></script>
 </body>
 </html>

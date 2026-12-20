@@ -106,6 +106,16 @@ pickupToggle.addEventListener('click', () => {
 new IntersectionObserver(([entry]) => {
   playPickups(entry.intersectionRatio >= 0.35 && autoPickup);
 }, { threshold: 0.35 }).observe(pickups);
+
+const tofuTrials = document.querySelector('#results .cut-clips');
+new IntersectionObserver(([entry]) => {
+  const visible = entry.intersectionRatio >= 0.35;
+  const autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.querySelector('dialog[open]');
+  tofuTrials.querySelectorAll('video').forEach(video => {
+    if (!visible) video.pause();
+    else if (autoplay) video.play().catch(() => {});
+  });
+}, { threshold: 0.35 }).observe(tofuTrials);
 {
   const header = document.querySelector('.site-header');
   const menu = header.querySelector('[aria-controls="section-links"]');
