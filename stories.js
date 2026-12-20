@@ -459,9 +459,9 @@ const pouringDemo = document.querySelector('#pouring-demo');
 pouringDemo.addEventListener('toggle', () => {
   if (!pouringDemo.open) pouringDemo.querySelector('video').pause();
 });
-document.querySelector('a[href="#writing-demo"]').addEventListener('click', () => {
-  pouringDemo.open = false;
-});
+for (const link of document.querySelectorAll('a[href="#writing-demo"]')) {
+  link.addEventListener('click', () => { pouringDemo.open = false; });
+}
 new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) writingDemo.pause();
   else if (entry.intersectionRatio >= .6 && location.hash === '#writing-demo' &&

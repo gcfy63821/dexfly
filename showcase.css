@@ -743,3 +743,25 @@
 #writing-demo,#pouring-demo{scroll-margin-top:28px}
 #pouring-demo summary{padding-block:16px}
 #writing-demo video{height:auto}
+
+.hero-explainer{
+ margin:12px 0 0;max-width:53ch;color:var(--emphasis);font:400 clamp(15px,1.2vw,18px)/1.5 var(--font);
+ letter-spacing:-.01em;text-wrap:balance
+}
+.hero-routes{
+ display:flex;align-items:center;gap:clamp(8px,1vw,16px);margin-top:14px;
+ color:var(--emphasis);font-size:clamp(13px,1.06vw,15px);letter-spacing:-.012em
+}
+.hero-routes a{display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}
+.hero-routes svg{width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.hero-routes span{opacity:.48}
+.hero-routes a:hover,.hero-routes a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .hero-routes{font-size:12px;gap:7px;margin-top:8px}
+ .hero-routes a{gap:4px}
+}
+@media(min-width:621px) and (max-width:780px),(max-width:380px){
+ .hero-routes{justify-content:space-between;gap:2px}
+ .hero-routes a{flex-direction:column;justify-content:center;font-size:11px}
+}
+@media(min-width:1050px){.hero-explainer span{display:block}}
