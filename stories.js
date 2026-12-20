@@ -195,7 +195,7 @@ if (picker) {
     const index = chapters.findLastIndex(chapter=>reel.currentTime >= Number(chapter.dataset.second));
     const {name, note, rate} = chapters[index].dataset;
     let speed = rate;
-    if (index === 0 && reel.currentTime >= 14) speed = reel.currentTime >= 24.5 ? '8' : '4';
+    if (index === 0 && reel.currentTime >= 26.5) speed = reel.currentTime >= 37 ? '8' : '4';
     const badge = feature.querySelector('.run-speed');
     if (badge.textContent !== speed+'×') badge.textContent = speed+'×';
     if (index===last) return;
