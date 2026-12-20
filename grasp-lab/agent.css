@@ -1,0 +1,437 @@
+#enterAgent {
+  width: auto;
+  background: var(--ink);
+  color: white;
+  padding: 0 15px;
+  font-size: 13px;
+  font-weight: 550;
+  margin-left: 6px;
+}
+#enterAgent:hover {
+  background: #42443f;
+}
+#enterAgent[aria-expanded='true'] {
+  box-shadow: inset 0 -3px var(--signal);
+}
+#enterAgent kbd {
+  background: none;
+  box-shadow: none;
+  border-color: #ffffff55;
+  color: #fff;
+  font-size: 10px;
+  height: 19px;
+}
+nav #demo {
+  width: 39px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+nav #demo:hover {
+  background: #201e1810;
+}
+nav #demo.running {
+  background: #f3dacf;
+  color: #a53c1a;
+}
+#demo span {
+  display: none;
+}
+#activity {
+  position: absolute;
+  right: var(--edge);
+  top: calc(var(--edge) + 55px);
+  width: 324px;
+  max-height: calc(100dvh - var(--edge) * 2 - 118px);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: #fcfcf9f7;
+  border: 1px solid #15171520;
+  border-radius: 13px;
+  box-shadow:
+    0 10px 38px #34352e12,
+    0 2px 4px #17191508;
+  overflow: auto;
+  animation: appear 0.18s ease-out;
+  z-index: 2;
+}
+#activityBody {
+  padding: 0 16px 5px;
+}
+.a-head,
+#identity,
+#activity label,
+.measure,
+#recent li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.a-head {
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.agent-mark {
+  font: 22px/1 sans-serif;
+  color: #df501c;
+}
+#activity button {
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+#activity button:disabled {
+  opacity: 0.4;
+}
+#fold {
+  font-size: 21px;
+  margin-left: auto;
+  line-height: 14px;
+}
+.switches,
+#runButtons {
+  display: flex;
+  gap: 4px;
+}
+.switches {
+  background: #ecede8;
+  padding: 3px;
+  border-radius: 7px;
+}
+.switches button {
+  flex: 1;
+  color: var(--fog);
+}
+.switches [aria-pressed='true'] {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #20251e19;
+  font-weight: 550;
+}
+#identity {
+  margin: 12px 0 4px;
+  font-weight: 600;
+  min-height: 17px;
+}
+#identity i {
+  transform: none;
+  background: #aaa;
+  border: none;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+#identity[data-link='online'] i {
+  background: #49815c;
+}
+#agentName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#identity #retry {
+  margin-left: auto;
+  padding: 0 3px;
+  color: #a23f18;
+}
+#agentStatus,
+#summary,
+.measure,
+#recent,
+.empty,
+#stepCount,
+#latency,
+#activity label span {
+  color: var(--fog);
+  font-weight: 400;
+}
+#agentStatus {
+  font-size: 11px;
+  min-height: 16px;
+  line-height: 1.45;
+}
+#activity label {
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 7px;
+}
+#activity label[for='task'] {
+  margin-top: 11px;
+}
+#activity label span {
+  font-size: 11px;
+}
+#task {
+  font: inherit;
+  line-height: 1.5;
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  resize: vertical;
+  min-height: 38px;
+  max-height: 96px;
+  width: 100%;
+  display: block;
+  background: white;
+}
+#task:focus {
+  outline: 1px solid #d36232;
+}
+#runButtons {
+  margin: 9px 0 14px;
+}
+#runButtons button {
+  background: #eeefe9;
+  flex: auto;
+  height: 30px;
+  white-space: nowrap;
+}
+#runButtons button:hover:not(:disabled) {
+  background: #dfe1d9;
+}
+#runButtons #start {
+  background: var(--ink);
+  color: white;
+}
+#runButtons #start:hover:not(:disabled) {
+  background: #444540;
+}
+#halt {
+  color: #a03611;
+}
+#activity section {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+#activity ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+#milestones li {
+  line-height: 1.45;
+  padding: 3px 0;
+}
+#milestones li:not(.empty):before {
+  content: '○';
+  margin-right: 8px;
+  color: #8a8d84;
+}
+#milestones .now:before {
+  content: '●' !important;
+  color: var(--signal) !important;
+}
+#milestones .done:before {
+  content: '✓' !important;
+  color: #49815c !important;
+}
+#milestones .done {
+  color: var(--fog);
+}
+#currentBox.active #toolName {
+  border-left: 2px solid var(--signal);
+  padding-left: 7px;
+  color: #ae421a;
+}
+#toolName,
+.measure b,
+#recent time {
+  font:
+    12px/1.55 ui-monospace,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+#summary {
+  line-height: 1.5;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.measure {
+  justify-content: space-between;
+  line-height: 1.75;
+}
+.measure b {
+  color: var(--ink);
+}
+#recent {
+  max-height: 115px;
+  overflow: auto;
+}
+#recent li {
+  align-items: baseline;
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 3px 0;
+}
+#recent time {
+  flex: none;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #777b72;
+}
+body.agent-open #world {
+  right: 350px;
+}
+body.agent-open #dock {
+  left: calc((100% - 350px) / 2);
+}
+body.agent-open #help:not(.full) {
+  bottom: calc(var(--edge) + 80px);
+}
+body.agent-open #readings {
+  top: auto;
+  bottom: var(--edge);
+}
+body.agent-open #toast {
+  left: calc((100% - 350px) / 2);
+}
+#activity.collapsed {
+  width: 212px;
+}
+@media (max-height: 820px) {
+  #activity {
+    top: 76px;
+    max-height: calc(100dvh - 150px);
+  }
+  #activity section {
+    padding: 9px 0;
+  }
+  #activityBody {
+    padding: 0 13px;
+  }
+  #task {
+    height: 40px;
+  }
+  #activity .a-head {
+    padding-block: 8px;
+  }
+  #activity #runButtons {
+    margin-bottom: 10px;
+  }
+  body.agent-open #readings {
+    bottom: 12px;
+  }
+}
+@media (max-width: 850px) {
+  #enterAgent kbd {
+    display: none;
+  }
+  #enterAgent {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  nav #demo svg {
+    display: block;
+  }
+  nav #demo {
+    width: 28px;
+  }
+  body.agent-open #world {
+    right: 0;
+    bottom: 48dvh;
+    top: 42px;
+  }
+  body.agent-open #activity {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    top: auto;
+    bottom: 4px;
+    max-height: calc(48dvh - 62px);
+  }
+  body.agent-open #dock {
+    left: 50%;
+    bottom: calc(48dvh - 51px);
+  }
+  body.agent-open #help,
+  body.agent-open #readings {
+    display: none;
+  }
+  body.agent-open #toast {
+    left: 50%;
+  }
+  #activity.collapsed {
+    top: 55px;
+    right: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .signature {
+    font-size: 15px;
+  }
+  nav button {
+    width: 27px;
+  }
+  #enterAgent {
+    margin-left: 0;
+    padding: 0 5px;
+  }
+}
+#activity .agent-mark {
+  display: flex;
+  align-items: center;
+}
+#activity .agent-mark svg {
+  width: 18px;
+  height: 18px;
+}
+#activity:not(.collapsed) {
+  max-height: calc(100dvh - var(--edge) - 138px);
+  display: flex;
+  flex-direction: column;
+}
+#activityBody {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.a-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  min-height: 110px;
+}
+#activity #milestones li {
+  padding: 1px 0;
+}
+#activity #task {
+  height: 39px;
+}
+#activity #summary {
+  line-height: 1.45;
+}
+#activity section {
+  padding-block: 9px;
+}
+#activity #recent {
+  max-height: 80px;
+}
+#activity #recent li {
+  font-size: 11px;
+}
+#activity label {
+  margin-bottom: 5px;
+}
+#activity #runButtons {
+  margin-bottom: 9px;
+}
+@media (max-height: 820px) {
+  #activity:not(.collapsed) {
+    max-height: calc(100dvh - 146px);
+  }
+}
+@media (max-width: 850px) {
+  body.agent-open #activity:not(.collapsed) {
+    max-height: calc(48dvh - 62px);
+  }
+  #activityBody {
+    display: block;
+  }
+  #activity .a-scroll {
+    overflow: visible;
+  }
+}

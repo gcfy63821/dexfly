@@ -1,0 +1,20 @@
+Grasp Lab 2
+The FR3 × Sharpa right-hand robot was compiled from the project's combined
+URDF, with visual meshes converted for Three.js and collision meshes
+compiled for MuJoCo. Simulation parameters and scene objects were added
+by Grasp Lab. See lib/LICENSE-franka, lib/LICENSE-sharpa, lib/NOTICE-sharpa.
+
+MuJoCo WASM 3.17.0, Google DeepMind, see lib/LICENSE-mujoco
+ONNX Runtime Web 1.22.0, Microsoft, see lib/LICENSE-ort
+Three.js r169 and OrbitControls, see lib/three/LICENSE
+
+data/rl64.onnx is the project's seed42 update0064 RL64 student exported
+for inference. No additional license to the trained weights is granted here.
+
+Optional Object Playground (objects.gz, playground.gz) — internal demonstrations.
+Meshes derived from the local Dexonomy DGN_5k_processed subset (Jiayi Chen et al.,
+https://huggingface.co/datasets/JiayiChenPKU/Dexonomy, CC BY-NC 4.0 for processing,
+underlying object collections retain their own terms) and DexCanvas object assets
+(pitcherbase, cylinder4, banana, powerdrill). Source IDs are in objects.gz.
+Meshes were scaled, reoriented and simplified with approximate convex collision
+proxies. Do not assume permission to redistribute these assets publicly.

@@ -1,0 +1,174 @@
+nav #objects {
+  width: auto;
+  padding: 0 12px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+  border: 1px solid var(--line);
+}
+#objects svg {
+  width: 17px;
+}
+#library {
+  width: min(690px, 95vw);
+  height: min(686px, 94dvh);
+  background: #fafaf7;
+  color: var(--ink);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 22px 90px #2224;
+}
+#library[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#library::backdrop {
+  background: #22241f44;
+  backdrop-filter: blur(4px);
+}
+.libraryHead,
+.libraryFoot,
+#categories,
+#places {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.libraryHead {
+  justify-content: space-between;
+}
+#library h2 {
+  margin: 0;
+  letter-spacing: -0.6px;
+  font-size: 21px;
+}
+#library button {
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 9px 12px;
+  gap: 3px;
+}
+#library #dismiss {
+  font-size: 23px;
+  line-height: 18px;
+  padding: 7px;
+}
+#places button {
+  flex: 1;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  color: var(--fog);
+  font-size: 11px;
+}
+#places strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+#places [aria-pressed='true'] {
+  border-color: #ee632c;
+  background: #fff3ec;
+}
+#categories {
+  gap: 3px;
+  overflow: auto;
+  flex: none;
+}
+#categories button {
+  color: var(--fog);
+  padding: 6px 11px;
+}
+#categories [aria-pressed='true'],
+#applyLayout {
+  color: white;
+  background: var(--ink);
+}
+#shelf {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: start;
+  gap: 8px;
+  overflow: auto;
+  scrollbar-width: thin;
+  flex: 1;
+  min-height: 100px;
+}
+#shelf button {
+  position: relative;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #2221;
+  font-weight: 550;
+}
+#shelf button:hover {
+  background: #f1f1eb;
+}
+#shelf [aria-pressed='true'] {
+  border-color: #e8652b;
+}
+#shelf span {
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  color: #ac421a;
+  background: #faeee6;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+#shelf canvas {
+  width: 100%;
+  height: 71px;
+  object-fit: contain;
+}
+#selection {
+  font-size: 12px;
+  color: var(--fog);
+  min-height: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.libraryFoot {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#original {
+  margin-right: auto;
+}
+#emptySlot {
+  border: 1px solid var(--line);
+}
+@media (max-width: 700px) {
+  nav #objects span {
+    display: none;
+  }
+  nav #objects {
+    border: none;
+    padding: 0 3px;
+  }
+  #library {
+    padding: 13px;
+    gap: 9px;
+  }
+  #library button {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  #shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #shelf canvas {
+    height: 60px;
+  }
+  #places strong {
+    font-size: 12px;
+  }
+}
+@media (max-width: 405px) {
+  .signature svg {
+    display: none;
+  }
+  nav {
+    gap: 0;
+  }
+}

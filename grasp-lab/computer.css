@@ -1,0 +1,286 @@
+#apiBody {
+  display: contents;
+}
+#activity .switches svg,
+#computer svg,
+#activity #screenStop svg {
+  width: 15px;
+  height: 15px;
+}
+#activity .switches button {
+  white-space: nowrap;
+  gap: 6px;
+}
+#activity #screenStop {
+  margin-left: auto;
+  background: #fae4db;
+  color: #a43412;
+  font-size: 12px;
+  gap: 5px;
+  padding: 6px 12px;
+}
+#activity #screenStop:hover {
+  background: #f9d2c1;
+}
+#activity #screenStop + #fold {
+  margin-left: 0;
+}
+#activity #screenStop[hidden] + #fold {
+  margin-left: auto;
+}
+.computer-use #activity.collapsed {
+  width: 270px;
+}
+.computer-use.agent-open #readings {
+  display: none;
+}
+.computer-use.agent-open #activity {
+  width: 334px;
+  max-height: calc(100dvh - var(--edge) - 76px);
+  overflow: hidden;
+}
+.computer-use.agent-open #world {
+  right: calc(var(--edge) + 334px);
+}
+.computer-use.agent-open #dock {
+  left: calc((100% - var(--edge) - 334px) / 2);
+}
+.computer-use.agent-open :is(#panel, #camMenu) {
+  right: calc(var(--edge) + 346px);
+}
+#computer,
+#poseBrowser {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#computer {
+  --h: 34px;
+  --space: 11px;
+}
+#feedback {
+  margin: var(--space) 0;
+  line-height: 19px;
+}
+#feedback > div:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+#cuStatus {
+  color: #35704b;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+#cuStatus:before {
+  content: '';
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+[data-state='Executing'] #cuStatus {
+  color: #b64c1d;
+}
+[data-state='Paused'] #cuStatus {
+  color: var(--fog);
+}
+[data-state='Error'] :is(#cuStatus, #cuResult) {
+  color: #ac3016;
+}
+#cuPhase,
+#cuResult {
+  color: var(--fog);
+}
+#cuResult {
+  font:
+    11.5px/19px ui-monospace,
+    monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cu-zone {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#pad,
+#poseList {
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#computer section {
+  padding: var(--space) 0;
+}
+#computer h3 {
+  display: flex;
+  margin: 0 0 7px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  letter-spacing: -0.18px;
+}
+#computer h3 span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--fog);
+  letter-spacing: 0;
+}
+.cu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+#directions {
+  grid-template-areas: 'Lift Forward Lower' 'Left Backward Right';
+}
+#handActions {
+  grid-template-columns: 1fr 1fr;
+}
+#computer button {
+  background: #fff;
+  height: var(--h);
+  gap: 5px;
+  padding: 0 4px;
+  border: 1px solid #25262222;
+  box-shadow: 0 1px 1px #21241a09;
+  white-space: nowrap;
+  font-weight: 500;
+  outline-offset: -2px;
+}
+#computer button:hover:enabled {
+  background: #e9eae5;
+}
+#computer button:active:enabled {
+  background: #ddded7;
+}
+#computer .increments {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 6px;
+  gap: 3px;
+}
+#computer .increments button {
+  background: #edeee9;
+  border: 0;
+  box-shadow: none;
+  height: calc(var(--h) - 6px);
+  font-size: 11.5px;
+}
+#computer .increments button[aria-pressed='true'],
+#computer button[data-action='grasp'] {
+  background: var(--ink);
+  color: white;
+}
+#computer button[data-action='grasp']:hover:enabled {
+  background: #41433f;
+}
+#computer #directions :is([data-key-code='KeyE'], [data-key-code='KeyQ']) {
+  background: #edeee9;
+}
+#computer #directions button:hover:enabled {
+  background: #e2e4de;
+}
+#computer button[aria-pressed='true'] {
+  background: #ebeee6;
+  border-color: #88927e;
+}
+#computer #posePicker,
+#computer #poseList button {
+  width: 100%;
+  justify-content: flex-start;
+  height: calc(var(--h) + 6px);
+  padding-inline: 9px;
+  gap: 9px;
+}
+#computer #posePicker {
+  margin-bottom: 5px;
+}
+#computer #posePicker svg:last-child {
+  margin-left: auto;
+}
+#computer .preview {
+  width: 30px;
+  height: 100%;
+}
+#computer small {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--fog);
+}
+#poseBrowser {
+  position: absolute;
+  inset: 0;
+  background: #fcfcf9;
+  gap: 6px;
+}
+#poseList button {
+  margin-bottom: 3px;
+}
+#computer #closePicker {
+  flex: none;
+}
+#cuFooter {
+  padding: var(--space) 0;
+  border-top: 1px solid var(--line);
+}
+@media (max-height: 870px) {
+  #computer {
+    --h: 30px;
+    --space: 8px;
+  }
+  .computer-use.agent-open #activity {
+    top: calc(var(--edge) + 48px);
+    max-height: calc(100dvh - var(--edge) - 58px);
+  }
+  .computer-use #activity .a-head {
+    padding-block: 6px;
+  }
+}
+@media (max-height: 780px) {
+  #computer {
+    --h: 28px;
+    --space: 6px;
+  }
+  #computer h3 {
+    margin-bottom: 4px;
+  }
+  #computer .cu-grid {
+    gap: 4px;
+  }
+  .computer-use #activityBody {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 850px) {
+  .computer-use.agent-open #world {
+    right: 0;
+  }
+  .computer-use.agent-open #dock {
+    left: 50%;
+  }
+  .computer-use.agent-open #activity:not(.collapsed) {
+    width: auto;
+    top: auto;
+    height: calc(48dvh - 62px);
+  }
+  .computer-use #activityBody {
+    display: flex;
+  }
+  .computer-use.agent-open :is(#panel, #camMenu) {
+    right: 10px;
+    max-height: calc(52dvh - 64px);
+  }
+  #computer {
+    --space: 6px;
+  }
+  .computer-use #activity .a-head {
+    padding-block: 4px;
+  }
+  #computer h3 span {
+    font-size: 10px;
+  }
+}

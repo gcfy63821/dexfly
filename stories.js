@@ -502,7 +502,10 @@ new IntersectionObserver(([entry])=>{
     choices[activeLift].setAttribute('aria-pressed', 'false');
     choices[index].setAttribute('aria-pressed', 'true');
     activeLift = index;
-    document.querySelector("#open-replays").href = "playground.html?object=" + choices[index].textContent.trim().toLowerCase();
+    const label = choices[index].textContent.trim();
+    const example = { Cube: 'Block', Ring: 'Donut' }[label] || label;
+    document.querySelector('#launch-game').href = 'grasp-lab/index.html?example=' + example;
+    document.querySelector('#open-replays').href = 'playground.html?object=' + label.toLowerCase();
   }
   function syncLift() {
     const index = Math.floor((replay.currentTime + .001) / secondsPerLift);
@@ -525,7 +528,7 @@ new IntersectionObserver(([entry])=>{
 }
 
 function interfaceExplorer(rail, reduced, onExplore) {
-  const help = rail.querySelector('.explore-hint');
+  const help = rail.parentElement.querySelector('.explore-hint');
   const touch = matchMedia('(hover: none)');
   const setHint = () => {
     help.textContent = (touch.matches ? 'Tap' : 'Hover') + ' to explore the interface.';

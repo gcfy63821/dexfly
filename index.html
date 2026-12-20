@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=show">
   <link rel="stylesheet" href="stories.css?v=show">
-  <link rel="stylesheet" href="showcase.css?v=writingFirst1">
+  <link rel="stylesheet" href="showcase.css?v=play7">
   <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
   <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
   <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
@@ -33,7 +33,7 @@
         <a href="#continuous">Endurance</a>
         <a href="#grasp-demos">Autonomy</a>
         <a href="#interaction">Training</a>
-        <a href="#lab">Lift Playground</a>
+        <a href="#lab">DexFly Playground</a>
       </nav>
     </div>
   </header>
@@ -51,12 +51,13 @@
           </div>
           <h1 id="hero-title">Leave the <span class="hero-fingers">fingers</span> to<br><em><span class="brand-mark" aria-hidden="true"></span>DexFly.</em></h1>
           <p class="hero-description">A glove-free interface for dexterous teleoperation.</p>
-          <p class="hero-explainer">Guide the wrist and specify the intended grasp. <span>DexFly coordinates the fingers through physical interaction.</span></p>
+          <p class="hero-explainer">DexFly is a shared interface that enables human operators, grasp planners, and AI agents to control dexterous hands through sparse interaction prompts.</p>
           <div class="hero-actions">
             <button class="button button-primary" id="watch-film" type="button" aria-haspopup="dialog">
               <span aria-hidden="true">▶</span> Watch film <span class="runtime">1:20</span>
             </button>
             <a class="button" href="#system">How it works <span aria-hidden="true">↓</span></a>
+            <a class="button hero-repo" href="https://github.com/gcfy63821/dexfly-code" target="_blank" rel="noopener noreferrer">Code &amp; Checkpoint &amp; Agent Toolkit <span aria-hidden="true">↗</span></a>
           </div>
           <nav class="hero-routes" aria-label="Demos by controller">
             <a href="#teleop-system">Human operators</a>
@@ -67,8 +68,8 @@
           </nav>
         </div>
         <figure class="cover-film">
-          <video id="hero-video" autoplay muted loop playsinline poster="assets/highlights.jpg" width="720" height="720" aria-label="DexFly task highlights">
-            <source src="assets/highlights.mp4" type="video/mp4">
+          <video id="hero-video" autoplay muted loop playsinline poster="assets/highlights.jpg?v=knife1" width="720" height="720" aria-label="DexFly task highlights">
+            <source src="assets/highlights.mp4?v=knife1" type="video/mp4">
           </video>
           <figcaption>
             <span id="preview-number" aria-hidden="true">01 / 16</span>
@@ -96,14 +97,22 @@
           <p class="eyebrow">The DexFly interface</p>
           <div class="interface-head">
             <h2 id="overview-title">You specify the intent.<br><em>DexFly handles the interaction.</em></h2>
-            <p class="io-lead">DexFly provides a shared control interface for human operators, grasp planners, and AI agents. Given an interaction prompt and sensory feedback, it coordinates the fingers while the high-level controller guides the wrist.</p>
+            <p class="io-lead">Human operators, grasp planners, and AI agents guide the wrist and can select a grasp from a preloaded prompt bank. DexFly adjusts each finger as it makes contact.</p>
           </div>
           <div class="deck-nav"><div class="deck-choices"><button type="button" data-slide="0" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/handover.jpg" src="assets/stories/handover-preview.mp4"></video><span>Teleoperation</span></button><button type="button" data-slide="1" aria-pressed="false"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/picks.jpg" src="assets/stories/picks-preview.mp4"></video><span>Autonomous grasping</span></button><button type="button" data-slide="2" aria-pressed="true"><video class="case-window" muted playsinline loop preload="none" aria-hidden="true" poster="assets/stories/agent.jpg" src="assets/stories/agent-preview.mp4"></video><span>Agent-guided manipulation</span></button></div><div class="deck-arrows"><button type="button" class="cycle" aria-label="Pause automatic rotation">Ⅱ</button><button type="button" data-step="-1" aria-label="Previous slide">←</button><button type="button" data-step="1" aria-label="Next slide">→</button></div></div>
+          <span class="explore-hint">Hover to explore the interface.</span>
           <div class="rail" tabindex="0" aria-label="Ways to use DexFly">
-            <span class="explore-hint">Hover to explore the interface.</span>
             <div class="policy-io">
               <div class="io-in" data-module="prompt">
-                <small>Interaction prompt</small>Intended grasp
+                <div><small>Interaction prompt</small>Intended grasp</div>
+                <div class="prompt-bank">
+                  <span>Prompt bank</span>
+                  <div aria-hidden="true">
+                    <img src="assets/prompts/metal/13.png" alt="">
+                    <img src="assets/prompts/metal/20.png" alt="">
+                    <img src="assets/prompts/metal/15.png" alt="">
+                  </div>
+                </div>
               </div>
               <span class="flow-in" aria-hidden="true">↓</span>
               <div class="io-policy" data-module="policy">
@@ -170,7 +179,7 @@
           </div>
           <div class="io-tip" role="tooltip" id="info-prompt" hidden>
             <strong>What should the hand do?</strong>
-            <p>An interaction prompt specifies the intended grasp. DexFly uses it as guidance while adapting finger motion to physical contact.</p>
+            <p>The controller selects an intended grasp from a bank of stored prompts. DexFly uses it as guidance while adapting finger motion to physical contact.</p>
             <b>Supported representations</b>
             <div class="io-examples">
               <span><span class="pose-sample" aria-hidden="true"><img src="assets/prompts/metal/13.png" alt=""><svg viewBox="0 0 140 140"><path d="M24 87 32 54 53 33 68 25 M61 86 84 78 108 71"/><circle cx="24" cy="87" r="5"/><circle cx="32" cy="54" r="5"/><circle cx="53" cy="33" r="5"/><circle cx="68" cy="25" r="5"/><circle cx="61" cy="86" r="5"/><circle cx="84" cy="78" r="5"/><circle cx="108" cy="71" r="5"/></svg></span><b>J</b>Joint angles</span>
@@ -232,8 +241,8 @@
               <figcaption><button class="open-task" type="button" aria-controls="demo-banana" title="Watch the full demonstration">Peeling a banana <span aria-hidden="true">↓</span></button></figcaption>
             </figure>
             <figure>
-              <video controls muted playsinline loop preload="none" poster="assets/task-edits/feature-peg.jpg" src="assets/task-edits/feature-peg.mp4" aria-label="Peg insertion highlight"></video>
-              <figcaption><button class="open-task" type="button" aria-controls="demo-peg" title="Watch the full demonstration">Peg insertion <span aria-hidden="true">↓</span></button></figcaption>
+              <video controls muted playsinline loop preload="none" poster="assets/task-edits/feature-brushing.jpg" src="assets/task-edits/feature-brushing.mp4" aria-label="Brushing a plush toy highlight"></video>
+              <figcaption><button class="open-task" type="button" aria-controls="demo-brushing" title="Watch the full demonstration">Brushing a plush toy <span aria-hidden="true">↓</span></button></figcaption>
             </figure>
           </div>
         </div>
@@ -293,7 +302,7 @@
             </video>
             <figcaption><h3>Writing · Trial 2</h3><p>The operator returns the marker to its stand before erasing the strokes.</p></figcaption>
           </figure>
-          <figure class="task-card">
+          <figure class="task-card" id="demo-brushing">
             <video controls muted loop playsinline preload="none" poster="assets/task-edits/brushing.jpg" aria-label="Brushing a plush toy">
               <source src="assets/task-edits/brushing.mp4" type="video/mp4">
             </video>
@@ -342,8 +351,8 @@
             <figcaption><h3>Stirring · Ego view</h3><p>Lift the utensil from the cup, stir the liquid and return the utensil.</p></figcaption>
           </figure>
           <figure class="task-card">
-            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-mallet.jpg?v=2" aria-label="Hammering · Ego view">
-              <source src="assets/task-edits/ego-mallet.mp4?v=2" type="video/mp4">
+            <video controls muted loop playsinline preload="none" poster="assets/task-edits/ego-mallet.jpg?v=3" aria-label="Hammering · Ego view">
+              <source src="assets/task-edits/ego-mallet.mp4?v=3" type="video/mp4">
             </video>
             <figcaption><h3>Hammering · Ego view</h3><p>Pick up the mallet, tap the pegs and return it to the tray.</p></figcaption>
           </figure>
@@ -654,7 +663,7 @@
                   <img src="assets/stories/hoi-10.png" loading="lazy" alt="Hand grasping a cereal box">
                   <img src="assets/stories/hoi-11.png" loading="lazy" alt="Hand grasping a clock">
                 </div></figure>
-                <figure><video class="story-movie" muted playsinline loop controls preload="none" aria-label="Eight consecutive robot grasp examples" poster="assets/highlights.jpg" src="assets/stories/real-grasps.mp4"></video></figure>
+                <figure><video class="story-movie" muted playsinline loop controls preload="none" aria-label="Eight consecutive robot grasp examples" poster="assets/highlights.jpg?v=knife1" src="assets/stories/real-grasps.mp4"></video></figure>
               </div>
             </article>
             <article class="slide lesson">
@@ -688,19 +697,22 @@
     <section class="section" id="lab" aria-labelledby="lift-heading">
       <div class="shell lift-layout">
         <div>
-          <p class="eyebrow">Simulation replays</p>
-          <h2 id="lift-heading">Lift <em>Playground</em></h2>
-          <p class="section-intro">Watch five successful lifts from the original game. Choose an object to jump to its replay.</p>
+          <p class="eyebrow">Interactive simulation</p>
+          <h2 id="lift-heading">DexFly <em>Playground</em></h2>
+          <p class="section-intro">Choose one of seven objects. Lift it yourself or run the built-in agent. Faster lifts with fewer inputs score higher.</p>
           <div class="lift-choices" role="group" aria-label="Replay a lift">
             <button type="button" aria-controls="lift-video" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#54678d" d="M4 9 16 3 28 9V23L16 29 4 23Z"/><path fill="#90a4c6" d="M4 9 16 3 28 9 16 15Z"/><path fill="#748db6" d="M4 9 16 15V29L4 23Z"/></svg>Cube</button>
             <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#efaf2e" d="M10 15a6 6 0 1 1 7-2c6 1 8 4 12 1 1 9-5 13-13 13S1 21 10 15"/><path fill="#e47521" d="M7 9 1 11 7 14Z"/><circle cx="10" cy="9" r="1.3"/></svg>Duck</button>
             <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="24" rx="4" fill="#e96a28"/><ellipse cx="16" cy="5" rx="8" ry="2.5" fill="#aab4bf"/><path stroke="#ffb978" stroke-width="2" d="M12 10V24"/></svg>Can</button>
             <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#689483" cx="16" cy="16" r="12"/><circle cx="12" cy="12" r="4" fill="#a2c5b5"/></svg>Ball</button>
             <button type="button" aria-controls="lift-video" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10.5" ry="7.5" transform="rotate(-22 16 16)" stroke="#d88493" stroke-width="7" fill="none"/></svg>Ring</button>
+            <button type="button" aria-controls="lift-video" data-fps="30" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="2" width="8" height="5" rx="2" fill="#646773"/><rect x="9" y="5" width="14" height="25" rx="4" fill="#a15d48"/><path fill="#eeb991" d="M9 9h14v5H9z"/></svg>Battery</button>
+            <button type="button" aria-controls="lift-video" data-fps="30" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(38 16 16)"><rect x="11" y="1" width="10" height="30" rx="4" fill="#397099"/><path fill="#84c1db" d="M11 8h10v4H11z"/></g></svg>Marker</button>
           </div>
-          <div class="lift-open"><a id="open-replays" class="button button-primary" href="playground.html">Open playground <span aria-hidden="true">↗</span></a><span class="lift-soon">Live control coming soon</span></div>
+          <div class="lift-open"><a id="launch-game" class="button button-primary" href="grasp-lab/index.html?example=Block">Play now <span aria-hidden="true">↗</span></a>
+            <a id="open-replays" class="button" href="playground.html">View replays <span aria-hidden="true">→</span></a></div>
         </div>
-        <video id="lift-video" controls muted playsinline loop preload="none" width="960" height="640" src="assets/lift/replay.mp4" poster="assets/lift/replay.jpg" aria-label="Recorded lifts of a cube, duck, can, ball and ring"></video>
+        <video id="lift-video" controls muted playsinline loop preload="none" width="960" height="640" src="assets/lift/replay.mp4?v=seven" poster="assets/lift/replay.jpg" aria-label="Recorded lifts of a cube, duck, can, ball, ring, battery and marker"></video>
       </div>
     </section>
   </main>
@@ -712,8 +724,8 @@
     <p role="status"></p>
   </dialog>
   <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly: A Learning-Based Control Interface for Dexterous Hands</p><a href="#top">Back to top ↑</a></div></footer>
-  <script src="assets/chapters.js" defer></script>
+  <script src="assets/chapters.js?v=knife1" defer></script>
   <script src="script.js?v=writingFirst1" defer></script>
-  <script src="stories.js?v=skyPicks1" defer></script>
+  <script src="stories.js?v=play7" defer></script>
 </body>
 </html>

@@ -1,0 +1,146 @@
+nav #replays {
+  width: auto;
+  padding: 0 10px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+}
+#replays.recording {
+  color: #ad3215;
+  background: #fff2ed;
+  font-variant-numeric: tabular-nums;
+}
+.recording svg path {
+  d: path('M8 8h8v8H8Z');
+  fill: currentColor;
+}
+#reels,
+#playback {
+  color: var(--ink);
+  background: #fafaf7;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+  font-size: 14px;
+  box-shadow: 0 18px 68px #19191221;
+}
+#reels {
+  width: min(360px, 95vw);
+  max-height: 94dvh;
+  overflow-y: auto;
+}
+#reels::backdrop {
+  background: #23241e33;
+  backdrop-filter: blur(4px);
+}
+#reels div,
+#playback div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#reels div {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+#closeReels {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+#reels > button {
+  width: 100%;
+  padding: 14px 10px;
+  border-top: 1px solid var(--line);
+  flex-direction: column;
+  align-items: start;
+  gap: 5px;
+  font-weight: 550;
+}
+#reels small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #666760;
+}
+#reels #record {
+  background: var(--ink);
+  color: white;
+  align-items: center;
+  border-radius: 8px;
+  margin: 8px 0 12px;
+}
+.replaying header,
+.replaying main {
+  display: none;
+}
+body.replaying #world {
+  inset: 0 !important;
+}
+#playback {
+  position: fixed;
+  left: 50%;
+  bottom: 5vh;
+  transform: translateX(-50%);
+  width: min(540px, 95vw);
+  padding: 15px 18px;
+  z-index: 12;
+  font-size: 12px;
+}
+#playback div + div {
+  margin-top: 10px;
+}
+#phase,
+#position {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #60625a;
+  white-space: nowrap;
+}
+#seek {
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+#playback button {
+  height: 32px;
+  width: 48px;
+  background: #eaeae4;
+  border-radius: 6px;
+}
+#playback #playPause {
+  background: var(--ink);
+  color: white;
+}
+@media (max-width: 960px) {
+  nav #replays {
+    padding: 0 3px;
+  }
+  #replays span {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .signature small {
+    display: none;
+  }
+  #playback {
+    padding: 12px;
+  }
+  #playback div {
+    gap: 5px;
+  }
+  #position {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .signature {
+    display: none;
+  }
+  header nav {
+    margin: auto;
+  }
+}

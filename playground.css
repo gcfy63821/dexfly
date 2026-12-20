@@ -39,8 +39,9 @@ output{color:#465461;margin-left:5px}
  header{height:56px}.brand{font-size:21px}
  main{display:flex;flex-direction:column;min-height:0;gap:18px;padding:24px 0}
  aside,section{width:100%}h1{font-size:clamp(31px,8vw,42px);margin:10px 0}p{font-size:17px}
- .lift-choices{grid-template-columns:repeat(5,1fr);margin:16px 0 12px;gap:5px}
- .lift-choices button{flex-direction:column;gap:4px;padding:7px 0;font-size:12px}
+ .lift-choices{grid-template-columns:repeat(10,1fr);margin:16px 0 12px;gap:5px}
+ .lift-choices button[data-fps]{grid-column:span 5;flex-direction:row;justify-content:center}
+ .lift-choices button{grid-column:span 2;flex-direction:column;gap:4px;padding:7px 0;font-size:12px}
  .soon{font-size:10px;padding:4px 7px}
  .controls,.toolbar{padding:10px}strong{font-size:17px}
  button,select{padding:7px}#views,.playback{font-size:12px;gap:1px}

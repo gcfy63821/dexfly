@@ -1,0 +1,161 @@
+#challenge,#scoreBook {
+  background:#fcfdffed; border:1px solid #cbd6e1; color:#172e46; border-radius:16px;
+  box-shadow:0 10px 32px #243d5410; font-variant-numeric:tabular-nums;
+}
+#challenge { position:absolute; left:var(--edge); top:calc(var(--edge) + 55px); width:262px; padding:16px; z-index:1 }
+.gameHead,.spawn,.gameRow,.stats,#scoreBook form {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gameHead strong {font-size:20px;letter-spacing:-.6px}
+#challenge button {font-size:13px;font-weight:550;color:#254969}
+#challenge p,#scoreBook p {font-size:13px;line-height:1.45;color:#476078;margin:12px 0}
+.spawn {margin-top:13px;background:#eaf0f6;padding:3px;border-radius:9px}
+.spawn button,.gameRow button {flex:1;padding:8px 0;border-radius:7px}
+.spawn [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #1f374423}
+.stats{margin:14px 0}
+.stats small{display:block;color:#546e84;font-size:10px}
+.stats b{font-size:19px;line-height:1.4}
+.gameRow button{background:#ddecfb}
+#challenge #playCube{background:#1c4367;color:white}
+#challenge button:disabled{opacity:.5;cursor:default}
+#challenge button:enabled:hover{filter:brightness(.92)}
+#exitCube{width:100%;margin-top:12px}
+#offset{font:11px/1.6 monospace;white-space:pre;margin-bottom:6px}
+#gameMove{margin-bottom:8px}
+#scoreBook{padding:22px;width:min(510px,94vw);max-height:78dvh}
+#scoreBook h2{margin:0}
+#scoreBook form button{font-size:24px}
+#scoreBook::backdrop{background:#10294266}
+#scoreBook table{width:100%;text-align:left;font-size:13px;border-collapse:collapse}
+#scoreBook td,#scoreBook th{padding:9px 0;border-bottom:1px solid #cedce8}
+#scoreBook small{display:block;font-size:10px;letter-spacing:0}
+.replaying #challenge{display:none}
+@media(max-width:900px),(max-height:650px){
+  #challenge{padding:10px;width:230px;top:78px;max-height:calc(100dvh - 235px);overflow:auto}
+  .gameHead strong{font-size:17px}
+  #challenge p,.stats,.spawn{margin:6px 0}
+  .spawn button,.gameRow button{padding:5px 0}
+  .stats b{font-size:16px}
+  #offset{font-size:10px}
+}
+@media(max-width:640px){
+  #challenge{top:62px}
+  body.agent-open #challenge{display:none}
+}
+#adjust{margin-bottom:6px}
+#challenge #adjust button{background:white;border:1px solid #cbd6e1}
+#challenge #gameMove button:disabled{opacity:.45}
+#scoreBook form{position:sticky;top:0;background:#fcfdff}
+@media(max-width:640px){
+  #challenge{max-width:calc(100vw - 32px)}
+  #challenge:has(#gameMove:not([hidden])){width:calc(100vw - 32px);display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+  #challenge:has(#gameMove:not([hidden])) .spawn{display:none}
+  #gameMove{grid-column:1/-1;margin:0}
+  #challenge:has(#gameMove:not([hidden])) p{grid-column:1/-1;margin:0}
+  #challenge:has(#gameMove:not([hidden])) .stats{grid-row:1;grid-column:2;margin:0}
+  #challenge:has(#gameMove:not([hidden])) #runCube{display:none}
+  #challenge #exitCube{margin-top:4px}
+  #scoreBook{padding:12px}
+  #scoreBook table{font-size:11px}
+}
+.lift-preview main,.lift-preview nav,.lift-preview .stats{display:none}
+#shapeList{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:13px -3px 0}
+#challenge #shapeList button{font-size:11px;flex-direction:column;gap:6px;padding:8px 0;border-radius:9px;border:1px solid transparent}
+#shapeList button:before{content:'';display:block;width:19px;height:19px;border-radius:3px;background:#54678d;box-shadow:inset -3px -3px 0 #172e4624}
+#shapeList [data-shape=Ball]:before{background:#709789;border-radius:50%}
+#shapeList [data-shape=Can]:before{width:14px;border-radius:45% / 15%;background:#fa671e}
+#shapeList [data-shape=Donut]:before{background:transparent;border:5px solid #c78657;border-radius:50%;box-shadow:none;box-sizing:border-box}
+#shapeList [data-shape=Duck]:before{background:#f3b73e;clip-path:polygon(0 32%,19% 29%,22% 11%,34% 1%,51% 3%,63% 17%,63% 33%,54% 49%,77% 49%,100% 39%,96% 72%,76% 94%,33% 94%,14% 80%,11% 59%,21% 47%,0 43%)}
+#challenge #shapeList button:is(:hover,[aria-pressed=true]){background:#e3f1ff;border-color:#9fc5e4}
+#liftReplay{margin:14px 0 0}
+#watchLift{width:100%;margin-top:10px}
+#liftName{font-size:13px;font-weight:600}
+
+#challenge{max-height:calc(100dvh - var(--edge) - 145px);overflow-y:auto}
+@media(max-width:640px){
+ #challenge:has(#gameMove:not([hidden])) #shapeList{display:none}
+ #shapeList{margin-top:6px}
+ .lift-preview #challenge{width:calc(100vw - 32px);display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;top:54px}
+ .lift-preview #challenge>.gameHead,.lift-preview #shapeList,.lift-preview #gameHint{grid-column:1/-1}
+ .lift-preview #challenge p{margin:0;font-size:12px}
+ .lift-preview #liftReplay,.lift-preview .spawn{margin:0}
+ .lift-preview #challenge>.gameRow{grid-column:1/-1}
+ .lift-preview #exitCube{grid-column:1/-1}
+}
+
+/* Compact control mode. Text remains available through accessible names and tooltips. */
+#challenge>.gameHead strong{margin-right:auto}
+#challenge #buttonMode{background:#eaf0f6;border-radius:8px;width:32px;height:32px}
+.controlIcon,.icon-mode .controlLabel,.icon-mode :is(.remote,#enterAgent) kbd,
+.icon-mode :is(#objects,#replays) span,.icon-mode #gesture :is(#number,#name){display:none}
+#buttonMode .controlIcon,.icon-mode .controlIcon{display:block;pointer-events:none;width:20px;height:20px}
+.icon-mode #challenge :is(.gameRow,.spawn) button{min-height:36px}
+.icon-mode #challenge :is(#scores,#pauseLift){width:32px;height:32px;border-radius:8px}
+.icon-mode #challenge :is(#watchLift,#exitCube){min-height:32px;background:#edf3f9;border-radius:8px}
+.icon-mode nav :is(#objects,#replays,#enterAgent){padding:0;width:36px}
+.icon-mode #gesture:before,.icon-mode #choices button:before{content:"";width:40px;height:40px;background:var(--pose-image) center/contain no-repeat;opacity:.9}
+.icon-mode #gesture{gap:4px;padding:0 10px}
+.icon-mode #handMenu{left:50%;transform:translateX(-50%);max-width:94vw}
+.icon-mode #choices{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.icon-mode #choices button{font-size:0;padding:0;height:50px;justify-content:center;gap:0}
+.icon-mode #choices button :is(kbd,small){display:none}
+.icon-mode #choices button.selected{background:#ddecfb}
+@media(max-width:640px){
+ .icon-mode #challenge:has(#gameMove:not([hidden]))>.gameHead strong{display:none}
+ .icon-mode #challenge:has(#gameMove:not([hidden]))>.gameHead{justify-content:flex-start}
+ .icon-mode nav :is(#objects,#replays,#enterAgent){width:29px}
+}
+.icon-mode header nav{background:#fcfdfff0;border:1px solid #cad6e2;border-radius:11px;padding:3px}
+@media(max-width:640px){
+  body:not(.lift-preview) header nav{background:#fcfdfff0;border-radius:10px}
+  .icon-mode header nav{padding:1px}
+  .icon-mode #enterAgent{margin-left:2px}
+  #challenge:has(#gameMove:not([hidden]))>.gameHead strong{display:none}
+  #challenge:has(#gameMove:not([hidden]))>.gameHead{justify-content:flex-start}
+}
+@media(max-width:640px){.signature{background:#fcfdfff0;border-radius:8px;box-shadow:0 0 0 4px #fcfdfff0}}
+
+a.signature{pointer-events:auto;color:inherit;text-decoration:none}
+a.signature:hover small{text-decoration:underline}
+
+#precision{display:flex;gap:6px;margin-top:10px;grid-column:1/-1}
+#precision button{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;border-radius:9px;padding:7px 0;background:#e6eff7}
+#precision button[aria-pressed=true]{background:#204869;color:white}
+#precision img{width:32px;height:34px;object-fit:contain}
+#precision span{text-align:left}
+#precision small{color:inherit;letter-spacing:0;display:block;font-size:10px;opacity:.85;margin-top:3px}
+#challenge:has(#gameMove:not([hidden])) #precision{display:none}
+#taskSeek{width:100%;margin:6px 0 0;accent-color:#245784;cursor:pointer}
+@media(max-width:640px){.lift-preview #precision{margin:0}.lift-preview #precision button{padding:3px}}
+
+.grip-options{grid-column:1/-1;margin:12px 0;padding:11px 12px;border-radius:10px;background:#edf3f8;color:#193754;font-size:13px}
+.grip-label,.grip-ends,.grip-toggle{display:flex;align-items:center;justify-content:space-between}
+.grip-label{font-weight:550}
+.grip-label output{font-variant-numeric:tabular-nums;color:#1b5590}
+.grip-options input{accent-color:#246297;cursor:pointer}
+.grip-options input[type=range]{display:block;width:100%;margin:6px 0 2px;padding:0}
+.grip-ends,.grip-options .grip-help{font-family:inherit;line-height:1.3;color:#516982;letter-spacing:normal;font-size:11px}
+.grip-toggle{justify-content:flex-start;gap:7px;font-weight:550;margin:9px 0 3px;cursor:pointer}
+.grip-toggle input{width:16px;height:16px;margin:0}
+.grip-options .grip-help{display:block;line-height:1.35}
+.grip-options:has(input:disabled){opacity:.7}
+.grip-options input:disabled{cursor:default}
+
+@media(max-width:640px),(max-height:720px){
+ .grip-options{padding:7px 10px;margin:4px 0}
+ .grip-toggle{margin-top:5px}
+ .grip-options input[type=range]{margin-top:3px}
+}
+@media(max-width:640px){
+ .lift-preview #challenge{top:auto;bottom:10px;gap:4px 8px;padding:9px}
+ .lift-preview #challenge #gameHint{display:none}
+ .lift-preview #challenge #exitCube{margin:2px 0;padding:5px}
+ .lift-preview #challenge .grip-options{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;padding:7px}
+ .lift-preview .grip-ends,.lift-preview .grip-label,.lift-preview .grip-options input[type=range]{grid-column:1}
+ .lift-preview .grip-toggle{grid-column:2;grid-row:1/3;margin:0}
+ .lift-preview .grip-help{grid-column:2;grid-row:3}
+ .lift-preview .grip-label,.lift-preview .grip-toggle{font-size:11px}
+ .lift-preview .grip-options .grip-help{font-size:10px}
+}
+@media(max-width:640px){
+ .lift-preview:has(#challenge) #world{bottom:min(44dvh,380px)}
+ .lift-preview #challenge{max-height:52dvh}
+}

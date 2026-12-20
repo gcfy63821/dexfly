@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f0efec" />
+    <title>DexFly Playground — FR3 × Sharpa</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./agent.css" />
+    <link rel="stylesheet" href="./computer.css" />
+    <link rel="stylesheet" href="./objects.css" />
+    <link rel="stylesheet" href="./replay.css" />
+    <link rel="stylesheet" href="./challenge.css?v=play3" />
+    <script type="importmap">
+      { "imports": { "three": "./lib/three/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <div id="world" aria-label="Interactive robot arm simulation"></div>
+    <header>
+      <a class="signature" href="../index.html#top" target="_top" aria-label="Back to DexFly">
+        <svg
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 12v7a14 14 0 0 0 28 0v-4M11 7v12a7 7 0 0 0 14 0V8M18 3v15" />
+        </svg>
+        <div>DexFly Playground<small>← Back to DexFly</small></div>
+      </a>
+      <nav>
+        <button id="replays" title="Replays · Record and play back" aria-label="Replays" disabled>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M10 8l6 4-6 4Z" /></svg
+          ><span>Replays</span>
+        </button>
+        <button id="objects" aria-label="Objects" title="Objects" disabled>
+          <svg
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            fill="none"
+          >
+            <path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5m-10 5v10M7 4.5l10 5" /></svg
+          ><span>Objects</span>
+        </button>
+        <button data-icon="camera" id="camera" aria-label="Change view" title="Change view"></button>
+        <button
+          data-icon="reset"
+          id="reset"
+          aria-label="Reset scene"
+          title="Reset scene · R"
+          data-key="KeyR"
+        ></button>
+        <button data-icon="tune" id="settings" aria-label="Controls" title="Controls"></button>
+        <button data-icon="play" id="demo" title="Demo Replay · Can grasp" aria-label="Demo Replay">
+          <span>Demo Replay</span>
+        </button>
+        <button id="enterAgent" aria-expanded="false" data-key="Enter">
+          Agent Mode <kbd>Enter</kbd>
+        </button>
+      </nav>
+    </header>
+    <aside id="challenge" hidden aria-label="DexFly Playground">
+      <div class="gameHead"><strong id="gameTitle">Examples</strong><button id="scores">History ↗</button><button type="button" id="buttonMode" aria-label="Show icons"></button></div>
+      <div id="shapeList" role="group" aria-label="Choose an object"></div>
+      <div id="precision" role="group" aria-label="Precision lifts"></div>
+      <div id="liftReplay" hidden>
+        <div class="gameHead"><span id="liftName"></span><button id="pauseLift" type="button">Pause</button></div>
+        <input id="taskSeek" type="range" min="0" value="0" aria-label="Example position" hidden>
+
+      </div>
+      <div class="grip-options" data-place="game"></div>
+      <div class="spawn" role="group" aria-label="Starting position">
+        <button data-spawn="center" aria-pressed="true">Center</button>
+        <button data-spawn="random" aria-pressed="false">Random</button>
+      </div>
+      <p id="gameHint" role="status">Lift the object 6 cm and hold for 0.3 s. Go fast with fewer inputs.</p>
+      <div class="stats">
+        <div><small>TIME</small><b id="clock">0.0s</b></div>
+        <div><small>INPUTS</small><b id="presses">0</b></div>
+        <div><small id="pointLabel">BEST</small><b id="points">—</b></div>
+      </div>
+      <div id="gameMove" hidden>
+        <div id="offset"></div>
+        <div class="gameRow" id="adjust" aria-label="Move by 10 mm">
+          <button data-axis="dx" data-mm="-10">−X</button><button data-axis="dx" data-mm="10">+X</button>
+          <button data-axis="dy" data-mm="-10">−Y</button><button data-axis="dy" data-mm="10">+Y</button>
+        </div>
+        <div class="gameRow"><button id="lowerCube">Lower</button><button id="grabCube">Grasp</button><button id="liftCube">Lift</button></div>
+      </div>
+      <div class="gameRow"><button id="playCube">Play</button><button id="runCube">Run agent</button></div>
+      <button id="watchLift" hidden>Watch replays</button>
+      <button id="exitCube" hidden>Return to sandbox</button>
+    </aside>
+    <dialog id="scoreBook" aria-labelledby="bookTitle">
+      <form method="dialog"><h2 id="bookTitle">Lift history</h2><button aria-label="Close history">×</button></form>
+      <p id="storageNote"></p>
+      <table><thead><tr><th>Run</th><th>Object</th><th>Time</th><th>Inputs</th><th>Points</th></tr></thead><tbody></tbody></table>
+      <p>Score = 10,000 ÷ (1 + seconds / 10 + inputs / 8), rounded to the nearest point. The clock starts when the hand is ready. Each motion, grasp or release counts once. Hold a movement key for one continuous input.</p>
+    </dialog>
+    <div id="loading">
+      <div class="spinner"></div>
+      <span>Loading the local simulation…</span>
+    </div>
+    <dialog id="library" aria-labelledby="libraryTitle" lang="en">
+      <div class="libraryHead">
+        <h2 id="libraryTitle">Objects</h2>
+        <button id="dismiss" aria-label="Close objects">×</button>
+      </div>
+      <div id="places"></div>
+      <div id="categories"></div>
+      <div id="shelf"></div>
+      <div id="selection" aria-live="polite"></div>
+      <div class="libraryFoot">
+        <button id="original">Restore defaults</button><button id="emptySlot">Clear slot</button
+        ><button id="applyLayout">Apply &amp; reset</button>
+      </div>
+    </dialog>
+    <dialog id="reels" aria-labelledby="reelTitle">
+      <div>
+        <strong id="reelTitle">Replays · Examples</strong
+        ><button id="closeReels" aria-label="Close">×</button>
+      </div>
+      <button data-replay="lift-Battery" data-title="Battery">
+        Battery<small>20 · Writing Tripod · Lift 11.5 cm</small>
+      </button>
+      <button data-replay="lift-Marker" data-title="Marker">
+        Marker<small>15 · Fixed Hook · Lift 12.4 cm</small>
+      </button>
+      <button id="practiceClip" data-replay="practice" data-title="Mug">
+        Mug<small>Grasp 06 · Lift 10.7 cm</small>
+      </button>
+      <button id="gunClip" data-replay="gun" data-title="Gun">
+        Prop gun<small>Grasp 06 · Lift 13.1 cm</small>
+      </button>
+      <button id="controllerClip" data-replay="controller" data-title="Controller">
+        Controller<small>Grasp 06 · Lift 7.8 cm</small>
+      </button>
+      <button id="pencilClip" data-replay="pencil" data-title="Pencil">
+        Pencil<small>Grasp 13 · Lift 8.0 cm · Some slip</small>
+      </button>
+      <button id="lastClip" disabled>My last take<small>No recording</small></button>
+      <button id="record">●　Start recording</button>
+      <small id="reelNote" role="status">Record up to 120 simulation seconds. Only the latest take is saved locally.</small>
+    </dialog>
+    <section id="playback" hidden aria-label="Replay controls">
+      <div><strong id="reelName"></strong><span id="phase"></span></div>
+      <div>
+        <button id="playPause">Pause</button
+        ><input type="range" id="seek" aria-label="Replay timeline" min="0" step="1" /><output
+          id="position"
+        ></output
+        ><button id="exitReplay">Exit</button>
+      </div>
+    </section>
+    <main hidden>
+      <div id="camMenu" class="popover" hidden>
+        <button data-view="main">Default</button><button data-view="close">Close-up</button
+        ><button data-view="top">Top</button>
+      </div>
+      <div id="toast" hidden role="alert"></div>
+      <div id="progress" hidden></div>
+      <section id="help" aria-label="Keyboard controls">
+        <div id="keys"></div>
+        <button id="toggle" aria-expanded="false">
+          <kbd data-key="KeyH">H</kbd><span>All keys</span><i></i>
+        </button>
+      </section>
+      <section id="dock">
+        <div id="handMenu" class="popover" hidden>
+          <div class="label">Choose grasp <small>31 GRASPS</small></div>
+          <div id="choices"></div>
+        </div>
+        <div class="remote">
+          <button id="gesture" aria-label="Choose grasp" aria-expanded="false">
+            <span id="number"></span><span id="name"></span><i></i>
+          </button>
+          <button id="grasp" data-key="Space">Grasp<kbd>Space</kbd></button>
+          <button id="open" data-key="KeyG">Release<kbd>G</kbd></button>
+        </div>
+      </section>
+      <section id="readings">
+        <div id="mode" role="status"></div>
+        <div id="height"></div>
+      </section>
+      <section id="panel" class="popover" hidden>
+        <div class="label">
+          Controls<button id="close" aria-label="Close controls" data-icon="close"></button>
+        </div>
+        <div class="grip-options" data-place="panel"></div>
+        <div class="row">
+          Move vertically
+          <div><button data-z="-80">↓ 80 mm</button><button data-z="80">↑ 80 mm</button></div>
+        </div>
+        <form id="pose">
+          <div class="label">Palm target <small>World · mm / °</small></div>
+          <div id="axes"></div>
+          <button type="submit" id="apply">Apply pose</button>
+        </form>
+        <label class="row">Pause after 2 s idle<input type="checkbox" id="auto" checked /></label>
+        <div class="row">Stop and hold<button id="stop">Stop</button></div>
+        <div class="meta">RL64 STUDENT　30 Hz　·　MUJOCO　600 Hz</div>
+      </section>
+      <aside id="activity" aria-label="Agent Activity" hidden>
+        <div class="a-head">
+          <span class="agent-mark" aria-hidden="true"
+            ><svg
+              viewBox="0 0 20 20"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <path d="M3 9v3m4-7v10m4-12v14m4-11v8m4-5v2" /></svg></span
+          >Agent Activity<button id="screenStop" hidden>Stop</button
+          ><button id="fold" title="Collapse panel" aria-label="Collapse panel">−</button>
+        </div>
+        <div id="activityBody">
+          <div class="switches">
+            <button id="screen" aria-pressed="true">Computer Use</button>
+            <button id="external" aria-pressed="false">Agent API</button>
+          </div>
+          <div id="computer" lang="en">
+            <div id="feedback" role="status" aria-atomic="true">
+              <div><strong id="cuStatus">Ready</strong><span id="cuPhase"></span></div>
+              <div id="cuResult">Select a grasp or use Pregrasp to begin.</div>
+            </div>
+            <div class="cu-zone">
+              <div id="pad">
+                <section>
+                  <h3>Translation <span>World · X right / Y forward / Z up</span></h3>
+                  <div
+                    class="cu-grid increments"
+                    id="stepMM"
+                    role="group"
+                    aria-label="Translation step"
+                  ></div>
+                  <div class="cu-grid" id="directions"></div>
+                </section>
+                <section>
+                  <h3>Rotation <span>Fixed XYZ · Roll / Pitch / Yaw</span></h3>
+                  <div
+                    class="cu-grid increments"
+                    id="stepDeg"
+                    role="group"
+                    aria-label="Rotation step"
+                  ></div>
+                  <div class="cu-grid" id="rotations"></div>
+                </section>
+                <section>
+                  <h3>Hand Control <span>Sharpa Wave · RL64</span></h3>
+                  <button id="posePicker" aria-expanded="false" aria-controls="poseList"></button>
+                  <div class="grip-options" data-place="agent"></div>
+                  <div class="cu-grid" id="handActions"></div>
+                </section>
+                <section>
+                  <h3>Camera</h3>
+                  <div class="cu-grid" id="cameraActions"></div>
+                </section>
+              </div>
+              <div id="poseBrowser" hidden>
+                <button id="closePicker">Back to controls</button>
+                <div id="poseList"></div>
+              </div>
+            </div>
+            <div class="cu-grid" id="cuFooter">
+              <button id="screenReset">Reset</button>
+              <button id="screenPause">Pause</button>
+              <button id="screenExit">Take Over</button>
+            </div>
+          </div>
+          <div id="apiBody" hidden>
+            <div id="identity">
+              <i></i><span id="agentName">Waiting for Agent</span><button id="retry">Retry</button>
+            </div>
+            <div id="agentStatus" role="status"></div>
+            <label for="task">Task</label>
+            <textarea id="task" rows="2" maxlength="1000" placeholder="Enter a task…">
+Grasp the blue cube and lift it 10 cm.</textarea
+            >
+            <div id="runButtons">
+              <button id="start">Start</button><button id="pause">Pause</button
+              ><button id="halt">Stop</button
+              ><button id="takeover" title="Take manual control · Esc">Take Over</button>
+            </div>
+            <div class="a-scroll">
+              <section>
+                <label>Progress<span id="stepCount"></span></label>
+                <ol id="milestones"></ol>
+              </section>
+              <section id="currentBox">
+                <label>Current Action<span id="latency"></span></label>
+                <div id="toolName"></div>
+                <div id="summary"></div>
+              </section>
+              <section>
+                <label>Observation<span>World · mm</span></label>
+                <div class="measure">Palm XYZ<b id="palmXYZ"></b></div>
+                <div class="measure"><span id="observedName">Cube XYZ</span><b id="canXYZ"></b></div>
+                <div class="measure">Lift / Contacts<b id="delta"></b></div>
+              </section>
+              <section>
+                <label>Activity Log</label>
+                <ol id="recent"></ol>
+              </section>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="./app.js?v=play3"></script>
+  </body>
+</html>

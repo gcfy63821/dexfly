@@ -6,8 +6,8 @@ const timeline = byId('timeline');
 const play = byId('play');
 const rate = byId('rate');
 const loop = byId('loop');
-const fps = 15;
-const last = Number(timeline.max);
+let fps = 15;
+let last = Number(timeline.max);
 const params = new URLSearchParams(location.search);
 const nameOf = button => button.textContent.trim().toLowerCase();
 let object = objects.find(b => nameOf(b) === params.get('object')) || objects[0];
@@ -20,8 +20,8 @@ video.loop = true;
 function display(index) {
   frame = Math.max(0, Math.min(last, index));
   timeline.value = frame;
-  byId('counter').value = String(frame + 1).padStart(3, '0') + ' / 100';
-  timeline.setAttribute('aria-valuetext', 'Frame ' + (frame + 1) + ' of 100');
+  byId('counter').value = String(frame + 1).padStart(3, '0') + ' / ' + (last + 1);
+  timeline.setAttribute('aria-valuetext', 'Frame ' + (frame + 1) + ' of ' + (last + 1));
 }
 function sync() {
   if (!loading && !video.seeking) display(Math.floor(video.currentTime * fps + .001));
@@ -47,6 +47,10 @@ function seek(index) {
 function load(start) {
   loading = true;
   byId('error').hidden = true;
+  fps = Number(object.dataset.fps || 15);
+  const label = object.textContent.trim();
+  const example = { Cube: 'Block', Ring: 'Donut' }[label] || label;
+  byId('play-live').href = 'grasp-lab/index.html?example=' + example;
   display(start);
   byId('object-name').textContent = object.textContent.trim();
   objects.forEach(b => b.setAttribute('aria-pressed', b === object));
@@ -57,6 +61,9 @@ function load(start) {
   history.replaceState(null, '', '?object=' + nameOf(object) + '&view=' + angle.dataset.view);
 }
 video.addEventListener('loadedmetadata', () => {
+  last = Math.round(video.duration * fps) - 1;
+  timeline.max = last;
+  display(frame);
   loading = false;
   video.playbackRate = Number(rate.value);
   video.currentTime = (frame + .1) / fps;
