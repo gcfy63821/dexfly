@@ -5,15 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="DexFly turns wrist motion and optional grasp prompts into adaptive finger control for glove-free dexterous teleoperation, autonomous grasping and agent-guided writing.">
-  <meta name="citation_title" content="DexFly: A Learning-Based Control Interface for Dexterous Hands">
-  <title>DexFly: A Learning-Based Control Interface for Dexterous Hands</title>
+  <meta name="citation_title" content="DexFly: Learning Interaction-Centric Dexterous Control with Sparse Prompts">
+  <meta name="citation_author" content="Ruoqu Chen">
+  <meta name="citation_author" content="Weili Fu">
+  <meta name="citation_author" content="Liangliang">
+  <meta name="citation_author" content="Tianxing Zhou">
+  <meta name="citation_author" content="Zihao Wang">
+  <meta name="citation_author" content="Mingwei Qiu">
+  <meta name="citation_author" content="Junqi Jing">
+  <meta name="citation_author" content="Feixiang Ruan">
+  <meta name="citation_author" content="Liu Cao">
+  <meta name="citation_author" content="Jiaxin Fang">
+  <meta name="citation_author" content="Pingyue Sheng">
+  <meta name="citation_author" content="Weikang Wan">
+  <meta name="citation_author" content="Yuxiang Gao">
+  <meta name="citation_author" content="Mengdi Xu">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_technical_report_institution" content="Tsinghua University">
+  <link rel="canonical" href="https://ruoqu.cc/dexfly/">
+  <link rel="alternate" type="application/x-bibtex" href="dexfly.bib" title="BibTeX">
+  <title>DexFly: Learning Interaction-Centric Dexterous Control with Sparse Prompts</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=show">
   <link rel="stylesheet" href="stories.css?v=show">
   <link rel="stylesheet" href="showcase.css?v=controllerLinks1">
   <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
-  <meta property="og:title" content="DexFly · Leave the fingers to DexFly">
+  <meta property="og:title" content="DexFly: Learning Interaction-Centric Dexterous Control with Sparse Prompts">
   <meta property="og:description" content="DexFly gives operators, grasp planners and agents a shared interface for controlling dexterous hands.">
+  <link rel="stylesheet" href="publication.css">
+  <script src="citation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -92,6 +112,21 @@
         <source src="assets/DexFly-film.mp4" type="video/mp4">
       </video>
     </dialog>
+
+    <section id="publication" aria-labelledby="paper-title">
+      <div class="shell">
+        <h2 id="paper-title"><strong>DexFly:</strong> Learning Interaction-Centric Dexterous Control with Sparse Prompts</h2>
+        <div class="author-list">
+          <p class="paper-authors"><span>Ruoqu Chen</span>, <span>Weili Fu</span>, <span>Liangliang</span>, <span>Tianxing Zhou</span>, <span>Zihao Wang</span>, <span>Mingwei Qiu</span>, <span>Junqi Jing</span>,</p>
+          <p class="paper-authors"><span>Feixiang Ruan</span>, <span>Liu Cao</span>, <span>Jiaxin Fang</span>, <span>Pingyue Sheng</span>, <span>Weikang Wan</span>, <span>Yuxiang Gao</span>, <span>Mengdi Xu</span></p>
+        </div>
+        <nav class="paper-links" aria-label="Paper resources">
+          <a href="https://github.com/gcfy63821/dexfly-code" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="#lab">Playground ↓</a>
+          <a href="#citation">Citation ↓</a>
+        </nav>
+      </div>
+    </section>
 
     <section class="section overview" id="overview" aria-labelledby="overview-title">
       <div class="shell">
@@ -745,6 +780,19 @@ targets = hand.tick(local_frame)</code></pre>
         <video id="lift-video" controls muted playsinline loop preload="none" width="960" height="640" src="assets/lift/replay.mp4?v=seven" poster="assets/lift/replay.jpg" aria-label="Recorded lifts of a cube, duck, can, ball, ring, battery and marker"></video>
       </div>
     </section>
+    <section id="citation" aria-labelledby="citation-title">
+      <div class="shell">
+        <h2 id="citation-title">Citation</h2>
+        <p>If you find DexFly useful in your research, please consider citing our work.</p>
+        <div class="bib-box">
+          <div class="bib-actions">
+            <button type="button" id="copy-bibtex" aria-live="polite" disabled>Copy BibTeX</button>
+            <a href="dexfly.bib" id="download-bibtex" download="dexfly.bib">Download .bib</a>
+          </div>
+          <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">Loading BibTeX…</code></pre>
+        </div>
+      </div>
+    </section>
   </main>
 
   <dialog id="pose-viewer" aria-labelledby="pose-title">
@@ -753,7 +801,7 @@ targets = hand.tick(local_frame)</code></pre>
     <div class="pose-tools"><select aria-label="Choose a reference pose" hidden></select><button type="button" id="pose-reset" hidden>Reset view</button></div>
     <p role="status"></p>
   </dialog>
-  <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly: A Learning-Based Control Interface for Dexterous Hands</p><a href="#top">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>DexFly</span></a><p>DexFly: Learning Interaction-Centric Dexterous Control with Sparse Prompts</p><a href="#top">Back to top ↑</a></div></footer>
   <script src="assets/chapters.js?v=knife1" defer></script>
   <script src="script.js?v=writingFirst1" defer></script>
   <script src="stories.js?v=insight1" defer></script>
