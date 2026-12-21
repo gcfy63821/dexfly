@@ -99,3 +99,9 @@
  #paper-title{font-size:min(3.48cqw,22px);line-height:1.24}
  #paper-title strong{font-size:1.18em}
 }
+
+.paper-credits{position:relative;container-type:inline-size}
+.coco-logo{display:block;width:112px;height:auto;margin:14px auto 0}
+@container (min-width:900px){
+ .coco-logo{position:absolute;right:0;bottom:16px;width:clamp(112px,10cqw,138px);margin:0}
+}
